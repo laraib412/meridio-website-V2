@@ -41,6 +41,7 @@ export const HOW_WE_DO_IT_STEPS = [
     subtitle:
       'Coordinate production, follow up with suppliers and check quality against approved standards.',
     image: '/images/concepts/showcase-fit-review.png',
+    video: '/videos/step-05-stay-on-the-floor.mp4',
     alt: 'Studio concept fit and quality review log with observations and revisions',
   },
   {
