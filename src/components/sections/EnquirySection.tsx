@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { Check } from 'lucide-react';
 import { CollectionEnquiryForm } from '@/components/enquiry/CollectionEnquiryForm';
+import { CalInlineScheduler } from '@/components/enquiry/CalInlineScheduler';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { MotionReveal } from '@/components/ui/MotionPrimitives';
@@ -131,6 +132,15 @@ export function EnquirySection({ defaultStage, sourcePath = '/', adapter }: Enqu
               sourcePath={sourcePath}
               adapter={adapter}
             />
+          </div>
+        </div>
+
+        <div className="mx-auto mt-16 max-w-5xl border-t border-white/20 pt-12 sm:mt-20">
+          <h3 className="text-center text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-[-0.025em] text-[var(--text-on-dark)]">
+            Or book a 15-minute call.
+          </h3>
+          <div className="mt-8 overflow-hidden rounded-2xl bg-white text-[#181d26]">
+            <CalInlineScheduler />
           </div>
         </div>
       </Container>
