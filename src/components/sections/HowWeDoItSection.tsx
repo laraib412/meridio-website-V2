@@ -33,6 +33,7 @@ export const HOW_WE_DO_IT_STEPS = [
     title: 'Find the right fit.',
     subtitle: 'Source fabrics and trims, assess factories, compare quotes and negotiate costs.',
     image: '/images/concepts/showcase-sourcing-comparison.png',
+    video: '/videos/step-04-find-the-right-fit.mp4',
     alt: 'Studio concept supplier quote comparison with lead times and factory checks',
   },
   {
