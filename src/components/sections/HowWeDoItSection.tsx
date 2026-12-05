@@ -49,6 +49,7 @@ export const HOW_WE_DO_IT_STEPS = [
     subtitle:
       'Coordinate final inspections, packing and dispatch. Track shipment progress and flag delays.',
     image: '/images/concepts/service-production-tracker.png',
+    video: '/videos/step-06-get-it-out-the-door.mp4',
     alt: 'Studio concept production schedule tracking final approvals and dispatch',
   },
 ] as const;
