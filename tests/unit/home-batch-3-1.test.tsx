@@ -140,7 +140,7 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     canvasContext.mockRestore();
   });
 
-  it('opens the first two step videos with play and pause controls but no timeline', () => {
+  it('opens the first three step videos with play and pause controls but no timeline', () => {
     const canvasContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
@@ -165,6 +165,15 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
       expect(stepTwoVideo).toHaveAttribute('src', '/videos/step-02-give-it-shape.mp4');
       expect(stepTwoVideo).toHaveAttribute('poster', '/videos/step-02-poster.jpg');
       expect(stepTwoVideo).not.toHaveAttribute('controls');
+      expect(play).toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button', { name: 'Close video' }));
+
+      fireEvent.click(screen.getByRole('button', { name: 'Expand Work out the details. video' }));
+      const stepThreeDialog = screen.getByRole('dialog', { name: 'Work out the details. video' });
+      const stepThreeVideo = stepThreeDialog.querySelector('video');
+      expect(stepThreeVideo).toHaveAttribute('src', '/videos/step-03-work-out-the-details.mp4');
+      expect(stepThreeVideo).toHaveAttribute('poster', '/videos/step-03-poster.jpg');
+      expect(stepThreeVideo).not.toHaveAttribute('controls');
       expect(play).toHaveBeenCalled();
       fireEvent.click(screen.getByRole('button', { name: 'Close video' }));
     } finally {

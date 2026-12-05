@@ -25,8 +25,9 @@ export const HOW_WE_DO_IT_STEPS = [
     title: 'Work out the details.',
     subtitle:
       'Tech packs, patterns, virtual samples and physical fittings. Review, refine, approve.',
-    image: '/images/concepts/showcase-tech-spec.png',
-    alt: 'Studio concept garment specification with construction details and review notes',
+    image: '/videos/step-03-poster.jpg',
+    video: '/videos/step-03-work-out-the-details.mp4',
+    alt: 'Video thumbnail showing garment fit revisions and review notes',
   },
   {
     title: 'Find the right fit.',
