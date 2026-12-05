@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-} from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
 export type ArcItem = {
@@ -48,12 +42,6 @@ type Props = {
 };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-function moveGlassHighlight(event: ReactPointerEvent<HTMLButtonElement>) {
-  const bounds = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty('--glass-x', `${event.clientX - bounds.left}px`);
-  event.currentTarget.style.setProperty('--glass-y', `${event.clientY - bounds.top}px`);
-}
 
 const VERT = `#version 300 es
 in vec2 aPos;
@@ -755,25 +743,23 @@ export function ArcGallery({
         <canvas ref={canvas} className="absolute inset-0 z-[2] h-full w-full" aria-hidden="true" />
         <div
           data-gallery-controls
-          className="absolute inset-x-0 bottom-6 z-20 flex justify-center gap-4 sm:bottom-9"
+          className="absolute inset-x-0 bottom-6 z-20 flex justify-center gap-2 sm:bottom-9"
         >
           <button
             type="button"
             aria-label="Previous step"
-            className="arc-gallery-nav grid h-16 w-16 place-items-center rounded-full text-white sm:h-[4.5rem] sm:w-[4.5rem]"
+            className="arc-gallery-nav grid h-12 w-12 place-items-center rounded-xl text-[#181d26]"
             onClick={() => stepRef.current(-1)}
-            onPointerMove={moveGlassHighlight}
           >
-            <ChevronLeft aria-hidden="true" className="relative z-10 h-8 w-8" strokeWidth={2.8} />
+            <ChevronLeft aria-hidden="true" className="h-7 w-7" strokeWidth={2.4} />
           </button>
           <button
             type="button"
             aria-label="Next step"
-            className="arc-gallery-nav grid h-16 w-16 place-items-center rounded-full text-white sm:h-[4.5rem] sm:w-[4.5rem]"
+            className="arc-gallery-nav grid h-12 w-12 place-items-center rounded-xl text-[#181d26]"
             onClick={() => stepRef.current(1)}
-            onPointerMove={moveGlassHighlight}
           >
-            <ChevronRight aria-hidden="true" className="relative z-10 h-8 w-8" strokeWidth={2.8} />
+            <ChevronRight aria-hidden="true" className="h-7 w-7" strokeWidth={2.4} />
           </button>
         </div>
         {cursor && (
