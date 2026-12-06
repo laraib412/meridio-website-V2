@@ -1,5 +1,5 @@
 import { Container } from '@/components/ui/Container';
-import CardSphere from '@/components/ui/cue-interactive-card-sphere';
+import CardSphere from '@/components/ui/todo-card-sphere';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 
 export function ChallengeSection() {
