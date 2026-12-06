@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { AlertCircle, CheckCircle2, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -11,6 +11,7 @@ import {
   type EnquiryStageValue,
 } from '@/content/enquiry';
 import { createMockEnquiryAdapter } from '@/lib/enquiry/mock-adapter';
+import { ENQUIRY_STAGE_EVENT, isEnquiryStage } from '@/lib/enquiry/stage-selection';
 import type { EnquiryAdapter } from '@/lib/enquiry/types';
 import { collectionEnquirySchema } from '@/lib/validation/enquiry-schema';
 
@@ -55,6 +56,23 @@ export function CollectionEnquiryForm({
 
   // Synchronous ref guard prevents rapid double-click duplicate submissions
   const submittingRef = useRef(false);
+
+  // A "Talk to us about Grow" button elsewhere on the page pre-selects the stage.
+  useEffect(() => {
+    const selectStage = (event: Event) => {
+      const stage = (event as CustomEvent<unknown>).detail;
+      if (!isEnquiryStage(stage)) return;
+      setValues((prev) => ({ ...prev, stage }));
+      setFieldErrors((prev) => {
+        if (!prev.stage) return prev;
+        const next = { ...prev };
+        delete next.stage;
+        return next;
+      });
+    };
+    window.addEventListener(ENQUIRY_STAGE_EVENT, selectStage);
+    return () => window.removeEventListener(ENQUIRY_STAGE_EVENT, selectStage);
+  }, []);
 
   const isSubmitting = submitStatus === 'submitting';
 

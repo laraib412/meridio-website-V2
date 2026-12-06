@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
-type Palette = {
+export type Palette = {
   base: [number, number, number];
   mid: [number, number, number];
   cloud: [number, number, number];
@@ -126,7 +126,7 @@ void main() {
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 
-function FluidAura({
+export function FluidAura({
   palette,
   active,
   pointer,

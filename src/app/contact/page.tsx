@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
-import { RouteFoundationPlaceholder } from '@/components/layout/RouteFoundationPlaceholder';
+import { EnquirySection } from '@/components/sections/EnquirySection';
+import { isEnquiryStage } from '@/lib/enquiry/stage-selection';
 
 export const metadata: Metadata = { title: 'Contact' };
 
-export default function ContactPage() {
-  return (
-    <RouteFoundationPlaceholder
-      routePath="/contact"
-      pageTitle="Collection Enquiry"
-      plannedPhase="Phase 5.3"
-      summary="Dedicated buyer collection enquiry page using the approved 5-field form (with mock submission until Phase 8 Zoho integration) will be implemented in Phase 5.3."
-    />
-  );
+interface ContactPageProps {
+  readonly searchParams: Promise<{ stage?: string | string[] }>;
+}
+
+/** Collection enquiry page. `/contact?stage=grow` opens the form with Grow selected. */
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const { stage } = await searchParams;
+  const defaultStage = isEnquiryStage(stage) ? stage : undefined;
+
+  return <EnquirySection headingLevel="h1" sourcePath="/contact" defaultStage={defaultStage} />;
 }

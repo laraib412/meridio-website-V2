@@ -14,6 +14,8 @@ export interface EnquirySectionProps {
   readonly defaultStage?: EnquiryStageValue;
   readonly sourcePath?: string;
   readonly adapter?: EnquiryAdapter;
+  /** `h1` when the section is the whole page (/contact); `h2` everywhere else. */
+  readonly headingLevel?: 'h1' | 'h2';
 }
 
 /** Deterministic ambient light orbs (avoids Math.random SSR hydration mismatches). */
@@ -38,7 +40,13 @@ const ATELIER_AMBIENT_ORBS = [
  * Meridio's Direction A Deep Ink Charcoal / Warm Umber / Kiln Terracotta /
  * Pure Cotton color grading and 5-field CollectionEnquiryForm contract.
  */
-export function EnquirySection({ defaultStage, sourcePath = '/', adapter }: EnquirySectionProps) {
+export function EnquirySection({
+  defaultStage,
+  sourcePath = '/',
+  adapter,
+  headingLevel = 'h2',
+}: EnquirySectionProps) {
+  const Heading = headingLevel;
   return (
     <SectionBand
       id="enquiry"
@@ -93,7 +101,7 @@ export function EnquirySection({ defaultStage, sourcePath = '/', adapter }: Enqu
             </div>
 
             <div className="space-y-6">
-              <h2
+              <Heading
                 id="enquiry-heading"
                 className="text-[clamp(2.375rem,4.3vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.025em] text-[var(--text-on-dark)]"
               >
@@ -101,7 +109,7 @@ export function EnquirySection({ defaultStage, sourcePath = '/', adapter }: Enqu
                 <span className="font-editorial-italic font-normal text-[var(--accent-tint)]">
                   {HOME_ENQUIRY_CONTENT.headingEmphasis}
                 </span>
-              </h2>
+              </Heading>
 
               <p className="text-body-lead max-w-[42ch] text-[var(--text-on-dark-muted)]">
                 {HOME_ENQUIRY_CONTENT.body}

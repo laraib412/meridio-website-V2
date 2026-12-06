@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { AccordionList } from '@/components/ui/Accordion';
+import { FeeFactorTiles } from '@/components/pricing/FeeFactorTiles';
+import { StartingPointCards, type StartingPoint } from '@/components/pricing/StartingPointCards';
+import { EnquirySection } from '@/components/sections/EnquirySection';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
     'How Meridio scopes its retainer, what support can be included, and how we agree a fee around your work.',
 };
 
-const startingPoints = [
+const startingPoints: readonly StartingPoint[] = [
   {
     id: 'launch',
     name: 'Launch',
@@ -39,7 +42,7 @@ const startingPoints = [
     bestFor:
       'Several ranges that need clear ownership, development records and production follow-through.',
   },
-] as const;
+];
 
 const scopeFactors = [
   {
@@ -93,7 +96,7 @@ export default function PricingPage() {
   return (
     <>
       <SectionBand surface="light" spacing="default" hairlineBottom>
-        <Container className="space-y-10">
+        <Container>
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
             <Eyebrow>PRICING & SCOPE</Eyebrow>
             <h1 className="max-w-[20ch] text-3xl leading-[1.12] font-medium tracking-[-0.04em] text-[var(--text-on-light)] sm:text-5xl">
@@ -106,21 +109,12 @@ export default function PricingPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <ButtonLink href="#pricing-starting-points" variant="primary" size="lg">
-                Find your package <ArrowDown aria-hidden="true" className="h-4 w-4" />
+                Find your starting point <ArrowDown aria-hidden="true" className="h-4 w-4" />
               </ButtonLink>
-              <ButtonLink href="/contact" variant="secondary-light" size="lg">
+              <ButtonLink href="#enquiry" variant="secondary-light" size="lg">
                 Talk to us <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </ButtonLink>
             </div>
-          </div>
-          <div className="mx-auto max-w-3xl rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-sand)] p-7 text-center sm:p-9">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-on-light-muted)]">
-              THE SHORT VERSION
-            </p>
-            <p className="mt-5 text-xl leading-snug text-[var(--text-on-light)]">
-              No good-better-best tiers. No guessing what you’re allowed to ask for. We start with
-              the work and build the right support around it.
-            </p>
           </div>
         </Container>
       </SectionBand>
@@ -137,26 +131,7 @@ export default function PricingPage() {
               conversation, not fixed bundles of work.
             </p>
           </div>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {startingPoints.map((point) => (
-              <article
-                id={point.id}
-                key={point.id}
-                className="scroll-mt-28 rounded-[var(--radius-panel)] border border-[var(--border-light)] bg-[var(--surface-elevated)] p-6 sm:p-8"
-              >
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-on-light-muted)]">
-                  {point.name}
-                </p>
-                <h3 className="mt-5 text-2xl font-medium text-[var(--text-on-light)]">
-                  {point.question}
-                </h3>
-                <p className="mt-4 leading-relaxed text-[var(--text-body)]">{point.description}</p>
-                <p className="mt-6 border-t border-[var(--border-light)] pt-5 text-sm leading-relaxed text-[var(--text-on-light-muted)]">
-                  Best for: {point.bestFor}
-                </p>
-              </article>
-            ))}
-          </div>
+          <StartingPointCards points={startingPoints} />
         </Container>
       </SectionBand>
 
@@ -168,31 +143,15 @@ export default function PricingPage() {
               Three things set your fee.
             </h2>
             <p className="text-body-lead text-[var(--text-body)]">
-              Your package is the starting point. These decide the final number, and we agree it
+              Your retainer is the starting point. These decide the final number, and we agree it
               with you before anything starts.
             </p>
           </div>
-          <ol className="mx-auto max-w-4xl divide-y divide-[var(--border-light)] border-t border-[var(--border-light)]">
-            {scopeFactors.map((factor, index) => (
-              <li key={factor.title} className="grid grid-cols-[2.5rem_1fr] gap-4 py-6">
-                <span className="font-mono text-sm text-[var(--text-on-light-muted)]">
-                  0{index + 1}
-                </span>
-                <div>
-                  <h3 className="text-lg font-medium text-[var(--text-on-light)]">
-                    {factor.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-body)]">
-                    {factor.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <FeeFactorTiles factors={scopeFactors} />
         </Container>
       </SectionBand>
 
-      <SectionBand surface="dark" spacing="default" hairlineBottom className="bg-[#191919]">
+      <SectionBand surface="dark" spacing="default" hairlineBottom>
         <Container className="max-w-5xl space-y-12">
           <div className="mx-auto max-w-3xl space-y-4 text-center">
             <Eyebrow tone="on-dark">FROM HELLO TO A PROPOSAL</Eyebrow>
@@ -252,6 +211,7 @@ export default function PricingPage() {
         </Container>
       </SectionBand>
 
+      <EnquirySection sourcePath="/pricing" />
     </>
   );
 }
