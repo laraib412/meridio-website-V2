@@ -33,7 +33,6 @@ export const HOME_HERO_CONTENT = {
     label: 'See how we work',
     href: '/#how-we-do-it',
   },
-  supportingLine: 'From the first idea to the final production checks.',
   heroArtifacts: [
     {
       id: 'coat-sketch',

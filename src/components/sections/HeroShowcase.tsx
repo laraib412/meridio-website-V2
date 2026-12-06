@@ -67,12 +67,6 @@ export function HeroShowcase() {
                 </ButtonLink>
               </div>
 
-              {/* Supporting Line + Honest Studio Concept Attribution */}
-              <div className="space-y-2 border-t border-[var(--border-light)] pt-5">
-                <p className="font-mono text-xs tracking-[0.03em] text-[var(--text-on-light)]">
-                  {HOME_HERO_CONTENT.supportingLine}
-                </p>
-              </div>
             </div>
 
             {/* Right Column: 3-Column Vertical Up / Down / Up Moving Card Wall */}
