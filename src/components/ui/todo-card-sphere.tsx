@@ -284,7 +284,7 @@ const ART: Record<CardType, (w: number, h: number, o: Card) => string> = {
     <div style="position:absolute;left:52px;top:76px;width:296px;height:384px;background:#fff;border-radius:20px;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(24,29,38,.14);padding:62px 28px 26px;box-sizing:border-box">
       <div style="position:absolute;left:50%;top:16px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:3px solid ${INK};background:${MINT};box-sizing:border-box"></div>
       <div style="${mono(15)}">Sample · fit 3</div>
-      <div style="display:flex;align-items:baseline;gap:14px;margin-top:4px"><span style="${sans(600, 112, INK, 'letter-spacing:-.06em;line-height:1')}">v3</span><span style="${sans(500, 34, 'rgba(24,29,38,.4)', 'text-decoration:line-through')}">v2</span></div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:4px"><span style="${sans(600, 112, INK, 'letter-spacing:-.06em;line-height:1')}">v3</span><span style="${sans(500, 34, 'rgba(24,29,38,.58)', 'text-decoration:line-through')}">v2</span></div>
       <div style="margin-top:16px;display:grid;gap:12px">${[
         'Raise armhole 1 cm',
         'Sleeve −2 cm',

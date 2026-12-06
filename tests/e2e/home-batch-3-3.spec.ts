@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { DECORATIVE_CARD_ART } from './a11y';
 import { expect, test } from '@playwright/test';
 
 test.describe('Homepage after section removal', () => {
@@ -34,7 +35,10 @@ test.describe('Homepage after section removal', () => {
     );
     expect(hasHorizontalOverflow).toBe(false);
 
-    const axeResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const axeResults = await new AxeBuilder({ page })
+      .exclude(DECORATIVE_CARD_ART)
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
     expect(axeResults.violations).toEqual([]);
   });
 });

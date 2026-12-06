@@ -57,6 +57,7 @@ export const HOME_FAQ_CONTENT = {
       question: 'How do you approach sustainability?',
       answer:
         'We look at material options and review the evidence behind supplier claims. We’ll explain what has been checked, what remains unverified and the trade-offs involved.',
+      link: { label: 'More on our approach', href: '/about#sustainability' },
     },
     {
       id: 'virtual-sampling',

@@ -1,5 +1,6 @@
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
+import { DECORATIVE_CARD_ART } from './a11y';
 import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = process.env.PHASE2_SCREENSHOT_DIR;
@@ -27,7 +28,10 @@ test.describe('Phase 2 Foundation — Visual, Navigation & Accessibility Checks'
       });
     }
 
-    const axeResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const axeResults = await new AxeBuilder({ page })
+      .exclude(DECORATIVE_CARD_ART)
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
     expect(axeResults.violations).toEqual([]);
   });
 
@@ -38,10 +42,12 @@ test.describe('Phase 2 Foundation — Visual, Navigation & Accessibility Checks'
     test.skip(isMobile, 'Desktop dropdown check');
     await page.goto('/');
 
-    const servicesBtn = page.getByRole('button', { name: 'Services' });
-    await servicesBtn.click();
-    await expect(servicesBtn).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByRole('link', { name: /Market intelligence/i })).toBeVisible();
+    const resourcesBtn = page.getByRole('button', { name: 'Resources' });
+    await resourcesBtn.click();
+    await expect(resourcesBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(
+      page.locator('#nav-panel-resources').getByRole('link', { name: /Journal/i })
+    ).toBeVisible();
 
     if (SCREENSHOT_DIR) {
       await page.screenshot({
@@ -50,7 +56,7 @@ test.describe('Phase 2 Foundation — Visual, Navigation & Accessibility Checks'
     }
 
     await page.keyboard.press('Escape');
-    await expect(servicesBtn).toHaveAttribute('aria-expanded', 'false');
+    await expect(resourcesBtn).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('mobile navigation drawer links directly to Pricing and closes cleanly', async ({

@@ -19,13 +19,10 @@ describe('Core Team Lanyard Rail — 6 Meridio Core Leads', () => {
   });
 
   it('renders all 6 accessible lanyard badges and flips/closes via keyboard cleanly', () => {
-    render(<CoreTeamRailSection />);
+    render(<CoreTeamRailSection headingLevel="h1" />);
 
     expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: /Meet the core team behind your collection\./i,
-      })
+      screen.getByRole('heading', { level: 1, name: 'The people behind your collection.' })
     ).toBeInTheDocument();
 
     for (const member of MERIDIO_CORE_TEAM) {

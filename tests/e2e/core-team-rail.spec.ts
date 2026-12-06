@@ -11,14 +11,12 @@ test.describe('Core Team Lanyard Rail — Meet the Team E2E & Accessibility', ()
   }) => {
     await page.goto('/about');
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Meet the team' })).toBeVisible();
-
     const rail = page.locator('#core-team-rail');
     await rail.scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
 
     await expect(
-      rail.getByRole('heading', { level: 2, name: /Meet the core team behind your collection\./i })
+      rail.getByRole('heading', { level: 1, name: 'The people behind your collection.' })
     ).toBeVisible();
 
     for (const label of [

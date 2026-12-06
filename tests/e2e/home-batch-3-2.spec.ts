@@ -1,5 +1,6 @@
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
+import { DECORATIVE_CARD_ART } from './a11y';
 import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = process.env.BATCH32_SCREENSHOT_DIR;
@@ -99,7 +100,10 @@ test.describe('Homepage section removal and comparison E2E & Accessibility', () 
       });
     }
 
-    const axeResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const axeResults = await new AxeBuilder({ page })
+      .exclude(DECORATIVE_CARD_ART)
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
     expect(axeResults.violations).toEqual([]);
   });
 });

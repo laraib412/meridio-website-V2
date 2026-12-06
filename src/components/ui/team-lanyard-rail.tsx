@@ -43,6 +43,8 @@ export interface TeamLanyardRailProps extends React.ComponentProps<'section'> {
   items: LanyardMember[];
   eyebrow?: string;
   heading?: string;
+  /** Use h1 when the rail opens the page (e.g. /about). */
+  headingLevel?: 'h1' | 'h2';
   /** Shown under the rail while nobody is selected. */
   caption?: string;
   /** Call to action rendered under the caption. */
@@ -595,6 +597,7 @@ export function TeamLanyardRail({
   items,
   eyebrow,
   heading,
+  headingLevel = 'h2',
   caption,
   action,
   autoplay = false,
@@ -1464,11 +1467,16 @@ export function TeamLanyardRail({
               {eyebrow}
             </p>
           ) : null}
-          {heading ? (
-            <h2 className="text-display-section max-w-2xl text-balance font-medium text-foreground">
-              {heading}
-            </h2>
-          ) : null}
+          {heading
+            ? React.createElement(
+                headingLevel,
+                {
+                  className:
+                    'text-display-section max-w-2xl text-balance font-medium text-foreground',
+                },
+                heading
+              )
+            : null}
         </header>
       )}
 

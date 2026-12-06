@@ -118,7 +118,7 @@ describe('Phase 3 Batch 3.2 — Homepage Sections 05–08 Copy Fidelity & Behavi
     }
   });
 
-  it('renders Section 08 Working Standards with exact 4 blocks and manufacturing network link', () => {
+  it('renders Section 08 Working Standards with exact 4 blocks and a link to the About transparency section', () => {
     render(<WorkingStandardsSection />);
 
     expect(screen.getByText('THE DETAILS MATTER')).toBeInTheDocument();
@@ -132,8 +132,9 @@ describe('Phase 3 Batch 3.2 — Homepage Sections 05–08 Copy Fidelity & Behavi
       expect(screen.getByText(block.description)).toBeInTheDocument();
     }
 
-    expect(
-      screen.getByRole('link', { name: /How we assess production partners/i })
-    ).toHaveAttribute('href', '/manufacturing-network');
+    expect(screen.getByRole('link', { name: /How we work with you/i })).toHaveAttribute(
+      'href',
+      '/about#transparency'
+    );
   });
 });

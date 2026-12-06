@@ -9,21 +9,30 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('Header, Footer & Accordion Primitives', () => {
-  it('renders temporary wordmark, 5 nav groups, Let’s talk CTA, and toggles desktop dropdown with Escape close', () => {
+  it('renders temporary wordmark, the flat nav, Let’s talk CTA, and toggles the Resources dropdown with Escape close', () => {
     render(<Header />);
 
     expect(screen.getByText('Meridio')).toHaveAttribute('data-brand-asset', 'temporary-wordmark');
     expect(screen.getAllByRole('link', { name: 'Let’s talk' }).length).toBeGreaterThanOrEqual(1);
 
-    const servicesButton = screen.getByRole('button', { name: 'Services' });
-    expect(servicesButton).toHaveAttribute('aria-expanded', 'false');
+    for (const [name, href] of [
+      ['Our work', '/work'],
+      ['Pricing', '/pricing'],
+      ['About', '/about'],
+    ]) {
+      expect(screen.getAllByRole('link', { name })[0]).toHaveAttribute('href', href);
+    }
+    expect(screen.queryByRole('button', { name: 'Why Meridio' })).not.toBeInTheDocument();
 
-    fireEvent.click(servicesButton);
-    expect(servicesButton).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('link', { name: /Market intelligence/i })).toBeInTheDocument();
+    const resourcesButton = screen.getByRole('button', { name: 'Resources' });
+    expect(resourcesButton).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(resourcesButton);
+    expect(resourcesButton).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('link', { name: /Journal/i })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(servicesButton).toHaveAttribute('aria-expanded', 'false');
+    expect(resourcesButton).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('renders Footer with approved brief copy and dynamic current copyright year', () => {

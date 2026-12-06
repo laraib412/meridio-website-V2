@@ -372,8 +372,8 @@ export const HOME_WORKING_STANDARDS_CONTENT = {
     },
   ],
   link: {
-    label: 'How we assess production partners',
-    href: '/manufacturing-network',
+    label: 'How we work with you',
+    href: '/about#transparency',
   },
 } as const;
 

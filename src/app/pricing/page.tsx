@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { AccordionList } from '@/components/ui/Accordion';
-import { FeeFactorTiles } from '@/components/pricing/FeeFactorTiles';
+import { FluidTileGrid } from '@/components/sections/FluidTileGrid';
 import { StartingPointCards, type StartingPoint } from '@/components/pricing/StartingPointCards';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { ButtonLink } from '@/components/ui/Button';
@@ -147,7 +147,7 @@ export default function PricingPage() {
               with you before anything starts.
             </p>
           </div>
-          <FeeFactorTiles factors={scopeFactors} />
+          <FluidTileGrid items={scopeFactors} />
         </Container>
       </SectionBand>
 

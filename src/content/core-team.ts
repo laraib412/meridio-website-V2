@@ -18,7 +18,7 @@ export const MERIDIO_CORE_TEAM: LanyardMember[] = [
     drop: 4,
     bio: 'Leads creative vision, range direction and design standards across collections.',
     tags: ['Creative direction', 'Design lead'],
-    links: [{ label: 'Start a brief', href: '/#enquiry' }],
+    links: [{ label: 'Start a brief', href: '#enquiry' }],
   },
   {
     id: 'zain',
@@ -29,7 +29,7 @@ export const MERIDIO_CORE_TEAM: LanyardMember[] = [
     drop: 18,
     bio: 'Turns market signals, buying data and tech systems into clear range decisions.',
     tags: ['Market signals', 'Tech systems'],
-    links: [{ label: 'Start a brief', href: '/#enquiry' }],
+    links: [{ label: 'Start a brief', href: '#enquiry' }],
   },
   {
     id: 'laraib',
@@ -40,7 +40,7 @@ export const MERIDIO_CORE_TEAM: LanyardMember[] = [
     drop: 8,
     bio: 'Keeps schedules, supplier handovers, sampling and production moving on track.',
     tags: ['Production flow', 'Delivery'],
-    links: [{ label: 'Start a brief', href: '/#enquiry' }],
+    links: [{ label: 'Start a brief', href: '#enquiry' }],
   },
   {
     id: 'chayanika',
@@ -51,7 +51,7 @@ export const MERIDIO_CORE_TEAM: LanyardMember[] = [
     drop: 20,
     bio: 'Shapes brand positioning, customer focus and commercial collection strategy.',
     tags: ['Brand strategy', 'Positioning'],
-    links: [{ label: 'Start a brief', href: '/#enquiry' }],
+    links: [{ label: 'Start a brief', href: '#enquiry' }],
   },
   {
     id: 'aman',
@@ -62,7 +62,7 @@ export const MERIDIO_CORE_TEAM: LanyardMember[] = [
     drop: 6,
     bio: 'Guides new brand conversations, partnerships and growth from first hello.',
     tags: ['Partnerships', 'Brand growth'],
-    links: [{ label: 'Start a brief', href: '/#enquiry' }],
+    links: [{ label: 'Start a brief', href: '#enquiry' }],
   },
   {
     id: 'sebukta',
@@ -73,14 +73,14 @@ export const MERIDIO_CORE_TEAM: LanyardMember[] = [
     drop: 15,
     bio: 'Safeguards design ownership, written NDAs and supplier compliance evidence.',
     tags: ['IP & NDA', 'Compliance'],
-    links: [{ label: 'Start a brief', href: '/#enquiry' }],
+    links: [{ label: 'Start a brief', href: '#enquiry' }],
   },
 ];
 
 export const CORE_TEAM_RAIL_COPY = {
-  eyebrow: 'THE PEOPLE BEHIND MERIDIO · SIX CORE LEADS',
-  heading: 'Meet the core team behind your collection.',
+  eyebrow: 'ABOUT MERIDIO · SIX CORE LEADS',
+  heading: 'The people behind your collection.',
   caption: 'Brush along the rail to swing a badge, pull it down on its reel, or click to flip it.',
   ctaLabel: 'Talk with the team',
-  ctaHref: '/#enquiry',
+  ctaHref: '#enquiry',
 } as const;

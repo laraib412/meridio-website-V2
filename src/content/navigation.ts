@@ -5,7 +5,7 @@ export interface NavLinkItem {
 }
 
 export interface NavGroupItem {
-  readonly id: 'pricing' | 'our-work' | 'why-meridio' | 'resources';
+  readonly id: 'our-work' | 'pricing' | 'about' | 'resources';
   readonly label: string;
   readonly href?: string;
   readonly children?: readonly NavLinkItem[];
@@ -23,39 +23,24 @@ export interface SocialLinkItem {
 }
 
 /**
- * Primary navigation structure. Pricing links to one explanation of the retainer model.
+ * Primary navigation: one flat row of pages, each answering one question
+ * (proof, price, people and values), plus Resources while it is being written.
  */
 export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
-  {
-    id: 'pricing',
-    label: 'Pricing',
-    href: '/pricing',
-  },
   {
     id: 'our-work',
     label: 'Our work',
     href: '/work',
   },
   {
-    id: 'why-meridio',
-    label: 'Why Meridio',
-    children: [
-      {
-        label: 'How we work',
-        href: '/#how-we-do-it',
-        description: 'From the first idea to production coordination.',
-      },
-      {
-        label: 'Meet the team',
-        href: '/about',
-        description: 'Design, merchandising and production in one conversation.',
-      },
-      {
-        label: 'Manufacturing network',
-        href: '/manufacturing-network',
-        description: 'How we assess production partners.',
-      },
-    ],
+    id: 'pricing',
+    label: 'Pricing',
+    href: '/pricing',
+  },
+  {
+    id: 'about',
+    label: 'About',
+    href: '/about',
   },
   {
     id: 'resources',
@@ -109,7 +94,8 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: 'Our work', href: '/work' },
       { label: 'About us', href: '/about' },
-      { label: 'Manufacturing network', href: '/manufacturing-network' },
+      { label: 'Transparency', href: '/about#transparency' },
+      { label: 'Sustainability', href: '/about#sustainability' },
     ],
   },
   {

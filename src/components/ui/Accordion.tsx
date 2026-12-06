@@ -8,6 +8,8 @@ export interface AccordionEntry {
   readonly id: string;
   readonly question: string;
   readonly answer: string;
+  /** Optional follow-on link shown under the answer. */
+  readonly link?: { readonly label: string; readonly href: string };
 }
 
 export interface AccordionListProps {
@@ -50,6 +52,18 @@ export function AccordionList({
       <RadixAccordion.Content className="overflow-hidden">
         <div className={cn('pb-6 pr-8 text-[0.9375rem] leading-[1.65] max-w-[62ch]', bodyClass)}>
           {item.answer}
+          {item.link ? (
+            <a
+              href={item.link.href}
+              className={cn(
+                'mt-3 flex w-fit items-center gap-1.5 font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70',
+                titleClass
+              )}
+            >
+              {item.link.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          ) : null}
         </div>
       </RadixAccordion.Content>
     </RadixAccordion.Item>

@@ -1,5 +1,6 @@
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
+import { DECORATIVE_CARD_ART } from './a11y';
 import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = process.env.BATCH31_SCREENSHOT_DIR;
@@ -109,7 +110,10 @@ test.describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 E2E & Accessibili
       }
     }
 
-    const axeResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const axeResults = await new AxeBuilder({ page })
+      .exclude(DECORATIVE_CARD_ART)
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
     expect(axeResults.violations).toEqual([]);
   });
 

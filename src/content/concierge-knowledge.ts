@@ -191,7 +191,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'We can discuss working with your existing factory after reviewing your brief, the factory’s capabilities and how responsibilities would be shared. When sourcing new partners, we compare capability, quotes, quantities, lead times and compliance evidence rather than looking at price alone.\n\nWe keep production geography open and discuss suitable locations once we understand your collection brief.',
       followUps: ['How do you check sustainability claims?', 'How are quality checks handled?'],
-      deepLink: { label: 'How we assess production partners', href: '/manufacturing-network' },
+      deepLink: { label: 'How we work with you', href: '/about#transparency' },
     },
     {
       id: 'comparison-and-agent',
@@ -256,7 +256,7 @@ export function getConciergeKnowledgeTopics(
       answer:
         'We look at material options and review the evidence behind supplier sustainability and compliance claims—explaining what has been checked, what remains unverified, and the trade-offs involved.\n\nFor quality, we use the approved sample and agreed specifications as the reference for production checks and follow up early on delivery risks.',
       followUps: ['How do you assess production partners?', 'What happens after I enquire?'],
-      deepLink: { label: 'Manufacturing Network', href: '/manufacturing-network' },
+      deepLink: { label: 'Our approach to sustainability', href: '/about#sustainability' },
     },
     {
       id: 'process-and-enquiry',
