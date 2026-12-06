@@ -5,7 +5,7 @@ export interface NavLinkItem {
 }
 
 export interface NavGroupItem {
-  readonly id: 'services' | 'pricing' | 'our-work' | 'why-meridio' | 'resources';
+  readonly id: 'pricing' | 'our-work' | 'why-meridio' | 'resources';
   readonly label: string;
   readonly href?: string;
   readonly children?: readonly NavLinkItem[];
@@ -26,32 +26,6 @@ export interface SocialLinkItem {
  * Primary navigation structure. Pricing links to one explanation of the retainer model.
  */
 export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
-  {
-    id: 'services',
-    label: 'Services',
-    children: [
-      {
-        label: 'Market intelligence',
-        href: '/#how-we-do-it',
-        description: 'Market data, buying patterns, trend analysis and forecasting.',
-      },
-      {
-        label: 'Collection design',
-        href: '/#how-we-do-it',
-        description: 'Shapes, colours, fabrics and details developed together.',
-      },
-      {
-        label: 'Technical development & sampling',
-        href: '/#how-we-do-it',
-        description: 'Tech packs, fit reviews and structured sample revisions.',
-      },
-      {
-        label: 'Sourcing & production support',
-        href: '/#how-we-do-it',
-        description: 'Supplier comparisons, quality checks and delivery follow-up.',
-      },
-    ],
-  },
   {
     id: 'pricing',
     label: 'Pricing',
