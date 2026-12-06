@@ -9,48 +9,48 @@ export const HOW_WE_DO_IT_STEPS = [
     title: 'Read the room.',
     subtitle:
       'Market intelligence, competitor analysis and trend forecasts, focused on your customer.',
-    image: '/videos/step-01-poster.jpg',
+    image: '/videos/step-01-cover.jpg',
     video: '/videos/step-01-will-it-sell.mp4',
-    alt: 'Video thumbnail showing market data and a capsule brief',
+    alt: 'Will it sell? opening frame',
   },
   {
     title: 'Give the idea shape.',
     subtitle:
       'Collection strategy, design, colours and materials, built around your brand and target price.',
-    image: '/videos/step-02-poster.jpg',
+    image: '/videos/step-02-cover.jpg',
     video: '/videos/step-02-give-it-shape.mp4',
-    alt: 'Video thumbnail showing a garment sketch and design details',
+    alt: 'Now you know opening frame',
   },
   {
     title: 'Work out the details.',
     subtitle:
       'Tech packs, patterns, virtual samples and physical fittings. Review, refine, approve.',
-    image: '/videos/step-03-poster.jpg',
+    image: '/videos/step-03-cover.jpg',
     video: '/videos/step-03-work-out-the-details.mp4',
-    alt: 'Video thumbnail showing garment fit revisions and review notes',
+    alt: 'Shaped and signed opening frame',
   },
   {
     title: 'Find the right fit.',
     subtitle: 'Source fabrics and trims, assess factories, compare quotes and negotiate costs.',
-    image: '/images/concepts/showcase-sourcing-comparison.png',
+    image: '/videos/step-04-cover.jpg',
     video: '/videos/step-04-find-the-right-fit.mp4',
-    alt: 'Studio concept supplier quote comparison with lead times and factory checks',
+    alt: 'Nothing left to guess opening frame',
   },
   {
     title: 'Stay on the floor.',
     subtitle:
       'Coordinate production, follow up with suppliers and check quality against approved standards.',
-    image: '/images/concepts/showcase-fit-review.png',
+    image: '/videos/step-05-cover.jpg',
     video: '/videos/step-05-stay-on-the-floor.mp4',
-    alt: 'Studio concept fit and quality review log with observations and revisions',
+    alt: '300 pieces, 300 chances to slip opening frame',
   },
   {
     title: 'Get it out the door.',
     subtitle:
       'Coordinate final inspections, packing and dispatch. Track shipment progress and flag delays.',
-    image: '/images/concepts/service-production-tracker.png',
+    image: '/videos/step-06-cover.jpg',
     video: '/videos/step-06-get-it-out-the-door.mp4',
-    alt: 'Studio concept production schedule tracking final approvals and dispatch',
+    alt: 'Packed box opening frame',
   },
 ] as const;
 
@@ -67,10 +67,12 @@ export function HowWeDoItSection() {
       className={hostGrotesk.className}
     >
       <ArcGallery
-        items={HOW_WE_DO_IT_STEPS.map((step) => ({
+        items={HOW_WE_DO_IT_STEPS.map((step, index) => ({
+          stepNumber: index + 1,
           title: step.title,
           caption: step.subtitle,
           image: step.image,
+          imageZoom: 1,
           video: 'video' in step ? step.video : undefined,
         }))}
         ratio={4 / 3}

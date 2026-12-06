@@ -4,8 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
 export type ArcItem = {
+  /** Optional number shown before the title. */
+  stepNumber?: number;
   /** The picture. */
   image: string;
+  /** Picture crop: 1 shows the full 4:3 source frame. */
+  imageZoom?: number;
   /** The name above the picture. */
   title: string;
   /** A line or two under the picture. */
@@ -76,6 +80,7 @@ uniform vec2 uSize;
 uniform vec4 uImg;
 uniform float uRadius;
 uniform float uPhotoAspect;
+uniform float uPhotoZoom;
 uniform float uPar;
 uniform float uSplit;
 uniform float uReveal;
@@ -87,7 +92,7 @@ out vec4 o;
 vec2 photoUv(vec2 local) {
   float rect = uImg.z / uImg.w;
   vec2 fit = rect > uPhotoAspect ? vec2(1.0, uPhotoAspect / rect) : vec2(rect / uPhotoAspect, 1.0);
-  fit /= 1.38;
+  fit /= uPhotoZoom;
   return (local - 0.5) * fit + 0.5 + vec2(uPar * (1.0 - fit.x) * 0.5, 0.0);
 }
 
@@ -251,6 +256,7 @@ export function ArcGallery({
       img: u('uImg'),
       radius: u('uRadius'),
       aspect: u('uPhotoAspect'),
+      zoom: u('uPhotoZoom'),
       par: u('uPar'),
     };
 
@@ -315,10 +321,14 @@ export function ArcGallery({
       c.height = ch;
       const g = c.getContext('2d')!;
       const name = size.name * dpr;
-      g.font = `${titleWeight} ${name}px ${family}`;
       g.fillStyle = accent;
       g.textBaseline = 'top';
-      g.fillText(it.title, 0, 0);
+      if (it.stepNumber !== undefined) {
+        g.font = `400 ${name * 0.8}px ${family}`;
+        g.fillText(String(it.stepNumber), 0, name * 0.1);
+      }
+      g.font = `${titleWeight} ${name}px ${family}`;
+      g.fillText(it.title, it.stepNumber !== undefined ? name * 1.4 : 0, 0);
       const top = size.top * dpr;
       const ih = size.img * dpr;
       if (it.caption) {
@@ -460,6 +470,7 @@ export function ArcGallery({
           U.aspect,
           pictures[i]!.naturalWidth ? pictures[i]!.naturalWidth / pictures[i]!.naturalHeight : ratio
         );
+        gl.uniform1f(U.zoom, items[i]?.imageZoom ?? 1.38);
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, photos[i]!);
         gl.activeTexture(gl.TEXTURE0);
@@ -731,7 +742,10 @@ export function ArcGallery({
             .concat(items.slice(0, 2))
             .map((it) => (
               <div key={it.title} className="w-[80vw] shrink-0 sm:w-[min(36vw,480px)]">
-                <p className="mb-3 text-lg font-medium">{it.title}</p>
+                <p className="mb-3 flex items-baseline gap-4 text-lg font-medium">
+                  {it.stepNumber !== undefined && <span className="text-base font-normal">{it.stepNumber}</span>}
+                  <span>{it.title}</span>
+                </p>
                 <div
                   className="aspect-[4/3] rounded-xl bg-cover bg-center"
                   style={{ backgroundImage: `url(${it.image})` }}
@@ -788,9 +802,9 @@ export function ArcGallery({
           {items.map((it, i) => (
             <li key={i}>
               {it.href ? (
-                <a href={it.href}>{`${it.title} ${it.caption ?? ''}`}</a>
+                <a href={it.href}>{`${it.stepNumber ?? ''} ${it.title} ${it.caption ?? ''}`}</a>
               ) : (
-                `${it.title} ${it.caption ?? ''}`
+                `${it.stepNumber ?? ''} ${it.title} ${it.caption ?? ''}`
               )}
             </li>
           ))}
