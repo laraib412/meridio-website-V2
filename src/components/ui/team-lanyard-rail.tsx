@@ -2,12 +2,6 @@
 
 import * as React from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Mail } from 'lucide-react';
-
-export interface LanyardLink {
-  label: string;
-  href: string;
-}
 
 export interface LanyardMember {
   id: string;
@@ -22,8 +16,6 @@ export interface LanyardMember {
   bio?: string;
   /** Short chips on the back such as "Design direction" or "Market signals". */
   tags?: string[];
-  /** Contact links on the back. */
-  links?: LanyardLink[];
   /** Team colour: chart token 1–5 for the woven ribbon and badge band. */
   tone?: 1 | 2 | 3 | 4 | 5;
   /** Extra lanyard length in pixels at a 124 px badge; it scales with the badge. */
@@ -101,64 +93,6 @@ const PLASTIC =
 
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
-}
-
-function hash(text: string) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function random(seed: number) {
-  let a = seed || 1;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function qrPath(seed: number) {
-  const size = 21;
-  const next = random(seed);
-  const corners = [
-    [0, 0],
-    [size - 7, 0],
-    [0, size - 7],
-  ];
-  let d = '';
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const corner = corners.find(
-        ([cx = 0, cy = 0]) => x >= cx && x < cx + 7 && y >= cy && y < cy + 7
-      );
-      const quiet = (x < 8 && y < 8) || (x >= size - 8 && y < 8) || (x < 8 && y >= size - 8);
-      let on: boolean;
-      if (corner)
-        on = Math.max(Math.abs(x - (corner[0] ?? 0) - 3), Math.abs(y - (corner[1] ?? 0) - 3)) !== 2;
-      else if (quiet) on = false;
-      else if (x === 6 || y === 6) on = (x + y) % 2 === 0;
-      else on = next() > 0.52;
-      if (on) d += `M${x} ${y}h1v1h-1z`;
-    }
-  }
-  return d;
-}
-
-function barcode(seed: number) {
-  const next = random(seed ^ 0x9e3779b9);
-  let x = 0;
-  let d = '';
-  while (x < 92) {
-    const w = 1 + Math.floor(next() * 3);
-    d += `M${x} 0h${w}v20h-${w}z`;
-    x += w + 1 + Math.floor(next() * 2.2);
-  }
-  return { d, width: x };
 }
 
 function soft(distance: number, max: number) {
@@ -367,16 +301,6 @@ function cardEdge(s: Sim, g: EdgeGeometry, i: number, side: 1 | -1) {
   ] as const;
 }
 
-function LinkIcon({ label }: { label: string }) {
-  if (/mail|@/i.test(label)) {
-    return <Mail aria-hidden="true" className="size-[1.05em] shrink-0" strokeWidth={1.6} />;
-  }
-  return <ArrowUpRight aria-hidden="true" className="size-[1.05em] shrink-0" strokeWidth={1.7} />;
-}
-
-const LINK_ROW =
-  'inline-flex items-center gap-[0.3em] rounded-[0.4em] px-[0.3em] py-[0.14em] text-[0.68em] font-medium leading-tight';
-
 function Band({ tone, tall }: { tone: string; tall?: boolean }) {
   return (
     <span
@@ -452,13 +376,8 @@ const BadgeFaces = React.memo(function BadgeFaces({
   item: LanyardMember;
   tone: string;
 }) {
-  const seed = React.useMemo(() => hash(`${item.id}:${item.name}`), [item.id, item.name]);
-  const qr = React.useMemo(() => qrPath(seed), [seed]);
-  const bars = React.useMemo(() => barcode(seed), [seed]);
-  const digits = String(seed % 1000000000).padStart(9, '0');
   const [failed, setFailed] = React.useState(false);
   const tags = (item.tags ?? []).slice(0, 3);
-  const links = (item.links ?? []).slice(0, 3);
   const hasImage = Boolean(item.image) && !failed;
 
   return (
@@ -503,19 +422,6 @@ const BadgeFaces = React.memo(function BadgeFaces({
             {item.team}
           </span>
         ) : null}
-        <span className="mt-auto block w-full border-t border-dashed border-border pt-[0.5em]">
-          <svg
-            aria-hidden="true"
-            viewBox={`0 0 ${bars.width} 20`}
-            preserveAspectRatio="none"
-            className="block h-[1.5em] w-full text-foreground/80"
-          >
-            <path d={bars.d} fill="currentColor" />
-          </svg>
-          <span className="mt-[0.25em] block text-center font-mono text-[0.52em] tracking-[0.32em] text-muted-foreground">
-            {digits}
-          </span>
-        </span>
         <Finish />
       </span>
 
@@ -553,27 +459,6 @@ const BadgeFaces = React.memo(function BadgeFaces({
             ))}
           </span>
         ) : null}
-        {links.length > 0 ? (
-          <span
-            aria-hidden="true"
-            className="absolute bottom-[0.75em] left-[0.6em] flex flex-col items-start gap-[0.1em] transition-opacity duration-150 motion-reduce:transition-none"
-            style={{ opacity: 'var(--drawn, 1)' }}
-          >
-            {links.map((link) => (
-              <span key={link.label} className={LINK_ROW}>
-                <LinkIcon label={link.label} />
-                {link.label}
-              </span>
-            ))}
-          </span>
-        ) : null}
-        <svg
-          aria-hidden="true"
-          viewBox="-1 -1 23 23"
-          className="absolute bottom-[0.8em] right-[0.8em] size-[3.8em] text-foreground"
-        >
-          <path d={qr} fill="currentColor" />
-        </svg>
         <Finish />
       </span>
 
@@ -621,7 +506,6 @@ export function TeamLanyardRail({
   const buttons = React.useRef<(HTMLButtonElement | null)[]>([]);
   const flips = React.useRef<(HTMLSpanElement | null)[]>([]);
   const shadows = React.useRef<(HTMLSpanElement | null)[]>([]);
-  const linkLayers = React.useRef<(HTMLDivElement | null)[]>([]);
   const sim = React.useRef(emptySim());
   const [size, setSize] = React.useState({ width: 0, W: MAX_W, carousel: false });
   const [innerActive, setInnerActive] = React.useState<number | null>(null);
@@ -693,10 +577,6 @@ export function TeamLanyardRail({
   const setFlipped = React.useCallback((index: number | null) => {
     const L = live.current;
     if (L.flipped === index) return;
-    const old = L.flipped;
-    if (old !== null && linkLayers.current[old]?.contains(document.activeElement)) {
-      buttons.current[old]?.focus({ preventScroll: true });
-    }
     L.flipped = index;
     if (!L.flippedControlled) setInnerFlipped(index);
     callbacks.current.onFlippedChange?.(index);
@@ -775,13 +655,6 @@ export function TeamLanyardRail({
       shadow.style.transform = `translate3d(${(g.W * 0.045 + lift * 3 * g.u).toFixed(2)}px,${(g.H * 0.03 + lift * 7 * g.u).toFixed(2)}px,0) scale(${(Math.max(0.12, facing) * (1 + 0.03 * lift + 0.05 * pop)).toFixed(3)},${(1 + 0.03 * lift + 0.05 * pop).toFixed(3)})`;
       shadow.style.opacity = (0.72 + 0.28 * lift).toFixed(3);
     }
-    const layer = linkLayers.current[i];
-    const on = !!layer && Math.abs(ry - 180) < (layer.style.visibility === 'visible' ? 24 : 9);
-    if (layer) {
-      layer.style.opacity = on ? '1' : '0';
-      layer.style.visibility = on ? 'visible' : 'hidden';
-    }
-    flip?.style.setProperty('--drawn', on ? '0' : '1');
   }, []);
 
   const step = React.useCallback(
@@ -1557,7 +1430,6 @@ export function TeamLanyardRail({
           const reelTop = g.reelTops[i] ?? 0;
           const clipTop = g.clipTops[i] ?? 0;
           const cardOffset = (g.cardTops[i] ?? 0) - clipTop;
-          const links = (item.links ?? []).slice(0, 3);
           return (
             <div
               key={item.id}
@@ -1815,41 +1687,6 @@ export function TeamLanyardRail({
                       }}
                     />
                   </span>
-                  {isFlipped && links.length > 0 ? (
-                    <div
-                      ref={(node) => {
-                        linkLayers.current[i] = node;
-                      }}
-                      data-links
-                      className="pointer-events-none absolute left-0 transition-opacity duration-150 motion-reduce:transition-none"
-                      style={{
-                        top: cardOffset,
-                        width: W,
-                        height: g.H,
-                        fontSize: base,
-                        opacity: 0,
-                        visibility: 'hidden',
-                      }}
-                    >
-                      <div className="absolute bottom-[0.75em] left-[0.6em] flex flex-col items-start gap-[0.1em]">
-                        {links.map((link) => (
-                          <a
-                            key={link.label}
-                            href={link.href}
-                            onPointerDown={(event) => {
-                              event.stopPropagation();
-                              stop();
-                            }}
-                            onFocus={stop}
-                            className={`${LINK_ROW} pointer-events-auto text-card-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring`}
-                          >
-                            <LinkIcon label={link.label} />
-                            {link.label}
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
                 </span>
               </span>
             </div>
