@@ -13,7 +13,7 @@ describe('Core Team Lanyard Rail — 6 Meridio Core Leads', () => {
       'Zain: Tech & Market Intelligence',
       'Laraib: Operations',
       'Chayanika: Creative Brand Strategist',
-      'Aman: Sales & Marketing',
+      'Vinod: Merchandising & Fit Specialist',
       'Sebukta: Legal & Compliance',
     ]);
   });

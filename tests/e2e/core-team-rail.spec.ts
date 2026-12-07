@@ -24,7 +24,7 @@ test.describe('Core Team Lanyard Rail — Meet the Team E2E & Accessibility', ()
       'Zain, Tech & Market Intelligence',
       'Laraib, Operations',
       'Chayanika, Creative Brand Strategist',
-      'Aman, Sales & Marketing',
+      'Vinod, Merchandising & Fit Specialist',
       'Sebukta, Legal & Compliance',
     ]) {
       await expect(rail.getByRole('button', { name: label })).toBeAttached();

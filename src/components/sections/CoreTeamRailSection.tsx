@@ -7,7 +7,7 @@ import { CORE_TEAM_RAIL_COPY, MERIDIO_CORE_TEAM } from '@/content/core-team';
 /**
  * Interactive Core Team Lanyard Rail on the Meet the Team page.
  *
- * Showcases the 6 core Meridio leads (Anshita, Zain, Laraib, Chayanika, Aman,
+ * Showcases the 6 core Meridio leads (Anshita, Zain, Laraib, Chayanika, Vinod,
  * Sebukta) on Direction A Atelier Ecru with physics-driven swinging, pullable
  * retractable reels, horizontal sliding, and 180-degree card flipping.
  */

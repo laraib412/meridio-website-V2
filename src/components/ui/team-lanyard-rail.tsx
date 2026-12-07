@@ -530,12 +530,12 @@ const BadgeFaces = React.memo(function BadgeFaces({
           <span className="block truncate text-[0.95em] font-semibold leading-tight">
             {item.name}
           </span>
-          <span className="block truncate text-[0.68em] leading-snug text-muted-foreground">
+          <span className="line-clamp-2 block text-[0.68em] leading-snug text-muted-foreground">
             {item.role}
           </span>
         </span>
         {item.bio ? (
-          <span className="absolute inset-x-[0.85em] top-[4.85em] block">
+          <span className="absolute inset-x-[0.85em] top-[5.35em] block">
             <span data-bio className="line-clamp-3 block text-[0.7em] leading-[1.38]">
               {item.bio}
             </span>
