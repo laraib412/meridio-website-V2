@@ -8,49 +8,50 @@ export const HOW_WE_DO_IT_STEPS = [
   {
     title: 'Read the room.',
     subtitle:
-      'Market intelligence, competitor analysis and trend forecasts, focused on your customer.',
+      'Guessing is the most expensive part of a collection. Our analysis turns market data into a dashboard you can actually decide from.',
     image: '/videos/step-01-cover.jpg',
     video: '/videos/step-01-will-it-sell.mp4',
-    alt: 'Will it sell? opening frame',
+    alt: 'Will it sell? title card',
   },
   {
     title: 'Give the idea shape.',
     subtitle:
-      'Collection strategy, design, colours and materials, built around your brand and target price.',
+      'A pile of good pieces isn’t a collection. We plan the range and assortment so original designs stand out and still work as one.',
     image: '/videos/step-02-cover.jpg',
     video: '/videos/step-02-give-it-shape.mp4',
-    alt: 'Now you know opening frame',
+    alt: 'Now give it shape. title card',
   },
   {
     title: 'Work out the details.',
     subtitle:
-      'Tech packs, patterns, virtual samples and physical fittings. Review, refine, approve.',
+      'Every extra sample round costs weeks and money. Detailed tech packs and virtual samples catch mistakes before the factory makes them.',
     image: '/videos/step-03-cover.jpg',
     video: '/videos/step-03-work-out-the-details.mp4',
-    alt: 'Shaped and signed opening frame',
+    alt: 'Now sweat the small stuff. title card',
   },
   {
     title: 'Find the right fit.',
-    subtitle: 'Source fabrics and trims, assess factories, compare quotes and negotiate costs.',
+    subtitle:
+      'The cheapest quote is rarely the cheapest order. We assess factories, compare quotes line by line and negotiate before you commit.',
     image: '/videos/step-04-cover.jpg',
     video: '/videos/step-04-find-the-right-fit.mp4',
-    alt: 'Nothing left to guess opening frame',
+    alt: 'Now find who makes it. title card',
   },
   {
     title: 'Stay on the floor.',
     subtitle:
-      'Coordinate production, follow up with suppliers and check quality against approved standards.',
+      'A fault found on arrival is a fault you’ve already paid for. We check quality during production, against the sample you approved.',
     image: '/videos/step-05-cover.jpg',
     video: '/videos/step-05-stay-on-the-floor.mp4',
-    alt: '300 pieces, 300 chances to slip opening frame',
+    alt: '300 pieces, 300 chances to slip title card',
   },
   {
     title: 'Get it out the door.',
     subtitle:
-      'Coordinate final inspections, packing and dispatch. Track shipment progress and flag delays.',
+      'A late shipment can cost you the launch. We run final inspections, track the shipment and flag delays early, not after the fact.',
     image: '/videos/step-06-cover.jpg',
     video: '/videos/step-06-get-it-out-the-door.mp4',
-    alt: 'Packed box opening frame',
+    alt: 'Now the hard part. title card',
   },
 ] as const;
 
@@ -77,7 +78,8 @@ export function HowWeDoItSection() {
         }))}
         ratio={4 / 3}
         accent="#181d26"
-        ink="#41454d"
+        leadInk="#181d26"
+        ink="#5f646d"
         titleWeight={500}
         captionWeight={400}
         cursor={

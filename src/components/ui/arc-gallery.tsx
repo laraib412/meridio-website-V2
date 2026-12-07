@@ -34,6 +34,8 @@ type Props = {
   accent?: string;
   /** Colour of the captions. */
   ink?: string;
+  /** Colour of each caption's first sentence, so it is read before the rest. Defaults to ink. */
+  leadInk?: string;
   /** Font weight of the names. */
   titleWeight?: number;
   /** Font weight of the captions. */
@@ -46,6 +48,22 @@ type Props = {
 };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/** Breaks a caption into lines no wider than maxWidth in the context's current font. Lines hold word indexes. */
+function wrapCaption(g: CanvasRenderingContext2D, caption: string, maxWidth: number) {
+  const words = caption.split(' ');
+  const lines: number[][] = [];
+  let line: number[] = [];
+  words.forEach((word, i) => {
+    const test = [...line, i].map((j) => words[j]).join(' ');
+    if (line.length && g.measureText(test).width > maxWidth) {
+      lines.push(line);
+      line = [i];
+    } else line.push(i);
+  });
+  if (line.length) lines.push(line);
+  return { words, lines };
+}
 
 const VERT = `#version 300 es
 in vec2 aPos;
@@ -139,6 +157,7 @@ export function ArcGallery({
   ratio = 1.48,
   accent = '#9db4ff',
   ink = 'rgba(255,255,255,0.7)',
+  leadInk = ink,
   titleWeight = 500,
   captionWeight = 400,
   cursor,
@@ -304,6 +323,7 @@ export function ArcGallery({
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     };
     const family = getComputedStyle(pane).fontFamily;
+    const meter = document.createElement('canvas').getContext('2d')!;
     let W = 0;
     let H = 0;
     let dpr = 1;
@@ -334,18 +354,31 @@ export function ArcGallery({
       if (it.caption) {
         const fsz = size.cap * dpr;
         g.font = `${captionWeight} ${fsz}px ${family}`;
-        g.fillStyle = ink;
-        let line = '';
+        const { words, lines } = wrapCaption(g, it.caption, size.wrap * dpr);
+        // Words up to the first full stop are the lead sentence.
+        const leadEnd = words.findIndex((word) => /[.!?]$/.test(word)) + 1;
         let y = top + ih + fsz * 1.1;
-        for (const word of it.caption.split(' ')) {
-          const test = line ? `${line} ${word}` : word;
-          if (g.measureText(test).width > size.wrap * dpr && line) {
-            g.fillText(line, 0, y);
-            line = word;
-            y += fsz * 1.35;
-          } else line = test;
+        for (const line of lines) {
+          const lead = line
+            .filter((j) => j < leadEnd)
+            .map((j) => words[j])
+            .join(' ');
+          const rest = line
+            .filter((j) => j >= leadEnd)
+            .map((j) => words[j])
+            .join(' ');
+          let x = 0;
+          if (lead) {
+            g.fillStyle = leadInk;
+            g.fillText(lead, 0, y);
+            x = g.measureText(`${lead} `).width;
+          }
+          if (rest) {
+            g.fillStyle = ink;
+            g.fillText(rest, x, y);
+          }
+          y += fsz * 1.35;
         }
-        if (line) g.fillText(line, 0, y);
       }
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, textures[i]!);
@@ -371,15 +404,27 @@ export function ArcGallery({
         ? Math.min(W * 0.8, 380)
         : upright
           ? Math.min(W * 0.64, 560)
-          : Math.min(W * 0.36, 600, (H * 0.72) / (0.044 * 1.6 + 1 / ratio + 0.033 * 5.15));
-      // A panel: the name, the picture and up to three lines of caption under it. The type scales with the panel but
-      // never drops below a readable size on small screens, and wraps wider there.
+          : Math.min(
+              W * 0.36,
+              600,
+              (H * 0.72) / (0.044 * 1.6 + 1 / ratio + 0.033 * (1.1 + 1.35 * 4))
+            );
+      // A panel: the name, the picture and the caption under it. The type scales with the panel but never drops below
+      // a readable size on small screens. Every panel gets as many caption lines as the longest caption needs at this
+      // size, measured exactly as paint() draws them, so no caption is ever cut short.
       const name = Math.max(w * 0.044, 18);
       const cap = Math.max(w * 0.033, 16);
-      const wrap = phone ? w * 0.92 : w * 0.66;
+      const wrap = w * (phone ? 0.96 : 0.9);
       const top = name * 1.6;
       const img = w / ratio;
-      size = { w, h: top + img + cap * (1.1 + 1.35 * 3), img, top, name, cap, wrap };
+      meter.font = `${captionWeight} ${cap * dpr}px ${family}`;
+      const lines = Math.max(
+        1,
+        ...items.map((it) =>
+          it.caption ? wrapCaption(meter, it.caption, wrap * dpr).lines.length : 0
+        )
+      );
+      size = { w, h: top + img + cap * (1.1 + 1.35 * lines), img, top, name, cap, wrap };
       gap = phone ? 14 : upright ? 18 : 22;
       paintAll();
     };
@@ -568,7 +613,7 @@ export function ArcGallery({
       if (loaded.some((ok) => !ok)) return;
       document.fonts.ready.then(() => {
         if (disposed) return;
-        paintAll();
+        layout(); // measure the captions again in the loaded font, then repaint
         items.forEach((_, i) => upload(i));
         born = performance.now();
         wake();
@@ -721,7 +766,7 @@ export function ArcGallery({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [items, accent, ink, titleWeight, captionWeight, ratio]);
+  }, [items, accent, ink, leadInk, titleWeight, captionWeight, ratio]);
 
   return (
     <section className={`relative ${className}`}>
@@ -743,7 +788,9 @@ export function ArcGallery({
             .map((it) => (
               <div key={it.title} className="w-[80vw] shrink-0 sm:w-[min(36vw,480px)]">
                 <p className="mb-3 flex items-baseline gap-4 text-lg font-medium">
-                  {it.stepNumber !== undefined && <span className="text-base font-normal">{it.stepNumber}</span>}
+                  {it.stepNumber !== undefined && (
+                    <span className="text-base font-normal">{it.stepNumber}</span>
+                  )}
                   <span>{it.title}</span>
                 </p>
                 <div

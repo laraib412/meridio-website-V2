@@ -95,31 +95,32 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
       {
         title: 'Read the room.',
         subtitle:
-          'Market intelligence, competitor analysis and trend forecasts, focused on your customer.',
+          'Guessing is the most expensive part of a collection. Our analysis turns market data into a dashboard you can actually decide from.',
       },
       {
         title: 'Give the idea shape.',
         subtitle:
-          'Collection strategy, design, colours and materials, built around your brand and target price.',
+          'A pile of good pieces isn’t a collection. We plan the range and assortment so original designs stand out and still work as one.',
       },
       {
         title: 'Work out the details.',
         subtitle:
-          'Tech packs, patterns, virtual samples and physical fittings. Review, refine, approve.',
+          'Every extra sample round costs weeks and money. Detailed tech packs and virtual samples catch mistakes before the factory makes them.',
       },
       {
         title: 'Find the right fit.',
-        subtitle: 'Source fabrics and trims, assess factories, compare quotes and negotiate costs.',
+        subtitle:
+          'The cheapest quote is rarely the cheapest order. We assess factories, compare quotes line by line and negotiate before you commit.',
       },
       {
         title: 'Stay on the floor.',
         subtitle:
-          'Coordinate production, follow up with suppliers and check quality against approved standards.',
+          'A fault found on arrival is a fault you’ve already paid for. We check quality during production, against the sample you approved.',
       },
       {
         title: 'Get it out the door.',
         subtitle:
-          'Coordinate final inspections, packing and dispatch. Track shipment progress and flag delays.',
+          'A late shipment can cost you the launch. We run final inspections, track the shipment and flag delays early, not after the fact.',
       },
     ]);
 
