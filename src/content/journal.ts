@@ -32,6 +32,223 @@ export interface JournalArticle {
 
 export const JOURNAL_ARTICLES: readonly JournalArticle[] = [
   {
+    slug: 'sample-revisions-technical-brief',
+    category: 'Product development',
+    title: 'The sample came back wrong. What happens next?',
+    description:
+      'A sample can reveal a problem or create another round of guesswork. The difference is usually in the brief, the feedback and who owns the decision.',
+    publishedAt: '2026-12-07',
+    dateLabel: '7 December 2026',
+    readTime: '4 min read',
+    hero: {
+      src: '/images/journal/sample-development.jpg',
+      alt: 'Tailor marking fabric at a worktable in a studio',
+      caption: 'A sample is useful when it answers a specific question.',
+      credit: 'Tima Miroshnichenko / Pexels',
+      creditUrl:
+        'https://www.pexels.com/photo/a-couturier-marking-a-gray-fabric-on-a-table-6766297/',
+    },
+    lead: 'The first sample arrives. The fit feels off. The fabric behaves differently from the reference. Someone asks for another round, but nobody has agreed which problem that round is meant to solve.',
+    sections: [
+      {
+        heading: 'A revision needs a diagnosis',
+        paragraphs: [
+          {
+            text: '“Make it better” is understandable feedback in a fitting room, but it is hard to make from. Separate what you are seeing: silhouette, measurements, construction, material behaviour, finishing or a mismatch with the original brief. Decide what needs changing and what is already approved.',
+          },
+          {
+            text: 'Then make one person responsible for consolidating comments. If the designer, buyer and factory each leave different instructions, the next sample may be a response to three different products.',
+          },
+        ],
+      },
+      {
+        heading: 'The tech pack is the memory of the decision',
+        paragraphs: [
+          {
+            text: 'Measurements, construction details, materials and tolerances should be updated alongside the sample comments. Otherwise, a correction that was obvious in a meeting can disappear when the next person opens the file.',
+          },
+          {
+            text: 'McKinsey’s work on fashion sourcing identifies digital sampling and improved product-development processes as ways companies are trying to gain speed and flexibility. The useful lesson is process discipline: a faster sample is only progress if the underlying decisions are clear.',
+            sourceUrl:
+              'https://www.mckinsey.com/industries/retail/our-insights/revamping-fashion-sourcing-speed-and-flexibility-to-the-fore',
+            sourceLabel: 'McKinsey on product development',
+          },
+        ],
+        image: {
+          src: '/images/journal/fabric-selection.jpg',
+          alt: 'Hands comparing fabric samples on a table',
+          caption: 'Material choices belong in the same conversation as fit and construction.',
+          credit: 'Helena Lopes / Pexels',
+          creditUrl:
+            'https://www.pexels.com/photo/woman-hands-and-colorful-fabric-samples-9492760/',
+        },
+      },
+      {
+        heading: 'Before you request sample two',
+        paragraphs: [
+          {
+            text: 'Ask four things: What failed against the agreed brief? What exactly changes? Who signs off the change? Does it affect cost or the delivery date? Those answers turn a new sample into a test instead of another expensive opinion.',
+          },
+          {
+            text: 'This is the work between design and production that can be easy to underestimate. A team that keeps the brief, technical detail and supplier feedback connected gives each revision a purpose.',
+          },
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'McKinsey — Revamping fashion sourcing: Speed and flexibility to the fore',
+        url: 'https://www.mckinsey.com/industries/retail/our-insights/revamping-fashion-sourcing-speed-and-flexibility-to-the-fore',
+      },
+    ],
+  },
+  {
+    slug: 'lowest-fob-total-cost',
+    category: 'Sourcing & costing',
+    title: 'The lowest quote can become the most expensive choice',
+    description:
+      'Before choosing a factory on unit price, check what the quote includes, what the product needs and what happens after approval.',
+    publishedAt: '2026-12-07',
+    dateLabel: '7 December 2026',
+    readTime: '4 min read',
+    hero: {
+      src: '/images/journal/fabric-warehouse.jpg',
+      alt: 'Rolls of cloth in a fabric warehouse',
+      caption: 'A price only makes sense against a material and delivery plan.',
+      credit: 'Kaan Keskin / Pexels',
+      creditUrl: 'https://www.pexels.com/photo/clothes-in-a-warehouse-17329670/',
+    },
+    lead: 'Two suppliers quote the same product. One is cheaper. The decision looks simple until you learn that the cheaper quote assumes a different fabric, a longer material wait and a finishing standard nobody has written down.',
+    sections: [
+      {
+        heading: 'Compare the same product',
+        paragraphs: [
+          {
+            text: 'Ask both suppliers to price the same specification: fabric composition and weight, trims, construction, finishing, quantity, size breakdown, packaging and quality standard. Record any substitution as an alternative, not as if it were the original product.',
+          },
+          {
+            text: 'McKinsey’s 2024 apparel sourcing research describes material price volatility and supply disruption among the pressures facing brands. It also points to closer supplier collaboration and better transparency. That makes the assumptions behind a quote as important as the number on it.',
+            sourceUrl:
+              'https://www.mckinsey.com/industries/retail/our-insights/reimagining-the-apparel-value-chain-amid-volatility',
+            sourceLabel: 'McKinsey apparel sourcing research',
+          },
+        ],
+      },
+      {
+        heading: 'Know which costs travel with the order',
+        paragraphs: [
+          {
+            text: 'Sampling, testing, rejected units, freight, duties and late delivery can change the economics after a unit price is agreed. Put each item on the costing sheet, including who pays and when it is confirmed. A quote with a lower unit price may still be the better choice, but it should win on a complete comparison.',
+          },
+          {
+            text: 'If the quote uses FOB, name the port and check the agreed trade term. The International Chamber of Commerce defines FOB as delivery on board the buyer’s nominated vessel at the named port; its Incoterms rules allocate responsibilities, costs and risk between buyer and seller. The three letters alone do not tell you your final delivered cost.',
+            sourceUrl: 'https://iccwbo.org/business-solutions/incoterms-rules/',
+            sourceLabel: 'ICC Incoterms guidance',
+          },
+        ],
+        image: {
+          src: '/images/journal/quality-inspection.jpg',
+          alt: 'Textile worker inspecting fabric in a factory',
+          caption: 'Quality is part of the cost decision, not a check added at the end.',
+          credit: 'EqualStock IN / Pexels',
+          creditUrl:
+            'https://www.pexels.com/photo/textile-worker-in-factory-setting-focused-on-quality-control-31090813/',
+        },
+      },
+      {
+        heading: 'What to settle before saying yes',
+        paragraphs: [
+          {
+            text: 'Request a cost breakdown, material availability, sample and bulk lead times, minimum order quantities, inspection criteria and a clear process for changes. Check the factory’s capacity for the date you actually need, not just its ability to make the style eventually.',
+          },
+          {
+            text: 'Costing works best when sourcing, technical development and production planning happen together. The answer is rarely “always choose the cheaper factory” or “always pay more”. It is knowing what each option will really ask of the collection.',
+          },
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'McKinsey — Reimagining the apparel value chain amid volatility',
+        url: 'https://www.mckinsey.com/industries/retail/our-insights/reimagining-the-apparel-value-chain-amid-volatility',
+      },
+      {
+        label: 'International Chamber of Commerce — Incoterms rules',
+        url: 'https://iccwbo.org/business-solutions/incoterms-rules/',
+      },
+    ],
+  },
+  {
+    slug: 'production-lead-time-before-sewing',
+    category: 'Production planning',
+    title: 'The production delay started before production',
+    description:
+      'Fabric bookings, sample approvals and unanswered questions can consume the calendar before a factory begins cutting. Here is how to see the whole lead time.',
+    publishedAt: '2026-12-07',
+    dateLabel: '7 December 2026',
+    readTime: '4 min read',
+    hero: {
+      src: '/images/journal/production-floor.jpg',
+      alt: 'Workers folding textiles on a factory production floor',
+      caption: 'The production floor inherits decisions made long before the line starts.',
+      credit: 'EqualStock IN / Pexels',
+      creditUrl: 'https://www.pexels.com/photo/textile-factory-workers-folding-fabrics-31259214/',
+    },
+    lead: 'A factory says production takes six weeks. The collection arrives much later. Neither statement has to be false: the factory clock may start only after fabric, fit, price and purchase order are approved.',
+    sections: [
+      {
+        heading: 'Put every clock on the calendar',
+        paragraphs: [
+          {
+            text: 'Work backward from the date the goods need to be ready. Include design sign-off, sampling rounds, material confirmation, lab dips, testing, costing, purchase order, bulk production, inspection, packing and transit. Give each milestone an owner and a latest decision date.',
+          },
+          {
+            text: 'McKinsey’s research on apparel calendars separates planning and development, sell-in, and production and delivery. Its recommendation to improve collaboration is a reminder that the hand-offs between phases can matter as much as the factory’s sewing time.',
+            sourceUrl:
+              'https://www.mckinsey.com/industries/retail/our-insights/faster-fashion-how-to-shorten-the-apparel-calendar',
+            sourceLabel: 'McKinsey on the apparel calendar',
+          },
+        ],
+      },
+      {
+        heading: 'Find the decision that is holding the next one',
+        paragraphs: [
+          {
+            text: 'A supplier cannot book a specific fabric if the composition is still changing. A factory cannot lock a production slot if the order quantity is unknown. Quality criteria agreed after bulk cutting cannot protect the same decisions as criteria agreed before it.',
+          },
+          {
+            text: 'When a date moves, ask what it now prevents. Does it delay a trim order, force an alternative material, move inspection or compress transit? A single shared calendar makes those consequences visible while there is still a choice to make.',
+          },
+        ],
+        image: {
+          src: '/images/journal/factory-sewing.jpg',
+          alt: 'Garment worker sewing near stacks of cut fabric',
+          caption: 'The factory stage is one part of the collection calendar.',
+          credit: 'EqualStock IN / Pexels',
+          creditUrl:
+            'https://www.pexels.com/photo/textile-factory-worker-operating-sewing-machine-31047167/',
+        },
+      },
+      {
+        heading: 'A faster answer is often better than a rushed factory',
+        paragraphs: [
+          {
+            text: 'Some delays are outside a brand’s control. Others sit in open approvals, unclear ownership and information passed between separate teams. Track those decisions before asking production to recover time that has already been spent.',
+          },
+          {
+            text: 'This is why coordination needs to span design, sourcing and the factory floor. When the people responsible can see the same dependencies, a warning arrives as a decision to make, not as a surprise at dispatch.',
+          },
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'McKinsey — Faster fashion: How to shorten the apparel calendar',
+        url: 'https://www.mckinsey.com/industries/retail/our-insights/faster-fashion-how-to-shorten-the-apparel-calendar',
+      },
+    ],
+  },
+  {
     slug: 'pantone-aqua-splash-2027',
     category: 'Colour & collections',
     title: 'Aqua Splash is here. Does it belong in your next collection?',
