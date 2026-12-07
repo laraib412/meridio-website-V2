@@ -31,12 +31,8 @@ describe('Governance Flags & Approved Navigation Rules', () => {
     expect(allNavText).not.toContain('sign in');
   });
 
-  it('preserves exact footer copy, 4 groups, and separates Become a partner in Company', () => {
-    expect(FOOTER_CONTENT.heading).toBe('Let’s give your collection a team.');
-    expect(FOOTER_CONTENT.body).toBe(
-      'Tell us what you want to make. We’ll talk through how to get there.'
-    );
-    expect(FOOTER_CONTENT.ctaLabel).toBe('Start the conversation');
+  it('keeps the footer legal entity, 4 groups, and Become a partner in Company', () => {
+    expect(FOOTER_CONTENT.legalEntity).toBe('Meridio Global.');
     expect(FOOTER_COLUMNS.map((col) => col.heading)).toEqual([
       'Work with us',
       'Explore',

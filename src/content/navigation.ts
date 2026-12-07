@@ -65,14 +65,7 @@ export const HEADER_PRIMARY_CTA: NavLinkItem = {
   href: '/contact',
 } as const;
 
-/**
- * Approved Footer structure and copy (Brief Section 3 — 16 Footer).
- */
 export const FOOTER_CONTENT = {
-  heading: 'Let’s give your collection a team.',
-  body: 'Tell us what you want to make. We’ll talk through how to get there.',
-  ctaLabel: 'Start the conversation',
-  ctaHref: '/contact',
   legalEntity: 'Meridio Global.',
 } as const;
 
