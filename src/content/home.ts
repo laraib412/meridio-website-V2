@@ -20,7 +20,6 @@ export interface ConceptArtifactItem {
 export const STUDIO_CONCEPT_ATTRIBUTION = 'Studio concept — independently developed by Meridio.';
 
 export const HOME_HERO_CONTENT = {
-  eyebrow: 'YOUR COLLECTION. OUR TEAM.',
   headlineStem: 'You have a collection in mind. Let’s',
   headlineEmphasis: 'make it happen.',
   headlineFull: 'You have a collection in mind. Let’s make it happen.',

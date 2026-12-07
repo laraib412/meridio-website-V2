@@ -4,7 +4,6 @@ import { HeroVerticalMarquee } from '@/components/sections/HeroVerticalMarquee';
 import { RetailExperienceStrip } from '@/components/sections/RetailExperienceStrip';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionBand } from '@/components/ui/SectionBand';
 import { HOME_HERO_CONTENT } from '@/content/home';
 
@@ -28,8 +27,6 @@ export function HeroShowcase() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
             {/* Left Column: Sober Editorial Display Copy + Signature Button Pair */}
             <div className="space-y-6 lg:col-span-6 xl:col-span-5">
-              <Eyebrow tone="on-light">{HOME_HERO_CONTENT.eyebrow}</Eyebrow>
-
               <h1 className="text-[clamp(2.5rem,4.1vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-[var(--text-on-light)]">
                 <span className="block">You have a collection in mind.</span>
                 <span className="mt-1.5 block">
