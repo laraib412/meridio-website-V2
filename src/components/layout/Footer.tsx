@@ -2,45 +2,16 @@
 
 import * as RadixAccordion from '@radix-ui/react-accordion';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { MeridioWordmark } from '@/components/brand/MeridioBrand';
-import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { ACTIVE_SOCIAL_LINKS, FOOTER_COLUMNS, FOOTER_CONTENT } from '@/content/navigation';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const pathname = usePathname();
 
   return (
     <footer className="border-t border-[var(--border-light)] bg-[var(--surface-light)] text-[var(--text-on-light)]">
-      {/* Pre-Footer Light Gray CTA Band (`cta-band-light` from DESIGN.md) */}
-      {pathname !== '/pricing' && (
-        <div className="border-b border-[var(--border-light)] bg-[var(--surface-strong)] py-12 sm:py-16">
-          <Container>
-            <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-              <div className="max-w-2xl space-y-3">
-                <h2 className="text-display-section font-normal text-[var(--text-on-light)]">
-                  Let’s give your collection <span className="font-editorial-italic">a team.</span>
-                </h2>
-                <p className="text-body-lead text-[var(--text-body)]">{FOOTER_CONTENT.body}</p>
-              </div>
-              <div className="w-full sm:w-auto">
-                <ButtonLink
-                  href={FOOTER_CONTENT.ctaHref}
-                  variant="primary"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                >
-                  {FOOTER_CONTENT.ctaLabel}
-                </ButtonLink>
-              </div>
-            </div>
-          </Container>
-        </div>
-      )}
-
       {/* Grouped Directory Links — Desktop 4-Column Grid on Crisp White Canvas */}
       <div className="py-14 md:py-16">
         <Container>
