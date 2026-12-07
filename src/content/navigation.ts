@@ -39,7 +39,7 @@ export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
   },
   {
     id: 'about',
-    label: 'About',
+    label: 'Why us',
     href: '/about',
   },
   {

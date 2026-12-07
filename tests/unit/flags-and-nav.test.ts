@@ -20,7 +20,7 @@ describe('Governance Flags & Approved Navigation Rules', () => {
 
   it('links pricing directly from the top bar without login links', () => {
     const labels = PRIMARY_NAV_ITEMS.map((item) => item.label);
-    expect(labels).toEqual(['Our work', 'Pricing', 'About', 'Resources']);
+    expect(labels).toEqual(['Our work', 'Pricing', 'Why us', 'Resources']);
     expect(PRIMARY_NAV_ITEMS.find((item) => item.id === 'pricing')).toMatchObject({
       href: '/pricing',
     });
