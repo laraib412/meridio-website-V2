@@ -33,8 +33,11 @@ export interface TeamLanyardRailLabels {
 
 export interface TeamLanyardRailProps extends React.ComponentProps<'section'> {
   items: LanyardMember[];
-  eyebrow?: string;
+  /** A string renders as the mono eyebrow; pass a node to supply your own. */
+  eyebrow?: React.ReactNode;
   heading?: string;
+  /** Replaces the default heading type styles. */
+  headingClassName?: string;
   /** Use h1 when the rail opens the page (e.g. /about). */
   headingLevel?: 'h1' | 'h2';
   /** Shown under the rail while nobody is selected. */
@@ -483,6 +486,7 @@ export function TeamLanyardRail({
   eyebrow,
   heading,
   headingLevel = 'h2',
+  headingClassName,
   caption,
   action,
   autoplay = false,
@@ -1335,16 +1339,19 @@ export function TeamLanyardRail({
       />
       {(eyebrow || heading) && (
         <header className="relative z-10 flex flex-col items-center gap-2.5 px-6 pt-14 text-center sm:pt-16">
-          {eyebrow ? (
+          {typeof eyebrow === 'string' ? (
             <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent-text-on-light)]">
               {eyebrow}
             </p>
-          ) : null}
+          ) : (
+            eyebrow
+          )}
           {heading
             ? React.createElement(
                 headingLevel,
                 {
                   className:
+                    headingClassName ??
                     'text-display-section max-w-2xl text-balance font-medium text-foreground',
                 },
                 heading

@@ -12,6 +12,7 @@ import {
 } from '@/content/enquiry';
 import { createMockEnquiryAdapter } from '@/lib/enquiry/mock-adapter';
 import {
+  ENQUIRY_BRAND_EVENT,
   ENQUIRY_SOURCE_EVENT,
   ENQUIRY_STAGE_EVENT,
   isEnquirySource,
@@ -89,6 +90,27 @@ export function CollectionEnquiryForm({
     };
     window.addEventListener(ENQUIRY_SOURCE_EVENT, tagSource);
     return () => window.removeEventListener(ENQUIRY_SOURCE_EVENT, tagSource);
+  }, []);
+
+  // "Your label here" on the Why us page fills in the brand the visitor typed, unless they've
+  // already written something else in the field.
+  const prefilledBrand = useRef('');
+  useEffect(() => {
+    const prefillBrand = (event: Event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (typeof detail !== 'string') return;
+      const brand = detail.trim().slice(0, 120);
+      if (!brand) return;
+      const previous = prefilledBrand.current;
+      prefilledBrand.current = brand;
+      setValues((prev) => {
+        const current = prev.brandOrWebsite.trim();
+        if (current && current !== previous) return prev;
+        return { ...prev, brandOrWebsite: brand };
+      });
+    };
+    window.addEventListener(ENQUIRY_BRAND_EVENT, prefillBrand);
+    return () => window.removeEventListener(ENQUIRY_BRAND_EVENT, prefillBrand);
   }, []);
 
   const isSubmitting = submitStatus === 'submitting';

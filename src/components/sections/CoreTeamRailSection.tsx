@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import TeamLanyardRail from '@/components/ui/team-lanyard-rail';
 import { CORE_TEAM_RAIL_COPY, MERIDIO_CORE_TEAM } from '@/content/core-team';
 
@@ -11,14 +12,25 @@ import { CORE_TEAM_RAIL_COPY, MERIDIO_CORE_TEAM } from '@/content/core-team';
  * Sebukta) on Direction A Atelier Ecru with physics-driven swinging, pullable
  * retractable reels, horizontal sliding, and 180-degree card flipping.
  */
-export function CoreTeamRailSection({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
+export function CoreTeamRailSection({
+  headingLevel = 'h2',
+  eyebrow = CORE_TEAM_RAIL_COPY.eyebrow,
+  heading = CORE_TEAM_RAIL_COPY.heading,
+  headingClassName,
+}: {
+  headingLevel?: 'h1' | 'h2';
+  eyebrow?: ReactNode;
+  heading?: string;
+  headingClassName?: string;
+}) {
   return (
     <TeamLanyardRail
       id="core-team-rail"
       items={MERIDIO_CORE_TEAM}
-      eyebrow={CORE_TEAM_RAIL_COPY.eyebrow}
-      heading={CORE_TEAM_RAIL_COPY.heading}
+      eyebrow={eyebrow}
+      heading={heading}
       headingLevel={headingLevel}
+      headingClassName={headingClassName}
       caption={CORE_TEAM_RAIL_COPY.caption}
       autoplay={false}
       className="scroll-mt-20"

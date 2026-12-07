@@ -16,7 +16,10 @@ test.describe('Core Team Lanyard Rail — Meet the Team E2E & Accessibility', ()
     await page.waitForTimeout(500);
 
     await expect(
-      rail.getByRole('heading', { level: 1, name: 'The people behind your collection.' })
+      rail.getByRole('heading', {
+        level: 2,
+        name: 'Every collection passes through six pairs of hands.',
+      })
     ).toBeVisible();
 
     for (const label of [

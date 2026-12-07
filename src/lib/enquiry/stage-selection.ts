@@ -30,3 +30,13 @@ export function isEnquirySource(value: unknown): value is EnquirySource {
 export function requestEnquirySource(source: EnquirySource) {
   window.dispatchEvent(new CustomEvent<EnquirySource>(ENQUIRY_SOURCE_EVENT, { detail: source }));
 }
+
+/**
+ * Lets the Why us page's "Your label here" carry the brand name a visitor typed into the
+ * enquiry form's brand field.
+ */
+export const ENQUIRY_BRAND_EVENT = 'meridio:prefill-enquiry-brand';
+
+export function requestEnquiryBrand(brand: string) {
+  window.dispatchEvent(new CustomEvent<string>(ENQUIRY_BRAND_EVENT, { detail: brand }));
+}

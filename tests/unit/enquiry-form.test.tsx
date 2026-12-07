@@ -5,7 +5,7 @@ import { EnquirySection } from '@/components/sections/EnquirySection';
 import { HOME_ENQUIRY_CONTENT } from '@/content/enquiry';
 import { MERIDIO_FLAGS } from '@/content/flags';
 import { createMockEnquiryAdapter } from '@/lib/enquiry/mock-adapter';
-import { requestEnquirySource } from '@/lib/enquiry/stage-selection';
+import { requestEnquiryBrand, requestEnquirySource } from '@/lib/enquiry/stage-selection';
 import type { EnquiryAdapter, EnquirySubmissionPayload } from '@/lib/enquiry/types';
 
 function fillValidEnquiry(options?: { includeBrand?: boolean }) {
@@ -204,5 +204,27 @@ describe('Phase 3 Batch 3.4 — Section 15 Collection Enquiry Form & Mock Adapte
     fireEvent.click(screen.getByRole('button', { name: 'Send my enquiry' }));
     await waitFor(() => expect(payloads).toHaveLength(2));
     expect(payloads[1]).toMatchObject({ source: 'studio-game', sourcePath: '/' });
+  });
+
+  it('fills the brand from “Your label here”, but never over a brand the visitor typed', () => {
+    const { unmount } = render(
+      <CollectionEnquiryForm adapter={createMockEnquiryAdapter({ delayMs: 0 })} />
+    );
+    const brand = () => screen.getByLabelText(/Brand name or website/i) as HTMLInputElement;
+
+    act(() => requestEnquiryBrand('  Atelier Nord  '));
+    expect(brand().value).toBe('Atelier Nord');
+
+    // A second name from the label replaces the first, since the visitor hasn't touched it.
+    act(() => requestEnquiryBrand('Atelier Sud'));
+    expect(brand().value).toBe('Atelier Sud');
+
+    fireEvent.change(brand(), { target: { value: 'atelier-studio.co' } });
+    act(() => requestEnquiryBrand('Atelier Nord'));
+    expect(brand().value).toBe('atelier-studio.co');
+
+    act(() => requestEnquiryBrand('   '));
+    expect(brand().value).toBe('atelier-studio.co');
+    unmount();
   });
 });

@@ -18,7 +18,7 @@ describe('Header, Footer & Accordion Primitives', () => {
     for (const [name, href] of [
       ['Our work', '/work'],
       ['Pricing', '/pricing'],
-      ['About', '/about'],
+      ['Why us', '/about'],
     ]) {
       expect(screen.getAllByRole('link', { name })[0]).toHaveAttribute('href', href);
     }

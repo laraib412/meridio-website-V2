@@ -2,43 +2,98 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import AboutPage from '@/app/about/page';
 import { FaqSection } from '@/components/sections/FaqSection';
-import { ABOUT_SUSTAINABILITY_CONTENT, ABOUT_TRANSPARENCY_CONTENT } from '@/content/about';
+import { YourLabelSection } from '@/components/why-us/YourLabelSection';
+import {
+  WHY_US_CARE,
+  WHY_US_COMPOSITION,
+  WHY_US_HERO,
+  WHY_US_MADE_IN,
+  WHY_US_SWING_TAG,
+  WHY_US_TEAM,
+  WHY_US_YOUR_LABEL,
+} from '@/content/why-us';
 import { FOOTER_COLUMNS } from '@/content/navigation';
+import { ENQUIRY_BRAND_EVENT } from '@/lib/enquiry/stage-selection';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/about',
   useRouter: () => ({ push: vi.fn() }),
 }));
 
-describe('About page: team, transparency and sustainability', () => {
-  it('opens with the team as the only h1 and ends with the enquiry form', () => {
+describe('Why us page, told as a garment label', () => {
+  it('opens with the label line as the only h1 and ends with the enquiry form', () => {
     render(<AboutPage />);
 
     const h1s = screen.getAllByRole('heading', { level: 1 });
-    expect(h1s.map((h) => h.textContent)).toEqual(['The people behind your collection.']);
+    expect(h1s).toHaveLength(1);
+    for (const line of WHY_US_HERO.headingLines) expect(h1s[0]).toHaveTextContent(line);
     expect(document.getElementById('enquiry')).not.toBeNull();
-    expect(screen.getByRole('link', { name: /Talk with the team/ })).toHaveAttribute(
+  });
+
+  it('runs the sections in order, each reachable by its anchor', () => {
+    const { container } = render(<AboutPage />);
+
+    const order = [
+      WHY_US_COMPOSITION.id,
+      WHY_US_CARE.id,
+      WHY_US_SWING_TAG.id,
+      WHY_US_MADE_IN.id,
+      'core-team-rail',
+      WHY_US_YOUR_LABEL.id,
+      'enquiry',
+    ];
+    const ids = Array.from(container.querySelectorAll('section[id]')).map((s) => s.id);
+    expect(ids.filter((id) => order.includes(id))).toEqual(order);
+  });
+
+  it('keeps the transparency and sustainability anchors the footer and FAQ link to', () => {
+    render(<AboutPage />);
+
+    expect(WHY_US_CARE.id).toBe('transparency');
+    expect(WHY_US_SWING_TAG.id).toBe('sustainability');
+
+    const care = within(document.getElementById('transparency')!);
+    expect(care.getByRole('heading', { level: 2, name: WHY_US_CARE.heading })).toBeInTheDocument();
+    expect(care.getAllByRole('listitem')).toHaveLength(WHY_US_CARE.instructions.length);
+    for (const item of WHY_US_CARE.instructions) {
+      expect(care.getByRole('heading', { level: 3, name: item.instruction })).toBeInTheDocument();
+    }
+
+    const tag = within(document.getElementById('sustainability')!);
+    expect(tag.getByRole('heading', { level: 2 })).toHaveTextContent(
+      WHY_US_SWING_TAG.headingLines.join('')
+    );
+    for (const field of WHY_US_SWING_TAG.fields) {
+      expect(tag.getByText(field.value)).toBeInTheDocument();
+    }
+  });
+
+  it('gives the blank in “Made in ___.” a name screen readers can hear', () => {
+    render(<AboutPage />);
+
+    const madeIn = within(document.getElementById(WHY_US_MADE_IN.id)!);
+    expect(
+      madeIn.getByRole('heading', {
+        level: 2,
+        name: `${WHY_US_MADE_IN.headingStart} ${WHY_US_MADE_IN.headingBlankForScreenReaders}`,
+      })
+    ).toBeInTheDocument();
+    expect(madeIn.getAllByRole('listitem')).toHaveLength(WHY_US_MADE_IN.criteria.length);
+  });
+
+  it('frames the team rail as the inspection step and keeps its route to the form', () => {
+    render(<AboutPage />);
+
+    const rail = within(document.getElementById('core-team-rail')!);
+    expect(rail.getByText(WHY_US_TEAM.tag)).toBeInTheDocument();
+    expect(rail.getByRole('heading', { level: 2, name: WHY_US_TEAM.heading })).toBeInTheDocument();
+    expect(rail.getByRole('link', { name: /Talk with the team/ })).toHaveAttribute(
       'href',
       '#enquiry'
     );
   });
 
-  it('renders both value sections with four points each, reachable by anchor', () => {
-    render(<AboutPage />);
-
-    for (const content of [ABOUT_TRANSPARENCY_CONTENT, ABOUT_SUSTAINABILITY_CONTENT]) {
-      const section = document.getElementById(content.id);
-      expect(section).not.toBeNull();
-      const scoped = within(section!);
-      expect(scoped.getByRole('heading', { level: 2, name: content.heading })).toBeInTheDocument();
-      expect(scoped.getAllByRole('listitem')).toHaveLength(4);
-      for (const point of content.points) {
-        expect(scoped.getByRole('heading', { level: 3, name: point.title })).toBeInTheDocument();
-      }
-    }
-  });
-
-  it('links the footer and the sustainability FAQ answer to the About sections', () => {
+  it('links the footer and the sustainability FAQ answer to the Why us sections', () => {
     const explore = FOOTER_COLUMNS.find((col) => col.id === 'explore');
     expect(explore?.links.map((l) => l.href)).toEqual([
       '/work',
@@ -53,5 +108,34 @@ describe('About page: team, transparency and sustainability', () => {
       'href',
       '/about#sustainability'
     );
+  });
+});
+
+describe('Your label here', () => {
+  it('hands the typed brand name to the enquiry form', () => {
+    const received: string[] = [];
+    const listen = (event: Event) => received.push((event as CustomEvent<string>).detail);
+    window.addEventListener(ENQUIRY_BRAND_EVENT, listen);
+
+    render(<YourLabelSection />);
+    const input = screen.getByLabelText(WHY_US_YOUR_LABEL.inputLabel);
+    expect(input).toHaveAttribute('maxLength', String(WHY_US_YOUR_LABEL.maxLength));
+
+    fireEvent.change(input, { target: { value: 'Atelier Nord' } });
+    fireEvent.click(screen.getByRole('button', { name: WHY_US_YOUR_LABEL.cta }));
+    expect(received).toEqual(['Atelier Nord']);
+
+    window.removeEventListener(ENQUIRY_BRAND_EVENT, listen);
+  });
+
+  it('sends nothing when no name was typed', () => {
+    const listen = vi.fn();
+    window.addEventListener(ENQUIRY_BRAND_EVENT, listen);
+
+    render(<YourLabelSection />);
+    fireEvent.click(screen.getByRole('button', { name: WHY_US_YOUR_LABEL.cta }));
+    expect(listen).not.toHaveBeenCalled();
+
+    window.removeEventListener(ENQUIRY_BRAND_EVENT, listen);
   });
 });
