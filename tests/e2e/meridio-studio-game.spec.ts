@@ -14,6 +14,18 @@ test('the studio game starts and can move from solo work to the team', async ({ 
   await expect(game).toHaveAttribute('data-state', 'idle');
   await frame.getByRole('button', { name: 'Start my shift' }).click();
   await expect(game).toHaveAttribute('data-state', 'solo');
+
+  // Starting brings the whole game into view just under the sticky header, so the timer stays visible.
+  const frameSitsUnderHeader = () =>
+    page.evaluate(() => {
+      const frameTop = document
+        .querySelector('iframe[title="Meridio Studio interactive mini-game"]')!
+        .getBoundingClientRect().top;
+      const headerBottom = document.querySelector('header')!.getBoundingClientRect().bottom;
+      return Math.abs(frameTop - headerBottom) <= 2;
+    });
+  await expect.poll(frameSitsUnderHeader).toBe(true);
+
   await frame.getByRole('button', { name: 'Skip to the team' }).click();
   await expect(game).toHaveAttribute('data-state', 'team');
 

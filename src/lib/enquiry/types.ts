@@ -1,3 +1,4 @@
+import type { EnquirySource } from '@/lib/enquiry/stage-selection';
 import type { ValidatedCollectionEnquiry } from '@/lib/validation/enquiry-schema';
 
 /**
@@ -10,6 +11,8 @@ import type { ValidatedCollectionEnquiry } from '@/lib/validation/enquiry-schema
 
 export interface EnquirySubmissionPayload extends ValidatedCollectionEnquiry {
   readonly sourcePath: string;
+  /** Set when a button on the page sent the visitor to the form, e.g. the studio game. */
+  readonly source?: EnquirySource;
 }
 
 export type EnquirySubmissionResult =

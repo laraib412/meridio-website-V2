@@ -11,7 +11,13 @@ import {
   type EnquiryStageValue,
 } from '@/content/enquiry';
 import { createMockEnquiryAdapter } from '@/lib/enquiry/mock-adapter';
-import { ENQUIRY_STAGE_EVENT, isEnquiryStage } from '@/lib/enquiry/stage-selection';
+import {
+  ENQUIRY_SOURCE_EVENT,
+  ENQUIRY_STAGE_EVENT,
+  isEnquirySource,
+  isEnquiryStage,
+  type EnquirySource,
+} from '@/lib/enquiry/stage-selection';
 import type { EnquiryAdapter } from '@/lib/enquiry/types';
 import { collectionEnquirySchema } from '@/lib/validation/enquiry-schema';
 
@@ -53,6 +59,7 @@ export function CollectionEnquiryForm({
     'idle'
   );
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [source, setSource] = useState<EnquirySource | undefined>();
 
   // Synchronous ref guard prevents rapid double-click duplicate submissions
   const submittingRef = useRef(false);
@@ -72,6 +79,16 @@ export function CollectionEnquiryForm({
     };
     window.addEventListener(ENQUIRY_STAGE_EVENT, selectStage);
     return () => window.removeEventListener(ENQUIRY_STAGE_EVENT, selectStage);
+  }, []);
+
+  // The studio game's "Talk to us about your collection" tags the enquiry as coming from the game.
+  useEffect(() => {
+    const tagSource = (event: Event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (isEnquirySource(detail)) setSource(detail);
+    };
+    window.addEventListener(ENQUIRY_SOURCE_EVENT, tagSource);
+    return () => window.removeEventListener(ENQUIRY_SOURCE_EVENT, tagSource);
   }, []);
 
   const isSubmitting = submitStatus === 'submitting';
@@ -116,6 +133,7 @@ export function CollectionEnquiryForm({
       const result = await activeAdapter.submit({
         ...parsed.data,
         sourcePath,
+        ...(source ? { source } : {}),
       });
 
       if (result.ok) {

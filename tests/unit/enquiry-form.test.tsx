@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { CollectionEnquiryForm } from '@/components/enquiry/CollectionEnquiryForm';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { HOME_ENQUIRY_CONTENT } from '@/content/enquiry';
 import { MERIDIO_FLAGS } from '@/content/flags';
 import { createMockEnquiryAdapter } from '@/lib/enquiry/mock-adapter';
-import type { EnquiryAdapter } from '@/lib/enquiry/types';
+import { requestEnquirySource } from '@/lib/enquiry/stage-selection';
+import type { EnquiryAdapter, EnquirySubmissionPayload } from '@/lib/enquiry/types';
 
 function fillValidEnquiry(options?: { includeBrand?: boolean }) {
   fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Amara Patel' } });
@@ -178,5 +179,30 @@ describe('Phase 3 Batch 3.4 — Section 15 Collection Enquiry Form & Mock Adapte
         screen.getByText(HOME_ENQUIRY_CONTENT.mockDisclosure.successHeading)
       ).toBeInTheDocument();
     });
+  });
+
+  it('tags an enquiry that came from the studio game, and leaves others untagged', async () => {
+    const payloads: EnquirySubmissionPayload[] = [];
+    const recordingAdapter: EnquiryAdapter = {
+      mode: 'mock',
+      submit: async (payload) => {
+        payloads.push(payload);
+        return { ok: true, mode: 'mock', referenceId: 'TEST-1' };
+      },
+    };
+
+    const { unmount } = render(<CollectionEnquiryForm adapter={recordingAdapter} />);
+    fillValidEnquiry();
+    fireEvent.click(screen.getByRole('button', { name: 'Send my enquiry' }));
+    await waitFor(() => expect(payloads).toHaveLength(1));
+    expect(payloads[0]).not.toHaveProperty('source');
+    unmount();
+
+    render(<CollectionEnquiryForm adapter={recordingAdapter} />);
+    act(() => requestEnquirySource('studio-game'));
+    fillValidEnquiry();
+    fireEvent.click(screen.getByRole('button', { name: 'Send my enquiry' }));
+    await waitFor(() => expect(payloads).toHaveLength(2));
+    expect(payloads[1]).toMatchObject({ source: 'studio-game', sourcePath: '/' });
   });
 });

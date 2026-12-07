@@ -13,3 +13,20 @@ export function isEnquiryStage(value: unknown): value is EnquiryStageValue {
 export function requestEnquiryStage(stage: EnquiryStageValue) {
   window.dispatchEvent(new CustomEvent<EnquiryStageValue>(ENQUIRY_STAGE_EVENT, { detail: stage }));
 }
+
+/** Where a visitor came from when a button elsewhere on the page sent them to the form. */
+export type EnquirySource = 'studio-game';
+
+/**
+ * Lets a button elsewhere on the page (the studio game's "Talk to us about your collection")
+ * tag the enquiry with where it came from.
+ */
+export const ENQUIRY_SOURCE_EVENT = 'meridio:set-enquiry-source';
+
+export function isEnquirySource(value: unknown): value is EnquirySource {
+  return value === 'studio-game';
+}
+
+export function requestEnquirySource(source: EnquirySource) {
+  window.dispatchEvent(new CustomEvent<EnquirySource>(ENQUIRY_SOURCE_EVENT, { detail: source }));
+}
