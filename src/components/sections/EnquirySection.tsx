@@ -9,6 +9,8 @@ import { MotionReveal } from '@/components/ui/MotionPrimitives';
 import { SectionBand } from '@/components/ui/SectionBand';
 import { HOME_ENQUIRY_CONTENT, type EnquiryStageValue } from '@/content/enquiry';
 import type { EnquiryAdapter } from '@/lib/enquiry/types';
+import { cn } from '@/lib/cn';
+import { grey, ink, t } from '@/components/why-us/type';
 
 export interface EnquirySectionProps {
   readonly defaultStage?: EnquiryStageValue;
@@ -16,6 +18,11 @@ export interface EnquirySectionProps {
   readonly adapter?: EnquiryAdapter;
   /** `h1` when the section is the whole page (/contact); `h2` everywhere else. */
   readonly headingLevel?: 'h1' | 'h2';
+  /**
+   * `studio` is the new direction, piloted on Why us: white, big plain type, no backdrop.
+   * `atelier` is the dark version the other pages still use.
+   */
+  readonly appearance?: 'atelier' | 'studio';
 }
 
 /** Deterministic ambient light orbs (avoids Math.random SSR hydration mismatches). */
@@ -45,8 +52,53 @@ export function EnquirySection({
   sourcePath = '/',
   adapter,
   headingLevel = 'h2',
+  appearance = 'atelier',
 }: EnquirySectionProps) {
   const Heading = headingLevel;
+  if (appearance === 'studio') {
+    return (
+      <section
+        id="enquiry"
+        aria-labelledby="enquiry-heading"
+        className="scroll-mt-20 border-t border-[var(--stone-200)]"
+      >
+        <Container className="grid gap-y-12 py-20 lg:grid-cols-12 lg:gap-x-12 lg:py-32">
+          <div className="lg:col-span-5">
+            <Heading id="enquiry-heading" className={cn(t.display2, 'text-balance')}>
+              <span className={ink}>{HOME_ENQUIRY_CONTENT.headingStem}</span>{' '}
+              <span className="text-[var(--stone-500)]">
+                {HOME_ENQUIRY_CONTENT.headingEmphasis}
+              </span>
+            </Heading>
+            <p className={cn(t.lead, grey, 'mt-8 max-w-[34ch]')}>{HOME_ENQUIRY_CONTENT.body}</p>
+            <ul className="mt-10 border-t border-[var(--stone-200)]">
+              {HOME_ENQUIRY_CONTENT.reassurancePoints.map((point) => (
+                <li
+                  key={point}
+                  className={cn(t.body, grey, 'border-b border-[var(--stone-200)] py-4')}
+                >
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <CollectionEnquiryForm
+              defaultStage={defaultStage}
+              sourcePath={sourcePath}
+              adapter={adapter}
+            />
+          </div>
+          <div className="border-t border-[var(--stone-200)] pt-12 lg:col-span-12 lg:mt-8">
+            <h3 className={cn(t.title, ink, 'text-center')}>Or book a 15-minute call.</h3>
+            <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-[1.75rem] bg-[var(--stone-50)]">
+              <CalInlineScheduler />
+            </div>
+          </div>
+        </Container>
+      </section>
+    );
+  }
   return (
     <SectionBand
       id="enquiry"

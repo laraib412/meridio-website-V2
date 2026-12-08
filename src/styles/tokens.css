@@ -47,6 +47,15 @@
   --status-error: #aa2d00;
   --status-error-surface: #fdf2ee;
 
+  /* Warm greys for the new direction (piloted on Why us): white pages, colour from the objects */
+  --stone-50: #f7f6f3;
+  --stone-100: #efede9;
+  --stone-200: #e5e2dc;
+  --stone-400: #b3aea6;
+  --stone-500: #8c867d; /* large text only: 3.6:1 on white */
+  --stone-600: #6b665e;
+  --light: #e4572e;
+
   /* Radii (Hierarchical scale from DESIGN.md) */
   --radius-xs: 0.125rem; /* 2px */
   --radius-input: 0.375rem; /* 6px */

@@ -2,19 +2,16 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import AboutPage from '@/app/about/page';
 import { FaqSection } from '@/components/sections/FaqSection';
-import { YourLabelSection } from '@/components/why-us/YourLabelSection';
 import {
-  WHY_US_CARE,
-  WHY_US_COMPOSITION,
+  WHY_US_CLOSE,
   WHY_US_HERO,
   WHY_US_MADE_IN,
-  WHY_US_SECTIONS,
+  WHY_US_PAIN_POINTS,
   WHY_US_SUSTAINABILITY,
+  WHY_US_TASTE,
   WHY_US_TEAM,
-  WHY_US_YOUR_LABEL,
 } from '@/content/why-us';
 import { FOOTER_COLUMNS } from '@/content/navigation';
-import { ENQUIRY_BRAND_EVENT } from '@/lib/enquiry/stage-selection';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/about',
@@ -22,96 +19,61 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('Why us page', () => {
-  it('opens with the label line as the only h1 and ends with the enquiry form', () => {
+  it('opens with one h1 and a route to the enquiry form', () => {
     render(<AboutPage />);
 
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
-    for (const line of WHY_US_HERO.headingLines) expect(h1s[0]).toHaveTextContent(line);
+    expect(h1s[0]).toHaveTextContent(WHY_US_HERO.heading);
+    expect(screen.getAllByRole('link', { name: WHY_US_HERO.cta.label })[0]).toHaveAttribute(
+      'href',
+      '#enquiry'
+    );
     expect(document.getElementById('enquiry')).not.toBeNull();
   });
 
-  it('lists the sections in the hero, each linking to a section that carries the same marker', () => {
-    render(<AboutPage />);
-
-    const contents = screen.getByRole('navigation', { name: WHY_US_HERO.contentsLabel });
-    const links = within(contents).getAllByRole('link');
-    expect(links).toHaveLength(WHY_US_SECTIONS.length);
-
-    WHY_US_SECTIONS.forEach((section, index) => {
-      const number = String(index + 1).padStart(2, '0');
-      expect(links[index]).toHaveAttribute('href', `#${section.id}`);
-      expect(links[index]).toHaveTextContent(`${number}${section.label}`);
-
-      const target = document.getElementById(section.id);
-      expect(target).not.toBeNull();
-      const markers = Array.from(target!.querySelectorAll('p')).filter(
-        (p) => p.textContent === `${number}${section.label}`
-      );
-      expect(markers).toHaveLength(1);
-    });
-  });
-
-  it('sits on the light sky blue glow, which screen readers skip', () => {
-    const { container } = render(<AboutPage />);
-
-    const page = container.querySelector('[data-slot="page-glow"]');
-    expect(page).toBe(container.firstElementChild);
-    const glow = page!.querySelector('[data-slot="glow"]');
-    expect(glow?.parentElement).toHaveAttribute('aria-hidden', 'true');
-    expect((glow as HTMLElement).style.backgroundImage).toContain('#93c5fd');
-    // The white sections leave their background clear so the glow shows through.
-    for (const id of ['why-us-heading', 'care-heading', 'made-in-heading']) {
-      expect(document.getElementById(id)!.closest('section')!.className).not.toMatch(/\bbg-/);
-    }
-  });
-
-  it('runs the sections in order, each reachable by its anchor', () => {
+  it('runs the sections in order: worries, taste, team, factories, sustainability, close, form', () => {
     const { container } = render(<AboutPage />);
 
     const order = [
-      WHY_US_COMPOSITION.id,
-      WHY_US_CARE.id,
-      WHY_US_SUSTAINABILITY.id,
+      WHY_US_PAIN_POINTS.id,
+      WHY_US_TASTE.id,
+      WHY_US_TEAM.id,
       WHY_US_MADE_IN.id,
-      'core-team-rail',
-      WHY_US_YOUR_LABEL.id,
+      WHY_US_SUSTAINABILITY.id,
+      WHY_US_CLOSE.id,
       'enquiry',
     ];
     const ids = Array.from(container.querySelectorAll('section[id]')).map((s) => s.id);
-    expect(ids.filter((id) => order.includes(id))).toEqual(order);
+    expect(ids).toEqual(order);
   });
 
-  it('keeps the transparency and sustainability anchors the footer and FAQ link to', () => {
+  it('answers each worry under the transparency anchor the footer links to', () => {
     render(<AboutPage />);
 
-    expect(WHY_US_CARE.id).toBe('transparency');
-    expect(WHY_US_SUSTAINABILITY.id).toBe('sustainability');
-
-    const care = within(document.getElementById('transparency')!);
-    expect(care.getByRole('heading', { level: 2, name: WHY_US_CARE.heading })).toBeInTheDocument();
-    // The story is laid out twice, stacked for phones and pinned for wide screens; CSS shows one.
-    const stories = care.getAllByRole('list', { name: WHY_US_CARE.heading });
-    expect(stories).toHaveLength(2);
-    for (const story of stories) {
-      expect(story.children).toHaveLength(WHY_US_CARE.instructions.length);
-      for (const item of WHY_US_CARE.instructions) {
-        expect(
-          within(story).getByRole('heading', { level: 3, name: item.instruction })
-        ).toBeInTheDocument();
-      }
-    }
-
-    const sustainability = document.getElementById('sustainability')!;
+    expect(WHY_US_PAIN_POINTS.id).toBe('transparency');
+    const section = within(document.getElementById('transparency')!);
     expect(
-      within(sustainability).getByRole('heading', {
-        level: 2,
-        name: WHY_US_SUSTAINABILITY.heading,
-      })
+      section.getByRole('heading', { level: 2, name: WHY_US_PAIN_POINTS.heading })
     ).toBeInTheDocument();
-    expect(sustainability).toHaveTextContent(WHY_US_SUSTAINABILITY.body);
-    for (const field of WHY_US_SUSTAINABILITY.fields) {
-      expect(within(sustainability).getByText(field.value)).toBeInTheDocument();
+    const items = section.getAllByRole('listitem');
+    expect(items).toHaveLength(WHY_US_PAIN_POINTS.items.length);
+    WHY_US_PAIN_POINTS.items.forEach((item, i) => {
+      const row = within(items[i]!);
+      expect(row.getByRole('heading', { level: 3, name: item.question })).toBeInTheDocument();
+      expect(items[i]).toHaveTextContent(`${item.answer} ${item.detail}`);
+    });
+  });
+
+  it('keeps the sustainability anchor, with its three points', () => {
+    render(<AboutPage />);
+
+    const section = document.getElementById('sustainability')!;
+    expect(
+      within(section).getByRole('heading', { level: 2, name: WHY_US_SUSTAINABILITY.heading })
+    ).toBeInTheDocument();
+    for (const point of WHY_US_SUSTAINABILITY.points) {
+      expect(within(section).getByRole('heading', { level: 3, name: point.value })).toBeVisible();
     }
   });
 
@@ -122,20 +84,46 @@ describe('Why us page', () => {
     expect(
       madeIn.getByRole('heading', {
         level: 2,
-        name: `${WHY_US_MADE_IN.headingStart} ${WHY_US_MADE_IN.headingBlankForScreenReaders}`,
+        name: `${WHY_US_MADE_IN.headingStart} ${WHY_US_MADE_IN.headingBlankForScreenReaders}.`,
       })
     ).toBeInTheDocument();
-    expect(madeIn.getAllByRole('listitem')).toHaveLength(WHY_US_MADE_IN.criteria.length);
+    for (const criterion of WHY_US_MADE_IN.criteria) {
+      expect(madeIn.getByRole('heading', { level: 3, name: criterion.name })).toBeInTheDocument();
+    }
   });
 
-  it('keeps the team rail’s heading and its route to the form', () => {
+  it('lists the team like credits: role, name, what they look after', () => {
     render(<AboutPage />);
 
-    const rail = within(document.getElementById('core-team-rail')!);
-    expect(rail.getByRole('heading', { level: 2, name: WHY_US_TEAM.heading })).toBeInTheDocument();
-    expect(rail.getByRole('link', { name: /Talk with the team/ })).toHaveAttribute(
-      'href',
-      '#enquiry'
+    const team = within(document.getElementById(WHY_US_TEAM.id)!);
+    const rows = team.getAllByRole('listitem');
+    expect(rows).toHaveLength(6);
+    WHY_US_TEAM.credits.forEach((person, i) => {
+      const row = within(rows[i]!);
+      expect(row.getByRole('heading', { level: 3, name: person.name })).toBeInTheDocument();
+      expect(row.getByText(person.role)).toBeInTheDocument();
+      expect(row.getByText(person.line)).toBeInTheDocument();
+    });
+  });
+
+  it('keeps every scene and decorative light away from screen readers', () => {
+    const { container } = render(<AboutPage />);
+
+    const scenes = container.querySelectorAll('section svg');
+    expect(scenes.length).toBeGreaterThanOrEqual(4);
+    for (const svg of scenes) expect(svg).toHaveAttribute('aria-hidden', 'true');
+    for (const dot of container.querySelectorAll('.why-dot')) {
+      expect(dot.closest('[aria-hidden="true"]')).not.toBeNull();
+    }
+  });
+
+  it('rolls the closing light into the arch by exactly the gap between them', () => {
+    render(<AboutPage />);
+
+    const close = document.getElementById(WHY_US_CLOSE.id)!;
+    expect(close.style.getPropertyValue('--why-roll')).toMatch(/^-\d+(\.\d)?px$/);
+    expect(within(close).getByRole('link', { name: WHY_US_CLOSE.cta.label })).toHaveClass(
+      'why-close-cta'
     );
   });
 
@@ -153,34 +141,5 @@ describe('Why us page', () => {
       'href',
       '/about#sustainability'
     );
-  });
-});
-
-describe('Your label here', () => {
-  it('hands the typed brand name to the enquiry form', () => {
-    const received: string[] = [];
-    const listen = (event: Event) => received.push((event as CustomEvent<string>).detail);
-    window.addEventListener(ENQUIRY_BRAND_EVENT, listen);
-
-    render(<YourLabelSection />);
-    const input = screen.getByLabelText(WHY_US_YOUR_LABEL.inputLabel);
-    expect(input).toHaveAttribute('maxLength', String(WHY_US_YOUR_LABEL.maxLength));
-
-    fireEvent.change(input, { target: { value: 'Atelier Nord' } });
-    fireEvent.click(screen.getByRole('button', { name: WHY_US_YOUR_LABEL.cta }));
-    expect(received).toEqual(['Atelier Nord']);
-
-    window.removeEventListener(ENQUIRY_BRAND_EVENT, listen);
-  });
-
-  it('sends nothing when no name was typed', () => {
-    const listen = vi.fn();
-    window.addEventListener(ENQUIRY_BRAND_EVENT, listen);
-
-    render(<YourLabelSection />);
-    fireEvent.click(screen.getByRole('button', { name: WHY_US_YOUR_LABEL.cta }));
-    expect(listen).not.toHaveBeenCalled();
-
-    window.removeEventListener(ENQUIRY_BRAND_EVENT, listen);
   });
 });

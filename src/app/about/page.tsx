@@ -1,42 +1,34 @@
 import type { Metadata } from 'next';
-import { CoreTeamRailSection } from '@/components/sections/CoreTeamRailSection';
 import { EnquirySection } from '@/components/sections/EnquirySection';
-import { PageGlowBackground } from '@/components/ui/background-components';
-import { CareSection } from '@/components/why-us/CareSection';
-import { CompositionSection } from '@/components/why-us/CompositionSection';
+import { CloseSection } from '@/components/why-us/CloseSection';
 import { MadeInSection } from '@/components/why-us/MadeInSection';
-import { SectionMarkerFor } from '@/components/why-us/SectionMarker';
+import { PainPointsSection } from '@/components/why-us/PainPointsSection';
 import { SustainabilitySection } from '@/components/why-us/SustainabilitySection';
+import { TasteSection } from '@/components/why-us/TasteSection';
+import { TeamSection } from '@/components/why-us/TeamSection';
 import { WhyUsHero } from '@/components/why-us/WhyUsHero';
-import { YourLabelSection } from '@/components/why-us/YourLabelSection';
-import { WHY_US_TEAM } from '@/content/why-us';
 
 export const metadata: Metadata = {
   title: 'Why us',
   description:
-    'Fashion people who speak fluent data. How we look after your work, how we choose factories, and the six people behind every Meridio collection.',
+    'Meridio is a design and development studio. Who owns the designs, what the price covers, how production is checked, how we choose factories, and the people behind your collection.',
 };
 
 /**
- * Why us: what we're made of, how we look after your work, sustainability, sourcing and the team.
- * The page sits on a light sky blue glow; the white sections leave their background clear to show it.
+ * Why us, in the new direction: a white page where the colour comes from the objects, big plain
+ * type, and the questions founders actually ask, answered in order.
  */
 export default function AboutPage() {
   return (
-    <PageGlowBackground>
+    <div className="bg-white">
       <WhyUsHero />
-      <CompositionSection />
-      <CareSection />
-      <SustainabilitySection />
+      <PainPointsSection />
+      <TasteSection />
+      <TeamSection />
       <MadeInSection />
-      <CoreTeamRailSection
-        eyebrow={<SectionMarkerFor id="core-team-rail" />}
-        heading={WHY_US_TEAM.heading}
-        headingClassName="mt-6 max-w-[18ch] text-balance text-[clamp(2.5rem,5.4vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--text-on-light)]"
-        className="border-t-0! bg-transparent!"
-      />
-      <YourLabelSection />
-      <EnquirySection sourcePath="/about" />
-    </PageGlowBackground>
+      <SustainabilitySection />
+      <CloseSection />
+      <EnquirySection sourcePath="/about" appearance="studio" />
+    </div>
   );
 }
