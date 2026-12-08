@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { MeridioSymbol, MeridioWordmark } from '@/components/brand/MeridioBrand';
 import { AccordionList } from '@/components/ui/Accordion';
 
 vi.mock('next/navigation', () => ({
@@ -9,10 +10,17 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('Header, Footer & Accordion Primitives', () => {
-  it('renders temporary wordmark, the flat nav, Let’s talk CTA, and toggles the Resources dropdown with Escape close', () => {
+  it('renders the Meridio logo, the flat nav, Let’s talk CTA, and toggles the Resources dropdown with Escape close', () => {
     render(<Header />);
 
-    expect(screen.getByText('Meridio')).toHaveAttribute('data-brand-asset', 'temporary-wordmark');
+    const home = screen.getByRole('link', { name: 'Meridio home' });
+    expect(home).toHaveAttribute('href', '/');
+    const logo = within(home).getByRole('img', { name: 'Meridio' });
+    expect(logo).toHaveAttribute('data-brand-asset', 'wordmark');
+    // One light: the vermilion spot in the o, which settles in once on first paint.
+    const light = logo.querySelector('[data-brand-light]');
+    expect(light).toHaveAttribute('fill', '#e4572e');
+    expect(light).toHaveClass('meridio-light-land');
     expect(screen.getAllByRole('link', { name: 'Let’s talk' }).length).toBeGreaterThanOrEqual(1);
 
     for (const [name, href] of [
@@ -63,5 +71,27 @@ describe('Header, Footer & Accordion Primitives', () => {
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText('Detailed practical answer.')).toBeVisible();
+  });
+});
+
+describe('Meridio logo', () => {
+  it('keeps one light: the name’s light turns to the letter colour beside the symbol', () => {
+    const { container, rerender } = render(<MeridioWordmark lit={false} />);
+    expect(container.querySelector('[data-brand-light]')).toHaveAttribute('fill', '#181d26');
+
+    rerender(<MeridioWordmark tone="light" />);
+    expect(container.querySelector('[data-brand-light]')).toHaveAttribute('fill', '#e4572e');
+    expect(container.querySelector('circle[cx="146"]')).toHaveAttribute('fill', '#ffffff');
+  });
+
+  it('hides the symbol from screen readers unless it stands alone with a name', () => {
+    const { container, rerender } = render(<MeridioSymbol />);
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(<MeridioSymbol label="Meridio" />);
+    expect(screen.getByRole('img', { name: 'Meridio' })).toHaveAttribute(
+      'data-brand-asset',
+      'symbol'
+    );
   });
 });

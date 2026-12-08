@@ -464,3 +464,27 @@ body {
     animation: none;
   }
 }
+
+/* Logo: on first paint the light appears at the centre of the o and settles low (see MeridioBrand). */
+@keyframes meridio-light-land {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.meridio-light-land {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meridio-light-land 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridio-light-land {
+    animation: none;
+  }
+}

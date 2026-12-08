@@ -79,7 +79,7 @@ export function Header() {
           onClick={() => setOpenMenuId(null)}
           className="inline-flex min-h-[2.75rem] items-center rounded-sm"
         >
-          <MeridioWordmark tone="dark" size="md" />
+          <MeridioWordmark tone="dark" size="md" animate />
         </Link>
 
         {/* Desktop primary navigation */}
