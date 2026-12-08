@@ -16,12 +16,12 @@ describe('Header, Footer & Accordion Primitives', () => {
     expect(screen.getAllByRole('link', { name: 'Let’s talk' }).length).toBeGreaterThanOrEqual(1);
 
     for (const [name, href] of [
-      ['Our work', '/work'],
       ['Pricing', '/pricing'],
       ['Why us', '/about'],
     ]) {
       expect(screen.getAllByRole('link', { name })[0]).toHaveAttribute('href', href);
     }
+    expect(screen.queryByRole('link', { name: 'Our work' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Why Meridio' })).not.toBeInTheDocument();
 
     const resourcesButton = screen.getByRole('button', { name: 'Resources' });

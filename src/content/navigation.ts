@@ -5,7 +5,7 @@ export interface NavLinkItem {
 }
 
 export interface NavGroupItem {
-  readonly id: 'our-work' | 'pricing' | 'about' | 'resources';
+  readonly id: 'pricing' | 'about' | 'resources';
   readonly label: string;
   readonly href?: string;
   readonly children?: readonly NavLinkItem[];
@@ -23,15 +23,9 @@ export interface SocialLinkItem {
 }
 
 /**
- * Primary navigation: one flat row of pages, each answering one question
- * (proof, price, people and values), plus Resources while it is being written.
+ * Shared by the desktop header and mobile navigation drawer.
  */
 export const PRIMARY_NAV_ITEMS: readonly NavGroupItem[] = [
-  {
-    id: 'our-work',
-    label: 'Our work',
-    href: '/work',
-  },
   {
     id: 'pricing',
     label: 'Pricing',
