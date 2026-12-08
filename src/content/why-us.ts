@@ -23,7 +23,7 @@ export const WHY_US_COMPOSITION = {
   id: 'composition',
   tag: 'Composition',
   heading: 'Fashion people who speak fluent data.',
-  body: 'Between us, we’ve worked on ranges for H&M, M&S, ASOS, Anthropologie and Pull&Bear. We also read the numbers behind them. So when we suggest a colour, a fabric or a price, we can show you why.',
+  body: 'We design, fit and merchandise collections. We also read the numbers behind them. So when we suggest a colour, a fabric or a price, we can show you why.',
   pullQuote: ['Taste still makes the call.', 'It just doesn’t have to guess.'],
   labelBrand: 'MERIDIO',
   parts: [
