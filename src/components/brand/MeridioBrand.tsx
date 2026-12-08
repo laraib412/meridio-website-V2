@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn';
  * - The lockup: the arch beside the name. This is the logo in the header, footer and mobile menu.
  *
  * Colour rules: letters and arch in ink (white on dark), the light in vermilion. There is only
- * ever one light, so when the name sits next to the symbol the name's light takes the letter colour.
+ * ever one light: when the name sits next to the arch, the arch holds it and the o is left plain.
  */
 
 export const BRAND_INK = '#181d26';
@@ -27,7 +27,7 @@ export interface MeridioWordmarkProps {
   /** `dark` draws ink letters for light backgrounds; `light` draws white letters for dark ones. */
   tone?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg';
-  /** Whether the o carries the vermilion light. Turn off when the symbol sits beside the name. */
+  /** Whether the o's light is vermilion. Off gives the one-colour name, for single-ink printing. */
   lit?: boolean;
   /** Let the light settle into the o once, on first paint. Skipped for reduced motion. */
   animate?: boolean;
@@ -44,13 +44,11 @@ function NameMarks({
   letters,
   light,
   animate = false,
-  marked = true,
 }: {
   letters: string;
-  light: string;
+  /** The colour of the light in the o, or null for a plain o (beside the arch, which holds it). */
+  light: string | null;
   animate?: boolean;
-  /** Whether the o's dot is the logo's light. Not in the lockup, where the arch holds the light. */
-  marked?: boolean;
 }) {
   return (
     <>
@@ -61,14 +59,16 @@ function NameMarks({
       </g>
       <circle cx="146" cy="8.5" r="5" fill={letters} />
       <circle cx="208.5" cy="8.5" r="5" fill={letters} />
-      <circle
-        data-brand-light={marked ? '' : undefined}
-        className={animate ? 'meridio-light-land' : undefined}
-        cx="239.75"
-        cy="45"
-        r="5"
-        fill={light}
-      />
+      {light && (
+        <circle
+          data-brand-light=""
+          className={animate ? 'meridio-light-land' : undefined}
+          cx="239.75"
+          cy="45"
+          r="5"
+          fill={light}
+        />
+      )}
     </>
   );
 }
@@ -104,7 +104,7 @@ export interface MeridioLockupProps {
 
 /**
  * The arch and the name together, as in /public/brand/meridio-lockup.svg. The arch stands as tall
- * as the l, and it carries the one light, so the o's light takes the letter colour.
+ * as the l and carries the one light, so the o is left plain.
  */
 export function MeridioLockup({
   tone = 'dark',
@@ -133,7 +133,7 @@ export function MeridioLockup({
         />
       </g>
       <g transform="translate(80.5 0)">
-        <NameMarks letters={letters} light={letters} marked={false} />
+        <NameMarks letters={letters} light={null} />
       </g>
     </svg>
   );

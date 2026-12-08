@@ -76,7 +76,7 @@ describe('Header, Footer & Accordion Primitives', () => {
 });
 
 describe('Meridio logo', () => {
-  it('keeps one light: the name’s light turns to the letter colour beside the symbol', () => {
+  it('keeps one light: beside the arch, the name’s o is left plain', () => {
     const { container, rerender } = render(<MeridioWordmark lit={false} />);
     expect(container.querySelector('[data-brand-light]')).toHaveAttribute('fill', '#181d26');
 
@@ -87,10 +87,8 @@ describe('Meridio logo', () => {
     rerender(<MeridioLockup />);
     expect(container.querySelectorAll('[data-brand-light]')).toHaveLength(1);
     expect(container.querySelector('[data-brand-light]')).toHaveAttribute('cx', '50');
-    expect(container.querySelector('circle[cx="239.75"][r="5"]')).toHaveAttribute(
-      'fill',
-      '#181d26'
-    );
+    // Beside the arch, the o is plain: no second dot.
+    expect(container.querySelector('circle[cx="239.75"][r="5"]')).toBeNull();
   });
 
   it('hides the symbol from screen readers unless it stands alone with a name', () => {
