@@ -33,25 +33,26 @@ const PINKED = pinkedEdge(SWATCH_W, SWATCH_H);
 
 const SWATCHES: { name: string; ground: string; weave: string }[] = [
   {
-    name: 'Linen',
-    ground: '#e4d8c3',
+    name: 'Poplin',
+    ground: '#eef2f8',
     weave:
-      'repeating-linear-gradient(0deg,rgba(255,255,255,0.22) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(60,40,10,0.07) 0 1px,transparent 1px 4px)',
+      'repeating-linear-gradient(0deg,rgba(255,255,255,0.6) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(30,50,90,0.06) 0 1px,transparent 1px 4px)',
   },
   {
-    name: 'Twill',
-    ground: '#b25336',
-    weave: 'repeating-linear-gradient(45deg,rgba(255,255,255,0.13) 0 2px,transparent 2px 5px)',
+    name: 'Oxford',
+    ground: '#9db7da',
+    weave:
+      'repeating-linear-gradient(0deg,rgba(255,255,255,0.18) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(20,40,80,0.12) 0 1px,transparent 1px 3px)',
   },
   {
-    name: 'Wool',
-    ground: '#474b54',
+    name: 'Flannel',
+    ground: '#5c6472',
     weave:
       'repeating-linear-gradient(45deg,rgba(255,255,255,0.08) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,0.06) 0 2px,transparent 2px 6px)',
   },
   {
     name: 'Denim',
-    ground: '#2b3953',
+    ground: '#26344f',
     weave: 'repeating-linear-gradient(-58deg,rgba(255,255,255,0.15) 0 1px,transparent 1px 4px)',
   },
 ];
@@ -133,7 +134,7 @@ export function DemandChart() {
           Interest
         </span>
         <span className="flex items-center gap-2">
-          <span className="w-4 border-t-2 border-dashed border-[var(--signature-coral)]" />
+          <span className="w-4 border-t-2 border-dashed border-[var(--accent-text-on-light)]" />
           Forecast
         </span>
       </div>
@@ -161,7 +162,7 @@ export function DemandChart() {
           stroke="rgba(24,29,38,0.22)"
           strokeDasharray="2 4"
         />
-        <text x={268} y={26} className="fill-[#80858e] text-[10px]">
+        <text x={268} y={26} className="fill-[#5d626b] text-[10px]">
           Today
         </text>
         <motion.path
@@ -177,12 +178,12 @@ export function DemandChart() {
         <g clipPath="url(#why-us-forecast-clip)">
           <path
             d="M262 82 C 292 62, 322 58, 352 40 S 396 22, 412 18 L 412 70 C 396 74, 372 78, 352 80 S 292 96, 262 82 Z"
-            fill="rgba(170,45,0,0.08)"
+            fill="rgba(27,97,201,0.08)"
           />
           <path
             d="M262 82 C 292 72, 322 70, 352 58 S 396 44, 412 40"
             fill="none"
-            stroke="var(--signature-coral)"
+            stroke="var(--accent-text-on-light)"
             strokeWidth={2}
             strokeDasharray="5 5"
             strokeLinecap="round"
@@ -203,7 +204,7 @@ export function DemandChart() {
           cx={412}
           cy={40}
           r={4}
-          fill="var(--signature-coral)"
+          fill="var(--accent-text-on-light)"
           initial={false}
           animate={{ scale: play ? 1 : 0 }}
           transition={t(0.4, 2.1)}
@@ -214,7 +215,7 @@ export function DemandChart() {
             x={8 + index * 80.8}
             y={208}
             textAnchor={index === 0 ? 'start' : index === MONTHS.length - 1 ? 'end' : 'middle'}
-            className="fill-[#80858e] text-[10px]"
+            className="fill-[#5d626b] text-[10px]"
           >
             {month}
           </text>
@@ -249,13 +250,13 @@ export function VirtualSample() {
 
   return (
     <div ref={ref} className="relative px-7 pb-6" aria-hidden="true">
-      <span className="absolute right-7 top-0 rounded-full border border-[rgba(24,29,38,0.12)] bg-[#fbf8f2] px-2.5 py-1 text-[0.6875rem] leading-none text-[#41454d]">
+      <span className="absolute right-7 top-0 rounded-full border border-[rgba(24,29,38,0.12)] bg-white/85 px-2.5 py-1 text-[0.6875rem] leading-none text-[var(--text-on-light-muted)]">
         Virtual sample
       </span>
       <svg viewBox="0 0 300 232" className="mx-auto mt-4 w-full max-w-[22rem] overflow-visible">
         <motion.path
           d={JACKET_OUTLINE}
-          fill="rgba(245,233,212,0.45)"
+          fill="rgba(219,234,254,0.6)"
           stroke="var(--text-on-light)"
           strokeWidth={1.4}
           strokeLinejoin="round"
@@ -290,7 +291,7 @@ export function VirtualSample() {
         ))}
         {/* Measurements */}
         <motion.g
-          stroke="var(--signature-coral)"
+          stroke="var(--accent-text-on-light)"
           strokeWidth={1.1}
           initial={false}
           animate={{ opacity: play ? 1 : 0 }}
@@ -300,7 +301,7 @@ export function VirtualSample() {
           <path d="M282 40 V 212 M277 40 h10 M277 212 h10" />
         </motion.g>
         <motion.g
-          className="fill-[var(--signature-coral)] text-[10px]"
+          className="fill-[var(--accent-text-on-light)] text-[10px]"
           initial={false}
           animate={{ opacity: play ? 1 : 0 }}
           transition={t(0.5, 1.9)}
@@ -333,15 +334,15 @@ export function VirtualSample() {
               x2={280}
               y1={34}
               y2={34}
-              stroke="var(--signature-coral)"
+              stroke="var(--accent-text-on-light)"
               strokeWidth={1}
             />
           </motion.g>
         ) : null}
         <defs>
           <linearGradient id="why-us-scan" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="rgba(170,45,0,0)" />
-            <stop offset="100%" stopColor="rgba(170,45,0,0.12)" />
+            <stop offset="0%" stopColor="rgba(27,97,201,0)" />
+            <stop offset="100%" stopColor="rgba(27,97,201,0.12)" />
           </linearGradient>
         </defs>
       </svg>

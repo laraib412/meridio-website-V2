@@ -4,7 +4,8 @@ import { motion } from 'motion/react';
 import { Container } from '@/components/ui/Container';
 import { MaskedLines } from '@/components/ui/text-reveal-mask';
 import { WHY_US_HERO, WHY_US_SECTIONS } from '@/content/why-us';
-import { SectionMarker } from './SectionMarker';
+import { SectionMarker, WHY_US_GLASS } from './SectionMarker';
+import { cn } from '@/lib/cn';
 import { EASE, usePrefersReducedMotion } from './shared';
 
 /** Type-led opening: a very large two-line headline, then what's on the page as a contents list. */
@@ -22,17 +23,19 @@ export function WhyUsHero() {
         <SectionMarker>{WHY_US_HERO.eyebrow}</SectionMarker>
         <h1
           id="why-us-heading"
-          className="mt-8 text-[clamp(2.9rem,7.1vw,7.25rem)] font-normal leading-[0.98] tracking-[-0.058em] text-[var(--text-on-light)] sm:mt-10"
+          className="mt-8 text-[clamp(3rem,7.1vw,6.75rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[var(--text-on-light)] sm:mt-10"
         >
           <MaskedLines
             lines={WHY_US_HERO.headingLines}
-            lineClassName={(index) => (index === 1 ? 'text-[#80858e]' : undefined)}
+            lineClassName={(index) =>
+              index === 1 ? 'text-[var(--accent-text-on-light)]' : undefined
+            }
           />
         </h1>
 
-        <div className="mt-16 grid gap-10 border-t border-[rgba(24,29,38,0.1)] pt-8 sm:mt-20 lg:mt-28 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-16 grid gap-10 sm:mt-20 lg:mt-24 lg:grid-cols-12 lg:items-start lg:gap-8">
           <motion.p
-            className="max-w-[30ch] text-[clamp(1.125rem,1.55vw,1.4rem)] leading-[1.45] tracking-[-0.012em] text-[var(--text-body)] lg:col-span-5"
+            className="max-w-[30ch] text-[clamp(1.1875rem,1.65vw,1.5rem)] font-medium leading-[1.4] tracking-[-0.02em] text-[var(--text-on-light)] lg:col-span-5 lg:pt-6"
             {...settle(0.35)}
           >
             {WHY_US_HERO.body}
@@ -40,17 +43,17 @@ export function WhyUsHero() {
 
           <motion.nav
             aria-label={WHY_US_HERO.contentsLabel}
-            className="lg:col-span-6 lg:col-start-7"
+            className={cn('rounded-[1.5rem] p-3 sm:p-4 lg:col-span-6 lg:col-start-7', WHY_US_GLASS)}
             {...settle(0.45)}
           >
-            <ol className="grid sm:grid-cols-2 sm:gap-x-8">
+            <ol className="grid gap-y-0.5 sm:grid-cols-2 sm:gap-x-2">
               {WHY_US_SECTIONS.map((section, index) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="group flex items-baseline gap-3 border-b border-[rgba(24,29,38,0.08)] py-3.5 text-[0.98rem] text-[var(--text-on-light)] outline-offset-4 transition-colors hover:border-[rgba(24,29,38,0.3)]"
+                    className="group flex items-baseline gap-3 rounded-[0.75rem] px-4 py-3.5 text-[0.98rem] font-medium text-[var(--text-on-light)] outline-offset-2 transition-colors duration-300 hover:bg-white"
                   >
-                    <span className="text-[0.8125rem] tabular-nums text-[#80858e]">
+                    <span className="font-mono text-[0.75rem] tabular-nums text-[var(--accent-text-on-light)]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span>{section.label}</span>

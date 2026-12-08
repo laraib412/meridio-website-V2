@@ -6,11 +6,11 @@ import { Container } from '@/components/ui/Container';
 import { TextRevealMask } from '@/components/ui/text-reveal-mask';
 import { WHY_US_SUSTAINABILITY } from '@/content/why-us';
 import { cn } from '@/lib/cn';
-import { SectionMarkerFor, WHY_US_H2 } from './SectionMarker';
+import { SectionMarkerFor, WHY_US_H2, WHY_US_LABEL } from './SectionMarker';
 import { useEnter, usePrefersReducedMotion } from './shared';
 
-// Unlit words stay readable: this muted brown passes 3:1 on sand at this size.
-const UNLIT = '#8a7c63';
+// Unlit words stay readable: this slate passes 3:1 at this size even on the strongest blue of the glow.
+const UNLIT = '#5a6680';
 const LIT = '#181d26';
 
 function LitWord({
@@ -66,7 +66,7 @@ export function SustainabilitySection() {
     <section
       id={content.id}
       aria-labelledby="sustainability-heading"
-      className="scroll-mt-20 bg-[var(--surface-sand)] py-24 sm:py-32"
+      className="scroll-mt-20 py-24 sm:py-32"
     >
       <Container>
         <SectionMarkerFor id={content.id} />
@@ -79,7 +79,7 @@ export function SustainabilitySection() {
 
         <ScrollLitText
           text={content.body}
-          className="mt-14 max-w-[30ch] text-[clamp(1.75rem,3.3vw,3rem)] leading-[1.16] tracking-[-0.035em] sm:mt-20 lg:ml-[calc(100%/12*5)]"
+          className="mt-14 max-w-[28ch] text-[clamp(1.875rem,3.5vw,3.25rem)] font-medium leading-[1.12] tracking-[-0.04em] sm:mt-20 lg:ml-[calc(100%/12*5)]"
         />
 
         <ul className="mt-20 grid gap-10 sm:mt-28 md:grid-cols-3 md:gap-8">
@@ -87,15 +87,15 @@ export function SustainabilitySection() {
             <li key={item.field}>
               <motion.span
                 aria-hidden="true"
-                className="block h-px origin-left bg-[var(--text-on-light)]"
+                className="block h-[2px] origin-left bg-[linear-gradient(90deg,var(--accent-text-on-light),rgba(27,97,201,0.15))]"
                 {...enter(
                   { scaleX: 0 },
                   { scaleX: 1 },
                   { delay: index * 0.12, duration: 1.1, amount: 0.5 }
                 )}
               />
-              <p className="mt-5 text-[0.8125rem] text-[#5d626b]">{item.field}</p>
-              <h3 className="mt-2 text-[1.625rem] font-normal leading-[1.15] tracking-[-0.03em] text-[var(--text-on-light)]">
+              <p className={cn(WHY_US_LABEL, 'mt-5')}>{item.field}</p>
+              <h3 className="mt-3 text-[clamp(1.625rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.045em] text-[var(--text-on-light)]">
                 {item.value}
               </h3>
               <p className="mt-3 max-w-[34ch] text-[1rem] leading-[1.6] text-[var(--text-body)]">

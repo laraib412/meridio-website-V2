@@ -4,7 +4,13 @@ import { motion, type Variants } from 'motion/react';
 import { Container } from '@/components/ui/Container';
 import { WHY_US_MADE_IN } from '@/content/why-us';
 import { cn } from '@/lib/cn';
-import { SectionMarkerFor, WHY_US_H2, WHY_US_LEAD } from './SectionMarker';
+import {
+  SectionMarkerFor,
+  WHY_US_GLASS,
+  WHY_US_H2,
+  WHY_US_LABEL,
+  WHY_US_LEAD,
+} from './SectionMarker';
 import { EASE, useEnter, usePrefersReducedMotion, useRise } from './shared';
 
 /**
@@ -72,7 +78,7 @@ export function MadeInSection() {
               <span className="sr-only">{content.headingBlankForScreenReaders}</span>
               <motion.span
                 aria-hidden="true"
-                className="inline-block h-[0.055em] w-[3.2em] origin-left translate-y-[-0.12em] bg-[var(--signature-coral)] align-baseline"
+                className="inline-block h-[0.07em] w-[3.2em] origin-left translate-y-[-0.12em] rounded-full bg-[linear-gradient(90deg,var(--accent-text-on-light),#93c5fd)] align-baseline"
                 {...enter(
                   { scaleX: 0 },
                   { scaleX: 1 },
@@ -90,14 +96,14 @@ export function MadeInSection() {
           </motion.p>
         </div>
 
-        <ol className="mt-16 border-b border-[rgba(24,29,38,0.12)] sm:mt-20">
+        <ol className="mt-16 border-b border-[rgba(24,29,38,0.14)] sm:mt-20">
           {content.criteria.map((item, index) => (
             <li
               key={item.name}
               className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 border-t border-[rgba(24,29,38,0.12)] py-7 sm:py-8 lg:grid-cols-12 lg:gap-x-8"
             >
-              <p className="flex items-baseline gap-3 text-[0.875rem] text-[#5d626b] lg:col-span-3">
-                <span className="tabular-nums text-[var(--text-on-light)]">
+              <p className={cn(WHY_US_LABEL, 'flex items-baseline gap-3 lg:col-span-3')}>
+                <span className="tabular-nums text-[var(--accent-text-on-light)]">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 {item.name}
@@ -105,19 +111,24 @@ export function MadeInSection() {
               <div className="col-start-2 row-start-1 justify-self-end lg:col-span-1 lg:col-start-12">
                 <Check delay={0.1 + index * 0.08} />
               </div>
-              <p className="col-span-2 text-[clamp(1.375rem,2.2vw,2rem)] leading-[1.2] tracking-[-0.03em] text-[var(--text-on-light)] lg:col-span-8">
+              <p className="col-span-2 text-[clamp(1.5rem,2.5vw,2.375rem)] font-medium leading-[1.15] tracking-[-0.04em] text-[var(--text-on-light)] lg:col-span-8">
                 {item.question}
               </p>
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-[0.9375rem] text-[#5d626b]">{content.priceNote}</p>
+        <p className="mt-5 text-[0.9375rem] text-[var(--text-on-light-muted)]">
+          {content.priceNote}
+        </p>
 
         <div className="mt-16 grid gap-4 md:grid-cols-2">
           {content.facts.map((fact, index) => (
             <motion.p
               key={fact}
-              className="rounded-[1.25rem] bg-[var(--surface-sand)] p-8 text-[clamp(1.25rem,1.9vw,1.625rem)] leading-[1.3] tracking-[-0.025em] text-[var(--text-on-light)] sm:p-10"
+              className={cn(
+                'rounded-[1.5rem] p-8 text-[clamp(1.375rem,2vw,1.75rem)] font-semibold leading-[1.2] tracking-[-0.04em] text-[var(--text-on-light)] sm:p-10',
+                WHY_US_GLASS
+              )}
               {...rise(index * 0.08)}
             >
               {fact}

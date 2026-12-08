@@ -32,7 +32,8 @@ export default function AboutPage() {
       <CoreTeamRailSection
         eyebrow={<SectionMarkerFor id="core-team-rail" />}
         heading={WHY_US_TEAM.heading}
-        headingClassName="mt-6 max-w-[18ch] text-balance text-[clamp(2.25rem,4.6vw,4.25rem)] font-normal leading-[1.02] tracking-[-0.045em] text-[var(--text-on-light)]"
+        headingClassName="mt-6 max-w-[18ch] text-balance text-[clamp(2.5rem,5.4vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--text-on-light)]"
+        className="border-t-0! bg-transparent!"
       />
       <YourLabelSection />
       <EnquirySection sourcePath="/about" />

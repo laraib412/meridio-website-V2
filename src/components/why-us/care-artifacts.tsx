@@ -37,10 +37,10 @@ function ExampleCard({
       className="w-full max-w-[26rem] rounded-[1rem] bg-[var(--surface-light)] text-left shadow-[0_0_0_1px_rgba(24,29,38,0.06),0_32px_64px_-32px_rgba(24,29,38,0.38),0_12px_24px_-14px_rgba(24,29,38,0.14)]"
     >
       <div className="flex items-center justify-between border-b border-[rgba(24,29,38,0.07)] px-5 py-3.5">
-        <p className="text-[0.875rem] font-medium tracking-[-0.01em] text-[var(--text-on-light)]">
+        <p className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-[var(--text-on-light)]">
           {title}
         </p>
-        <span className="rounded-full bg-[#f3eee5] px-2 py-[3px] text-[0.6875rem] leading-none text-[#5d626b]">
+        <span className="rounded-md bg-[var(--text-on-light)] px-2 py-1 text-[0.6875rem] font-medium leading-none text-white">
           {EX.badge}
         </span>
       </div>
@@ -139,7 +139,7 @@ export function PriceExample({ active }: { active: boolean }) {
         {EX.price.rows.map(([label, share], index) => (
           <li key={label} className="grid grid-cols-[4.5rem_1fr] items-center gap-3">
             <span className="text-[0.8125rem] text-[#5d626b]">{label}</span>
-            <span className="h-2.5 rounded-full bg-[#f1ede6]">
+            <span className="h-2.5 rounded-full bg-[#e8eef7]">
               <motion.span
                 className="block h-full origin-left rounded-full bg-[var(--text-on-light)]"
                 style={{ width: `${share * 200}%`, maxWidth: '100%' }}
@@ -152,7 +152,7 @@ export function PriceExample({ active }: { active: boolean }) {
         ))}
       </ul>
       <motion.div
-        className="mt-5 rounded-[0.625rem] border border-[rgba(170,45,0,0.18)] bg-[#fdf4ee] px-3.5 py-3"
+        className="mt-5 rounded-[0.625rem] border border-[rgba(190,40,20,0.16)] bg-[#fff4f1] px-3.5 py-3"
         initial={false}
         animate={{ opacity: play ? 1 : 0, y: play ? 0 : 6 }}
         transition={t(0.5, 0.75)}
@@ -180,7 +180,7 @@ export function CheckExample({ active }: { active: boolean }) {
       <div className="grid grid-cols-[1fr_5.5rem_3.5rem] items-center gap-y-2.5 text-[0.8125rem]">
         <span />
         {EX.check.columns.map((column) => (
-          <span key={column} className="text-center text-[0.6875rem] leading-tight text-[#80858e]">
+          <span key={column} className="text-center text-[0.6875rem] leading-tight text-[#5d626b]">
             {column}
           </span>
         ))}
@@ -197,7 +197,7 @@ export function CheckExample({ active }: { active: boolean }) {
                 <Tick play={play} delay={0.6 + index * 0.12} t={t} />
               ) : (
                 <motion.span
-                  className="flex size-5 items-center justify-center rounded-full bg-[#fbe4d8] text-[0.75rem] font-semibold text-[var(--signature-coral)]"
+                  className="flex size-5 items-center justify-center rounded-full bg-[#ffe3dc] text-[0.75rem] font-semibold text-[var(--signature-coral)]"
                   initial={false}
                   animate={{ scale: play ? 1 : 0 }}
                   transition={t(0.35, 0.6 + index * 0.12)}
@@ -210,7 +210,7 @@ export function CheckExample({ active }: { active: boolean }) {
         ))}
       </div>
       <motion.p
-        className="mt-4 rounded-[0.625rem] bg-[#fdf4ee] px-3.5 py-2.5 text-[0.8125rem] text-[var(--text-body)]"
+        className="mt-4 rounded-[0.625rem] bg-[#fff4f1] px-3.5 py-2.5 text-[0.8125rem] text-[var(--text-body)]"
         initial={false}
         animate={{ opacity: play ? 1 : 0, y: play ? 0 : 6 }}
         transition={t(0.5, 1.4)}
@@ -276,17 +276,17 @@ export function UpdatesExample({ active }: { active: boolean }) {
             key={message}
             className={cn(
               'flex gap-3 rounded-[0.75rem] px-3 py-2.5',
-              tone === 'flag' ? 'bg-[#fdf4ee]' : 'bg-[#f7f5f1]'
+              tone === 'flag' ? 'bg-[#fff4f1]' : 'bg-[#f2f6fc]'
             )}
             initial={false}
             animate={{ opacity: play ? 1 : 0, y: play ? 0 : 10 }}
             transition={t(0.5, 0.15 + index * 0.28)}
           >
-            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--text-on-light)] text-[0.6875rem] font-medium text-white">
+            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-text-on-light)] text-[0.6875rem] font-medium text-white">
               M
             </span>
             <span>
-              <span className="block text-[0.6875rem] text-[#80858e]">{day}</span>
+              <span className="block text-[0.6875rem] text-[#5d626b]">{day}</span>
               <span
                 className={cn(
                   'block text-[0.8125rem] leading-[1.45]',

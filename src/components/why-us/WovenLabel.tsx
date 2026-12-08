@@ -24,18 +24,18 @@ const TONES = {
     selvedge:
       'bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.12)_0_1px,transparent_1px_2px)]',
   },
-  ecru: {
-    ground: 'bg-[#efe6d1]',
+  white: {
+    ground: 'bg-[#f8fafd]',
     weave:
-      'bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.35)_0_1px,transparent_1px_3px),repeating-linear-gradient(90deg,rgba(120,100,60,0.08)_0_1px,transparent_1px_2.5px)]',
-    bow: 'bg-[linear-gradient(180deg,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0)_40%,rgba(90,70,30,0.14)_100%)]',
-    fold: 'bg-[rgba(90,70,30,0.1)]',
-    thread: 'bg-[repeating-linear-gradient(0deg,#1f2636_0_1.4px,#3b4458_1.4px_2.4px)]',
-    raise: '[filter:drop-shadow(0_1px_0_rgba(255,255,255,0.7))]',
-    line: 'text-[rgba(31,38,54,0.62)]',
-    stitch: 'bg-[repeating-linear-gradient(180deg,#8f7d5a_0_6px,transparent_6px_11px)] opacity-70',
-    sheen: 'rgba(255,255,255,0.45)',
-    selvedge: 'bg-[repeating-linear-gradient(90deg,rgba(90,70,30,0.12)_0_1px,transparent_1px_2px)]',
+      'bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.7)_0_1px,transparent_1px_3px),repeating-linear-gradient(90deg,rgba(30,60,110,0.06)_0_1px,transparent_1px_2.5px)]',
+    bow: 'bg-[linear-gradient(180deg,rgba(255,255,255,0.6)_0%,rgba(255,255,255,0)_40%,rgba(30,60,110,0.12)_100%)]',
+    fold: 'bg-[rgba(30,60,110,0.08)]',
+    thread: 'bg-[repeating-linear-gradient(0deg,#1a3866_0_1.4px,#2f5596_1.4px_2.4px)]',
+    raise: '[filter:drop-shadow(0_1px_0_rgba(255,255,255,0.8))]',
+    line: 'text-[rgba(26,56,102,0.66)]',
+    stitch: 'bg-[repeating-linear-gradient(180deg,#7f97c0_0_6px,transparent_6px_11px)] opacity-80',
+    sheen: 'rgba(255,255,255,0.6)',
+    selvedge: 'bg-[repeating-linear-gradient(90deg,rgba(30,60,110,0.1)_0_1px,transparent_1px_2px)]',
   },
 } as const;
 

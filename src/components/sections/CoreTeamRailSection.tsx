@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import TeamLanyardRail from '@/components/ui/team-lanyard-rail';
 import { CORE_TEAM_RAIL_COPY, MERIDIO_CORE_TEAM } from '@/content/core-team';
+import { cn } from '@/lib/cn';
 
 /**
  * Interactive Core Team Lanyard Rail on the Meet the Team page.
@@ -17,11 +18,13 @@ export function CoreTeamRailSection({
   eyebrow = CORE_TEAM_RAIL_COPY.eyebrow,
   heading = CORE_TEAM_RAIL_COPY.heading,
   headingClassName,
+  className,
 }: {
   headingLevel?: 'h1' | 'h2';
   eyebrow?: ReactNode;
   heading?: string;
   headingClassName?: string;
+  className?: string;
 }) {
   return (
     <TeamLanyardRail
@@ -33,7 +36,7 @@ export function CoreTeamRailSection({
       headingClassName={headingClassName}
       caption={CORE_TEAM_RAIL_COPY.caption}
       autoplay={false}
-      className="scroll-mt-20"
+      className={cn('scroll-mt-20', className)}
       action={
         <Link
           href={CORE_TEAM_RAIL_COPY.ctaHref}

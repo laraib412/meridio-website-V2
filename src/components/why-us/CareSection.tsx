@@ -27,14 +27,14 @@ export function CareSection() {
             strokeWidth={1.1}
             className={cn(
               'mt-1 shrink-0 transition-colors duration-500',
-              active ? 'text-[var(--text-on-light)]' : 'text-[#a3a7ae]'
+              active ? 'text-[var(--accent-text-on-light)]' : 'text-[#7d8698]'
             )}
           />
           <div>
             <h3
               className={cn(
-                'text-[clamp(1.5rem,2.1vw,1.875rem)] font-normal leading-[1.15] tracking-[-0.03em] transition-colors duration-500',
-                active ? 'text-[var(--text-on-light)]' : 'text-[#868b94]'
+                'text-[clamp(1.625rem,2.3vw,2.125rem)] font-semibold leading-[1.1] tracking-[-0.04em] transition-colors duration-500',
+                active ? 'text-[var(--text-on-light)]' : 'text-[#5f687a]'
               )}
             >
               {item.instruction}
@@ -42,7 +42,7 @@ export function CareSection() {
             <p
               className={cn(
                 'mt-3 max-w-[40ch] text-[1.0625rem] leading-[1.6] transition-colors duration-500',
-                active ? 'text-[var(--text-body)]' : 'text-[#6b7079]'
+                active ? 'text-[var(--text-body)]' : 'text-[#4a5262]'
               )}
             >
               {item.detail}
@@ -83,7 +83,7 @@ export function CareSection() {
           <ScrollStory
             steps={steps}
             label={content.heading}
-            mediaClassName="bg-[radial-gradient(120%_90%_at_70%_15%,#fbf5ea_0%,#f5e9d4_55%,#efdfc4_100%)]"
+            mediaClassName="bg-[linear-gradient(160deg,rgba(255,255,255,0.78)_0%,rgba(227,238,255,0.6)_55%,rgba(169,205,251,0.55)_100%)] backdrop-blur-xl shadow-[0_0_0_1px_rgba(255,255,255,0.85),0_28px_56px_-32px_rgba(16,36,72,0.32)]"
           />
         </div>
       </Container>

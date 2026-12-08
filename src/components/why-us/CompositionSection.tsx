@@ -7,7 +7,13 @@ import { TextRevealMask } from '@/components/ui/text-reveal-mask';
 import { WHY_US_COMPOSITION, type CompositionPart } from '@/content/why-us';
 import { cn } from '@/lib/cn';
 import { DemandChart, SwatchFan, VirtualSample } from './composition-visuals';
-import { SectionMarkerFor, WHY_US_H2, WHY_US_LEAD } from './SectionMarker';
+import {
+  SectionMarkerFor,
+  WHY_US_GLASS,
+  WHY_US_H2,
+  WHY_US_LABEL,
+  WHY_US_LEAD,
+} from './SectionMarker';
 import { useRise } from './shared';
 
 /** One cell of the bento: the part of the label it stands for, then a visual of it at work. */
@@ -23,13 +29,14 @@ function BentoCard({
   return (
     <article
       className={cn(
-        'flex flex-col overflow-hidden rounded-[1.25rem] bg-[var(--surface-light)] shadow-[0_0_0_1px_rgba(24,29,38,0.06),0_1px_2px_rgba(24,29,38,0.04)] transition-[box-shadow,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(24,29,38,0.08),0_24px_48px_-24px_rgba(24,29,38,0.28)]',
+        'flex flex-col overflow-hidden rounded-[1.5rem] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1',
+        WHY_US_GLASS,
         className
       )}
     >
-      <header className="p-7 pb-5">
-        <p className="text-[0.8125rem] text-[#5d626b]">{part.part}</p>
-        <h3 className="mt-1.5 text-[1.75rem] font-normal leading-[1.1] tracking-[-0.035em] text-[var(--text-on-light)]">
+      <header className="p-7 pb-5 sm:p-8 sm:pb-5">
+        <p className={WHY_US_LABEL}>{part.part}</p>
+        <h3 className="mt-3 text-[clamp(1.75rem,2.4vw,2.25rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-[var(--text-on-light)]">
           {part.fibre}
         </h3>
         <p className="mt-2 text-[0.9375rem] text-[var(--text-body)]">{part.detail}</p>
@@ -54,7 +61,7 @@ export function CompositionSection() {
     <section
       id={content.id}
       aria-labelledby="composition-heading"
-      className="scroll-mt-20 bg-[var(--surface-sand)] py-24 sm:py-32"
+      className="scroll-mt-20 py-24 sm:py-32"
     >
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -81,11 +88,14 @@ export function CompositionSection() {
               {cells[index]?.visual}
             </BentoCard>
           ))}
-          <figure className="flex flex-col justify-between rounded-[1.25rem] bg-[linear-gradient(150deg,#fffaf3_0%,#fde6d3_100%)] p-8 shadow-[0_0_0_1px_rgba(170,45,0,0.08)] sm:p-10 lg:col-span-7">
-            <span aria-hidden="true" className="size-2 rounded-full bg-[var(--signature-coral)]" />
-            <blockquote className="mt-16 text-[clamp(1.875rem,3.4vw,3.25rem)] font-normal leading-[1.06] tracking-[-0.04em] text-[var(--text-on-light)]">
+          <figure className="relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] bg-[linear-gradient(155deg,#ffffff_0%,#e3eeff_42%,#a9cdfb_100%)] p-8 shadow-[0_0_0_1px_rgba(255,255,255,0.9),0_28px_56px_-32px_rgba(16,36,72,0.32)] sm:p-10 lg:col-span-7">
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full bg-[var(--accent-text-on-light)]"
+            />
+            <blockquote className="mt-16 text-[clamp(2rem,3.6vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--text-on-light)]">
               <p>{content.pullQuote[0]}</p>
-              <p className="text-[#8c6a55]">{content.pullQuote[1]}</p>
+              <p className="text-[var(--accent-text-on-light-active)]">{content.pullQuote[1]}</p>
             </blockquote>
           </figure>
         </div>
