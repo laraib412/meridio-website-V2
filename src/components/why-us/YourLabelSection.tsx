@@ -3,9 +3,11 @@
 import { useId, useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
 import { Container } from '@/components/ui/Container';
+import { TextRevealMask } from '@/components/ui/text-reveal-mask';
 import { WHY_US_YOUR_LABEL } from '@/content/why-us';
+import { cn } from '@/lib/cn';
 import { requestEnquiryBrand } from '@/lib/enquiry/stage-selection';
-import { LabelTag } from './LabelTag';
+import { SectionMarker, WHY_US_H2, WHY_US_LEAD } from './SectionMarker';
 import { useRise } from './shared';
 import { WovenLabel } from './WovenLabel';
 
@@ -37,25 +39,55 @@ export function YourLabelSection() {
     <section
       id={content.id}
       aria-labelledby="your-label-heading"
-      className="scroll-mt-20 overflow-hidden bg-[var(--surface-sand)] pb-28 pt-24 sm:pb-36 sm:pt-32"
+      className="scroll-mt-20 overflow-hidden bg-[var(--surface-sand)] py-24 sm:py-32"
     >
-      <Container className="flex flex-col items-center text-center">
-        <LabelTag tone="on-sand">{content.tag}</LabelTag>
-        <motion.h2
-          id="your-label-heading"
-          className="mt-7 text-balance text-[clamp(2.15rem,4.2vw,3.6rem)] font-normal leading-[1.04] tracking-[-0.04em] text-[var(--text-on-light)]"
-          {...rise(0)}
-        >
-          {content.heading}
-        </motion.h2>
-        <motion.p
-          className="mt-6 text-balance text-[clamp(1.0625rem,1.3vw,1.1875rem)] leading-[1.55] text-[var(--text-body)]"
-          {...rise(0.08)}
-        >
-          {content.body}
-        </motion.p>
+      <Container className="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-5">
+          <SectionMarker>{content.marker}</SectionMarker>
+          <TextRevealMask
+            as="h2"
+            id="your-label-heading"
+            text={content.heading}
+            className={cn(WHY_US_H2, 'mt-7')}
+          />
+          <motion.p className={cn(WHY_US_LEAD, 'mt-6')} {...rise(0.08)}>
+            {content.body}
+          </motion.p>
 
-        <div className="mt-16 flex w-full justify-center sm:mt-20">
+          <form onSubmit={handleSubmit} className="mt-10 flex max-w-[28rem] flex-col gap-3">
+            <label htmlFor={inputId} className="sr-only">
+              {content.inputLabel}
+            </label>
+            <input
+              id={inputId}
+              type="text"
+              value={brand}
+              maxLength={content.maxLength}
+              autoComplete="organization"
+              placeholder={content.inputLabel}
+              onChange={(event) => setBrand(event.target.value)}
+              className="h-13 w-full rounded-[var(--radius-panel)] border border-[rgba(24,29,38,0.14)] bg-white px-4 text-[1.0625rem] text-[var(--text-on-light)] shadow-[0_1px_2px_rgba(24,29,38,0.04)] placeholder:text-[#8a8f98] focus:border-[var(--text-on-light)] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--info-border)]"
+            />
+            <button
+              type="submit"
+              className="group inline-flex h-13 items-center justify-center gap-2 rounded-[var(--radius-panel)] bg-[var(--accent-primary)] px-6 text-[1.0625rem] font-medium text-white transition-colors hover:bg-[var(--accent-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--info-border)]"
+            >
+              {content.cta}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div className="flex justify-center lg:col-span-7">
           <WovenLabel
             name={brand.trim()}
             emptyName={content.emptyName}
@@ -64,41 +96,6 @@ export function YourLabelSection() {
             weaveLetters
           />
         </div>
-
-        <form
-          onSubmit={handleSubmit}
-          className="mt-20 flex w-full max-w-[34rem] flex-col gap-3 sm:mt-24 sm:flex-row"
-        >
-          <label htmlFor={inputId} className="sr-only">
-            {content.inputLabel}
-          </label>
-          <input
-            id={inputId}
-            type="text"
-            value={brand}
-            maxLength={content.maxLength}
-            autoComplete="organization"
-            placeholder={content.inputLabel}
-            onChange={(event) => setBrand(event.target.value)}
-            className="h-12 w-full min-w-0 rounded-[var(--radius-panel)] border border-[rgba(24,29,38,0.16)] bg-white px-4 text-base text-[var(--text-on-light)] placeholder:text-[#8a8f98] focus:border-[var(--text-on-light)] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--info-border)] sm:w-auto sm:flex-1"
-          />
-          <button
-            type="submit"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-[var(--radius-panel)] bg-[var(--accent-primary)] px-6 text-base font-medium text-white transition-colors hover:bg-[var(--accent-primary-hover)]"
-          >
-            {content.cta}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              className="size-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </form>
       </Container>
     </section>
   );

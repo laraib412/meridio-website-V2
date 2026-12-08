@@ -444,3 +444,23 @@ body {
     transition: none;
   }
 }
+
+/* Why us: headline lines rise from behind a mask on first paint (see MaskedLines). */
+@keyframes meridio-mask-rise {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.meridio-mask-rise {
+  animation: meridio-mask-rise 1s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridio-mask-rise {
+    animation: none;
+  }
+}

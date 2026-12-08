@@ -8,7 +8,8 @@ import {
   WHY_US_COMPOSITION,
   WHY_US_HERO,
   WHY_US_MADE_IN,
-  WHY_US_SWING_TAG,
+  WHY_US_SECTIONS,
+  WHY_US_SUSTAINABILITY,
   WHY_US_TEAM,
   WHY_US_YOUR_LABEL,
 } from '@/content/why-us';
@@ -20,7 +21,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn() }),
 }));
 
-describe('Why us page, told as a garment label', () => {
+describe('Why us page', () => {
   it('opens with the label line as the only h1 and ends with the enquiry form', () => {
     render(<AboutPage />);
 
@@ -30,13 +31,34 @@ describe('Why us page, told as a garment label', () => {
     expect(document.getElementById('enquiry')).not.toBeNull();
   });
 
+  it('lists the sections in the hero, each linking to a section that carries the same marker', () => {
+    render(<AboutPage />);
+
+    const contents = screen.getByRole('navigation', { name: WHY_US_HERO.contentsLabel });
+    const links = within(contents).getAllByRole('link');
+    expect(links).toHaveLength(WHY_US_SECTIONS.length);
+
+    WHY_US_SECTIONS.forEach((section, index) => {
+      const number = String(index + 1).padStart(2, '0');
+      expect(links[index]).toHaveAttribute('href', `#${section.id}`);
+      expect(links[index]).toHaveTextContent(`${number}${section.label}`);
+
+      const target = document.getElementById(section.id);
+      expect(target).not.toBeNull();
+      const markers = Array.from(target!.querySelectorAll('p')).filter(
+        (p) => p.textContent === `${number}${section.label}`
+      );
+      expect(markers).toHaveLength(1);
+    });
+  });
+
   it('runs the sections in order, each reachable by its anchor', () => {
     const { container } = render(<AboutPage />);
 
     const order = [
       WHY_US_COMPOSITION.id,
       WHY_US_CARE.id,
-      WHY_US_SWING_TAG.id,
+      WHY_US_SUSTAINABILITY.id,
       WHY_US_MADE_IN.id,
       'core-team-rail',
       WHY_US_YOUR_LABEL.id,
@@ -50,21 +72,32 @@ describe('Why us page, told as a garment label', () => {
     render(<AboutPage />);
 
     expect(WHY_US_CARE.id).toBe('transparency');
-    expect(WHY_US_SWING_TAG.id).toBe('sustainability');
+    expect(WHY_US_SUSTAINABILITY.id).toBe('sustainability');
 
     const care = within(document.getElementById('transparency')!);
     expect(care.getByRole('heading', { level: 2, name: WHY_US_CARE.heading })).toBeInTheDocument();
-    expect(care.getAllByRole('listitem')).toHaveLength(WHY_US_CARE.instructions.length);
-    for (const item of WHY_US_CARE.instructions) {
-      expect(care.getByRole('heading', { level: 3, name: item.instruction })).toBeInTheDocument();
+    // The story is laid out twice, stacked for phones and pinned for wide screens; CSS shows one.
+    const stories = care.getAllByRole('list', { name: WHY_US_CARE.heading });
+    expect(stories).toHaveLength(2);
+    for (const story of stories) {
+      expect(story.children).toHaveLength(WHY_US_CARE.instructions.length);
+      for (const item of WHY_US_CARE.instructions) {
+        expect(
+          within(story).getByRole('heading', { level: 3, name: item.instruction })
+        ).toBeInTheDocument();
+      }
     }
 
-    const tag = within(document.getElementById('sustainability')!);
-    expect(tag.getByRole('heading', { level: 2 })).toHaveTextContent(
-      WHY_US_SWING_TAG.headingLines.join('')
-    );
-    for (const field of WHY_US_SWING_TAG.fields) {
-      expect(tag.getByText(field.value)).toBeInTheDocument();
+    const sustainability = document.getElementById('sustainability')!;
+    expect(
+      within(sustainability).getByRole('heading', {
+        level: 2,
+        name: WHY_US_SUSTAINABILITY.heading,
+      })
+    ).toBeInTheDocument();
+    expect(sustainability).toHaveTextContent(WHY_US_SUSTAINABILITY.body);
+    for (const field of WHY_US_SUSTAINABILITY.fields) {
+      expect(within(sustainability).getByText(field.value)).toBeInTheDocument();
     }
   });
 
@@ -81,11 +114,10 @@ describe('Why us page, told as a garment label', () => {
     expect(madeIn.getAllByRole('listitem')).toHaveLength(WHY_US_MADE_IN.criteria.length);
   });
 
-  it('frames the team rail as the inspection step and keeps its route to the form', () => {
+  it('keeps the team rail’s heading and its route to the form', () => {
     render(<AboutPage />);
 
     const rail = within(document.getElementById('core-team-rail')!);
-    expect(rail.getByText(WHY_US_TEAM.tag)).toBeInTheDocument();
     expect(rail.getByRole('heading', { level: 2, name: WHY_US_TEAM.heading })).toBeInTheDocument();
     expect(rail.getByRole('link', { name: /Talk with the team/ })).toHaveAttribute(
       'href',

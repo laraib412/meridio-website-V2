@@ -1,16 +1,7 @@
 'use client';
 
-import {
-  motion,
-  type TargetAndTransition,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from 'motion/react';
+import { motion, type TargetAndTransition, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { cn } from '@/lib/cn';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -54,49 +45,6 @@ export function useEnter() {
 export function useRise() {
   const enter = useEnter();
   return (delay = 0) => enter({ y: 18 }, { y: 0 }, { delay });
-}
-
-/** A small swing driven by how fast the page is scrolling, for objects that hang (labels, tags). */
-export function useScrollSway(strength = 3) {
-  const reduce = usePrefersReducedMotion();
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
-  const sway = useSpring(
-    useTransform(velocity, [-2400, 0, 2400], [strength, 0, -strength], { clamp: true }),
-    { stiffness: 70, damping: 11, mass: 0.7 }
-  );
-  return reduce ? 0 : sway;
-}
-
-/** Satin: fine warp lines and a soft diagonal sheen over an off-white ground. */
-export function SatinTexture() {
-  return (
-    <>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(24,29,38,0.022)_0_1px,transparent_1px_3px)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,rgba(255,255,255,0)_28%,rgba(255,255,255,0.85)_44%,rgba(255,255,255,0)_60%)]"
-      />
-    </>
-  );
-}
-
-/** The folded, stitched top edge of a sewn-in label. */
-export function LabelFold({ className }: { className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        'relative h-8 bg-[#efeadf] shadow-[0_3px_6px_-3px_rgba(24,29,38,0.22)]',
-        className
-      )}
-    >
-      <span className="absolute inset-x-4 bottom-2 h-px bg-[repeating-linear-gradient(90deg,rgba(24,29,38,0.38)_0_4px,transparent_4px_7px)]" />
-    </div>
-  );
 }
 
 export type CareSymbolName = 'wash' | 'no-bleach' | 'no-tumble' | 'iron' | 'dry-clean';
@@ -214,11 +162,3 @@ export function CareSymbol({
     </svg>
   );
 }
-
-export const CARE_ORDER: readonly CareSymbolName[] = [
-  'wash',
-  'no-bleach',
-  'no-tumble',
-  'iron',
-  'dry-clean',
-];

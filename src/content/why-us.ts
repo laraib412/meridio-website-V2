@@ -9,9 +9,19 @@ export const WHY_US_HERO = {
   eyebrow: 'Why Meridio',
   headingLines: ['You always read the label.', 'So here’s ours.'],
   body: 'What we’re made of, how we look after your work, and who you’ll be talking to.',
-  labelName: 'MERIDIO',
-  labelLine: 'Collection development',
+  contentsLabel: 'On this page',
 } as const;
+
+/** Section markers, in page order. Each one is also an entry in the hero's contents list. */
+export const WHY_US_SECTIONS = [
+  { id: 'composition', label: 'What we’re made of' },
+  { id: 'transparency', label: 'Transparency and IP' },
+  { id: 'sustainability', label: 'Sustainability' },
+  { id: 'made-in', label: 'Factories and sourcing' },
+  { id: 'core-team-rail', label: 'The team' },
+] as const;
+
+export type WhyUsSectionId = (typeof WHY_US_SECTIONS)[number]['id'];
 
 export interface CompositionPart {
   readonly part: string;
@@ -25,13 +35,11 @@ export const WHY_US_COMPOSITION = {
   heading: 'Fashion people who speak fluent data.',
   body: 'We design, fit and merchandise collections. We also read the numbers behind them. So when we suggest a colour, a fabric or a price, we can show you why.',
   pullQuote: ['Taste still makes the call.', 'It just doesn’t have to guess.'],
-  labelBrand: 'MERIDIO',
   parts: [
     { part: 'Shell', fibre: '100% fashion', detail: 'Design · fit · merchandising' },
     { part: 'Lining', fibre: '100% data', detail: 'Trends · pricing · demand' },
     { part: 'Trims', fibre: '100% technology', detail: 'Costing · tracking · virtual samples' },
   ] satisfies readonly CompositionPart[],
-  labelFootnote: 'See reverse for care',
 } as const;
 
 export interface CareInstruction {
@@ -44,10 +52,8 @@ export interface CareInstruction {
 export const WHY_US_CARE = {
   // Keeps the address the footer, homepage and FAQ already link to.
   id: 'transparency',
-  tag: 'Care instructions',
   heading: 'How we look after your work.',
-  intro: 'The other side of our label. Worth reading before you send us a single sketch.',
-  labelHeader: 'Meridio · Care',
+  intro: 'Worth reading before you send us a single sketch.',
   instructions: [
     {
       symbol: 'iron',
@@ -82,21 +88,19 @@ export const WHY_US_CARE = {
   ] satisfies readonly CareInstruction[],
 } as const;
 
-export interface SwingTagField {
+export interface SustainabilityPoint {
   readonly field: string;
   readonly value: string;
   readonly detail: string;
 }
 
-export const WHY_US_SWING_TAG = {
+export const WHY_US_SUSTAINABILITY = {
   id: 'sustainability',
-  tag: 'Swing tag',
-  headingLines: ['Make less that sells.', 'Not more that waits.'],
+  heading: 'Make less that sells. Not more that waits.',
   body: 'Sustainability starts before anyone picks a fabric. It starts with making the right things, in the right numbers.',
-  tagBrand: 'Meridio',
   fields: [
     {
-      field: 'Qty',
+      field: 'Quantity',
       value: 'Only what sells',
       detail:
         'Research and demand forecasting shape the range, so fewer styles miss and less stock is left over.',
@@ -113,12 +117,11 @@ export const WHY_US_SWING_TAG = {
       detail:
         'Organic, recycled or certified options, with the effect on cost and minimum orders explained.',
     },
-  ] satisfies readonly SwingTagField[],
+  ] satisfies readonly SustainabilityPoint[],
 } as const;
 
 export const WHY_US_MADE_IN = {
   id: 'made-in',
-  tag: 'Made in',
   headingStart: 'Made in',
   headingBlankForScreenReaders: 'the right place for your collection',
   lead: 'We can’t fill that in yet. It depends on what you’re making. Here’s how we decide.',
@@ -139,13 +142,12 @@ export const WHY_US_MADE_IN = {
 } as const;
 
 export const WHY_US_TEAM = {
-  tag: 'Inspected by',
   heading: 'Every collection passes through six pairs of hands.',
 } as const;
 
 export const WHY_US_YOUR_LABEL = {
   id: 'your-label',
-  tag: 'Your label here',
+  marker: 'Your turn',
   heading: 'Now picture yours.',
   body: 'Type your brand name and see it stitched in.',
   inputLabel: 'Your brand name',
@@ -153,4 +155,63 @@ export const WHY_US_YOUR_LABEL = {
   labelLine: 'Developed with Meridio',
   cta: 'Let’s make the rest',
   maxLength: 22,
+} as const;
+
+/**
+ * Text for the example cards beside each care promise. They show what the promise looks like in
+ * practice; each card is marked as an example and adds no claim beyond the promise it sits next to.
+ */
+export const WHY_US_CARE_EXAMPLES = {
+  badge: 'Example',
+  ownership: {
+    title: 'Development agreement',
+    rows: [
+      ['Design ownership', 'Yours'],
+      ['Working files', 'Handed over'],
+      ['Confidentiality', 'NDA signed'],
+      ['Agreed', 'Before work starts'],
+    ],
+    signatures: ['Your brand', 'Meridio'],
+  },
+  price: {
+    title: 'Quote, per unit',
+    rows: [
+      ['Fabric', 0.44],
+      ['Trims', 0.14],
+      ['Make', 0.3],
+      ['Freight', 0.12],
+    ],
+    change: 'Trim supplier changed',
+    changeStatus: 'New price sent to you. Waiting for your OK.',
+  },
+  check: {
+    title: 'Bulk check',
+    columns: ['Approved sample', 'Bulk'],
+    rows: [
+      ['Measurements', 'ok'],
+      ['Fabric and weight', 'ok'],
+      ['Colour', 'flag'],
+      ['Trims', 'ok'],
+      ['Finish', 'ok'],
+    ],
+    flagNote: 'Shade off on colour. Re-dye requested before packing.',
+  },
+  claims: {
+    title: 'Supplier claims',
+    rows: [
+      ['Organic cotton', 'Certificate checked', 'verified'],
+      ['Recycled polyester', 'Certificate requested', 'pending'],
+      ['Low-impact dyes', 'No evidence yet', 'unverified'],
+    ],
+    statusLabels: { verified: 'Verified', pending: 'Pending', unverified: 'Not verified' },
+    note: 'Trade-off: the recycled option needs a higher minimum order.',
+  },
+  updates: {
+    title: 'Updates',
+    items: [
+      ['Mon', 'Fit sample sent to you for review.', 'normal'],
+      ['Wed', 'Bulk fabric approved. Cutting starts Friday.', 'normal'],
+      ['Thu', 'Trims are running two days late. New ship date attached.', 'flag'],
+    ],
+  },
 } as const;
