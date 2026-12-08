@@ -79,7 +79,6 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     id: 'explore',
     heading: 'Explore',
     links: [
-      { label: 'Our work', href: '/work' },
       { label: 'About us', href: '/about' },
       { label: 'Transparency', href: '/about#transparency' },
       { label: 'Sustainability', href: '/about#sustainability' },
