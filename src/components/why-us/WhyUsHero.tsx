@@ -17,10 +17,7 @@ export function WhyUsHero() {
   });
 
   return (
-    <section
-      aria-labelledby="why-us-heading"
-      className="bg-[var(--surface-light)] pb-20 pt-16 sm:pb-24 sm:pt-24 lg:pt-32"
-    >
+    <section aria-labelledby="why-us-heading" className="pb-20 pt-16 sm:pb-24 sm:pt-24 lg:pt-32">
       <Container>
         <SectionMarker>{WHY_US_HERO.eyebrow}</SectionMarker>
         <h1

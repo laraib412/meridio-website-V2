@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CoreTeamRailSection } from '@/components/sections/CoreTeamRailSection';
 import { EnquirySection } from '@/components/sections/EnquirySection';
+import { PageGlowBackground } from '@/components/ui/background-components';
 import { CareSection } from '@/components/why-us/CareSection';
 import { CompositionSection } from '@/components/why-us/CompositionSection';
 import { MadeInSection } from '@/components/why-us/MadeInSection';
@@ -16,10 +17,13 @@ export const metadata: Metadata = {
     'Fashion people who speak fluent data. How we look after your work, how we choose factories, and the six people behind every Meridio collection.',
 };
 
-/** Why us: what we're made of, how we look after your work, sustainability, sourcing and the team. */
+/**
+ * Why us: what we're made of, how we look after your work, sustainability, sourcing and the team.
+ * The page sits on a light sky blue glow; the white sections leave their background clear to show it.
+ */
 export default function AboutPage() {
   return (
-    <>
+    <PageGlowBackground>
       <WhyUsHero />
       <CompositionSection />
       <CareSection />
@@ -32,6 +36,6 @@ export default function AboutPage() {
       />
       <YourLabelSection />
       <EnquirySection sourcePath="/about" />
-    </>
+    </PageGlowBackground>
   );
 }

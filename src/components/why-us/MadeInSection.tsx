@@ -61,7 +61,7 @@ export function MadeInSection() {
     <section
       id={content.id}
       aria-labelledby="made-in-heading"
-      className="scroll-mt-20 bg-[var(--surface-light)] py-24 sm:py-32"
+      className="scroll-mt-20 py-24 sm:py-32"
     >
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">

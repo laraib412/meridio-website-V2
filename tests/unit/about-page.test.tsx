@@ -52,6 +52,20 @@ describe('Why us page', () => {
     });
   });
 
+  it('sits on the light sky blue glow, which screen readers skip', () => {
+    const { container } = render(<AboutPage />);
+
+    const page = container.querySelector('[data-slot="page-glow"]');
+    expect(page).toBe(container.firstElementChild);
+    const glow = page!.querySelector('[data-slot="glow"]');
+    expect(glow?.parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect((glow as HTMLElement).style.backgroundImage).toContain('#93c5fd');
+    // The white sections leave their background clear so the glow shows through.
+    for (const id of ['why-us-heading', 'care-heading', 'made-in-heading']) {
+      expect(document.getElementById(id)!.closest('section')!.className).not.toMatch(/\bbg-/);
+    }
+  });
+
   it('runs the sections in order, each reachable by its anchor', () => {
     const { container } = render(<AboutPage />);
 

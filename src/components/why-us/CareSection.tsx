@@ -58,7 +58,7 @@ export function CareSection() {
     <section
       id={content.id}
       aria-labelledby="care-heading"
-      className="scroll-mt-20 bg-[var(--surface-light)] pb-16 pt-24 sm:pt-32 lg:pb-8"
+      className="scroll-mt-20 pb-16 pt-24 sm:pt-32 lg:pb-8"
     >
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
