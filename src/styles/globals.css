@@ -1012,19 +1012,34 @@ body {
   translate: 2px -2px;
 }
 /* A swatch of the stage's colour, lit from above. Straightens up when you hover. */
-.door-swatch {
-  display: block;
-  width: 3.25rem;
-  height: 4.25rem;
-  border-radius: 0.7rem;
-  rotate: -7deg;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 14px 22px -12px rgb(24 29 38 / 0.5);
-  transition: rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+/* The pricing doors: ink words that turn white as the stage's colour fills the door. */
+.door-words {
+  color: var(--text-on-light);
+  transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.door:hover .door-swatch {
-  rotate: 0deg;
+.door-detail {
+  color: var(--grey-600);
+  transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.door[data-active='true'] .door-words,
+.door[data-active='true'] .door-detail {
+  color: #fff;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.16);
+}
+.door[data-active='true'] .door-arrow {
+  color: #fff;
+}
+/* A soft shade under the words, so white text holds up over the lightest smoke. */
+.door-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(10 14 20 / 0.3), rgb(10 14 20 / 0.06) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.door[data-active='true'] .door-scrim {
+  opacity: 1;
 }
 
 /* Launch: factory words on dark cards, turning over into plain English. */
@@ -1198,7 +1213,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .door,
   .door-arrow,
-  .door-swatch,
+  .door-words,
+  .door-detail,
+  .door-scrim,
   .jc-inner,
   .wk-block,
   .wk-over,
