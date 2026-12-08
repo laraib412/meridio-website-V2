@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { PriceSplit } from './PriceSplit';
 import { LeadIn, RuleHeading, rulePad, t } from './type';
 
-/** Rule 1: the price comes apart, and it only changes when you say so. */
+/** Rule 2: the price comes apart, and it only changes when you say so. */
 export function PriceRule() {
   return (
     <section

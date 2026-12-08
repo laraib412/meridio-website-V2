@@ -5,12 +5,12 @@ import { FaqSection } from '@/components/sections/FaqSection';
 import { ROOM, ROOM_TABS } from '@/content/client-room';
 import {
   RULE_CHECKS,
+  RULE_DATA,
   RULE_OWNERSHIP,
   RULE_PRICE,
   RULE_RECEIPT,
   RULE_ROOM,
   WHY_US_CLOSE,
-  WHY_US_MEDIA,
   WHY_US_OPENING,
 } from '@/content/why-us';
 import { FOOTER_COLUMNS } from '@/content/navigation';
@@ -20,7 +20,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn() }),
 }));
 
-const RULES = [RULE_PRICE, RULE_OWNERSHIP, RULE_ROOM, RULE_CHECKS, RULE_RECEIPT];
+const RULES = [RULE_DATA, RULE_PRICE, RULE_OWNERSHIP, RULE_ROOM, RULE_CHECKS, RULE_RECEIPT];
 
 /** With reduced motion every piece renders in its finished, usable state. */
 const realMatchMedia = window.matchMedia;
@@ -48,7 +48,7 @@ describe('Why us: house rules', () => {
     expect(document.getElementById('enquiry')).not.toBeNull();
   });
 
-  it('runs the five rules in order, then the close and the form', () => {
+  it('runs the six rules in order, then the close and the form', () => {
     const { container } = render(<AboutPage />);
 
     const ids = Array.from(container.querySelectorAll('section[id]')).map((s) => s.id);
@@ -67,7 +67,38 @@ describe('Why us: house rules', () => {
     }
   });
 
-  it('rule 1: a price only changes once you approve it', () => {
+  it('rule 1: each idea gets a verdict, and the data can be switched off', () => {
+    render(<AboutPage />);
+
+    const rule = within(document.getElementById(RULE_DATA.id)!);
+    const first = RULE_DATA.forecast.ideas[0]!;
+    const last = RULE_DATA.forecast.ideas.at(-1)!;
+    expect(rule.getByRole('button', { name: first.idea })).toHaveAttribute('aria-pressed', 'true');
+    expect(rule.getByText(first.verdict)).toBeInTheDocument();
+
+    fireEvent.click(rule.getByRole('button', { name: last.idea }));
+    expect(rule.getByRole('button', { name: last.idea })).toHaveAttribute('aria-pressed', 'true');
+    expect(rule.getByText(last.verdict)).toBeInTheDocument();
+    expect(rule.getByText(last.detail)).toBeInTheDocument();
+    for (const signal of last.signals) expect(rule.getByText(signal.word)).toBeInTheDocument();
+
+    const sizes = within(rule.getByRole('group', { name: new RegExp(RULE_DATA.sizes.title) }));
+    expect(rule.getByText(RULE_DATA.sizes.data.caption)).toBeInTheDocument();
+    fireEvent.click(sizes.getByRole('button', { name: RULE_DATA.modes.guess }));
+    expect(sizes.getByRole('button', { name: RULE_DATA.modes.guess })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(rule.getByText(RULE_DATA.sizes.guess.caption)).toBeInTheDocument();
+
+    const depth = within(rule.getByRole('group', { name: new RegExp(RULE_DATA.depth.title) }));
+    expect(rule.getByText('Left over 116')).toBeInTheDocument();
+    fireEvent.click(depth.getByRole('button', { name: RULE_DATA.modes.guess }));
+    expect(rule.getByText(RULE_DATA.depth.guess.caption)).toBeInTheDocument();
+    expect(rule.getByText('Left over 384')).toBeInTheDocument();
+  });
+
+  it('rule 2: a price only changes once you approve it', () => {
     render(<AboutPage />);
 
     const rule = within(document.getElementById(RULE_PRICE.id)!);
@@ -81,7 +112,7 @@ describe('Why us: house rules', () => {
     expect(rule.getByText('$3.50')).toBeInTheDocument();
   });
 
-  it('rule 2: the stamp comes down again, and the button runs out of patience', () => {
+  it('rule 3: the stamp comes down again, and the button runs out of patience', () => {
     const { container } = render(<AboutPage />);
 
     const rule = document.getElementById(RULE_OWNERSHIP.id)!;
@@ -98,7 +129,7 @@ describe('Why us: house rules', () => {
     expect(container.querySelectorAll('[data-stamp]').length).toBeGreaterThan(again.length);
   });
 
-  it('rule 3: the client room is a working set of tabs', () => {
+  it('rule 4: the client room is a working set of tabs', () => {
     render(<AboutPage />);
 
     const rule = within(document.getElementById(RULE_ROOM.id)!);
@@ -125,7 +156,7 @@ describe('Why us: house rules', () => {
     }
   });
 
-  it('rule 3: the demo never shows a real client or a real name', () => {
+  it('rule 4: the demo never shows a real client or a real name', () => {
     render(<AboutPage />);
 
     const room = document.getElementById(RULE_ROOM.id)!;
@@ -133,7 +164,7 @@ describe('Why us: house rules', () => {
     expect(ROOM.client).toBe('Your brand');
   });
 
-  it('rule 4: says what was flagged and that it was fixed', () => {
+  it('rule 5: says what was flagged and that it was fixed', () => {
     render(<AboutPage />);
 
     const rule = document.getElementById(RULE_CHECKS.id)!;
@@ -142,7 +173,7 @@ describe('Why us: house rules', () => {
     expect(rule.querySelector('[data-plate="k"]')!.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
-  it('rule 5: every claim on the receipt has a status', () => {
+  it('rule 6: every claim on the receipt has a status', () => {
     render(<AboutPage />);
 
     const rule = within(document.getElementById(RULE_RECEIPT.id)!);
@@ -152,15 +183,6 @@ describe('Why us: house rules', () => {
       expect(item).toHaveTextContent(line.note);
     }
     expect(rule.getByRole('button', { name: RULE_RECEIPT.again })).toBeInTheDocument();
-  });
-
-  it('shows a shot brief in every empty photo and video slot', () => {
-    const { container } = render(<AboutPage />);
-
-    const slots = [...WHY_US_MEDIA.opening, WHY_US_MEDIA.floor];
-    const empty = container.querySelectorAll('[data-media-placeholder]');
-    expect(empty).toHaveLength(slots.filter((slot) => !('src' in slot)).length);
-    for (const slot of slots) expect(screen.getByText(slot.brief)).toBeInTheDocument();
   });
 
   it('keeps drawings and decoration away from screen readers', () => {

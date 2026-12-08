@@ -539,33 +539,114 @@ body {
   animation: house-stop 1.5s 0.45s both;
 }
 
-/* An empty photo or video slot: a softly lit studio wall, waiting for the shot. */
-.media-cyc {
-  background:
-    radial-gradient(90% 70% at 26% 6%, rgb(255 255 255 / 0.95), transparent 62%),
-    linear-gradient(180deg, #f4f4f6 0%, #ececef 56%, #dfdfe3 76%, #e8e8eb 100%);
+/* Rule 1: three tiles on the studio floor. Dark until seen, then the lights flicker on, one
+   after another. The two small tiles can be switched back to "Guess", which turns their light off. */
+.dl-tile {
+  --tile-bg: #f4f4f6;
+  --tile-ink: var(--text-on-light);
+  --tile-grey: var(--grey-600);
+  --tile-rule: var(--grey-300);
+  --tile-track: #e6e6e9;
+  background-color: var(--tile-bg);
+  transition: background-color 0.6s ease;
 }
-.media-play {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.75);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 10px 24px -12px rgb(24 29 38 / 0.45);
+.dl-tile[data-lit='false'] {
+  --tile-bg: #15181e;
+  --tile-ink: #f5f5f6;
+  --tile-grey: #a9a9b0;
+  --tile-rule: rgb(255 255 255 / 0.16);
+  --tile-track: rgb(255 255 255 / 0.1);
 }
-.media-play::after {
+.dl-tile::before {
   content: '';
   position: absolute;
-  left: 55%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-left: 14px solid var(--text-on-light);
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(80% 60% at 18% 0%, rgb(255 255 255 / 0.95), transparent 62%);
+  transition: opacity 0.6s ease;
+}
+.dl-tile[data-lit='false']::before {
+  opacity: 0.05;
+}
+.dl-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: #101318;
+  opacity: 0;
+}
+[data-stage='armed'] .dl-tile::after {
+  opacity: 0.97;
+}
+@keyframes dl-lights {
+  0% {
+    opacity: 0.97;
+  }
+  10% {
+    opacity: 0.35;
+  }
+  14% {
+    opacity: 0.97;
+  }
+  24% {
+    opacity: 0.15;
+  }
+  29% {
+    opacity: 0.9;
+  }
+  36%,
+  100% {
+    opacity: 0;
+  }
+}
+[data-stage='play'] .dl-tile::after {
+  animation: dl-lights 1.3s steps(1, end) var(--delay, 0s) both;
+}
+.dl-switch {
+  background: rgb(127 127 135 / 0.14);
+}
+.dl-bar {
+  transition:
+    height 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.5s ease;
+}
+.dl-bar-data {
+  background:
+    radial-gradient(120% 60% at 30% 0%, rgb(255 255 255 / 0.3), transparent 60%),
+    linear-gradient(180deg, #5b74c4, #2f4386);
+  box-shadow: 0 10px 18px -12px #2f4386;
+}
+.dl-bar-guess {
+  background: linear-gradient(180deg, #4a505c, #2c313a);
+}
+@keyframes dl-fade {
+  from {
+    opacity: 0;
+  }
+}
+.dl-fade {
+  animation: dl-fade 0.6s 0.25s ease both;
+}
+/* Drawn left to right by a widening clip: dashes misbehave on stretched, non-scaling strokes. */
+@keyframes dl-draw {
+  from {
+    clip-path: inset(-12px calc(100% + 12px) -12px -12px);
+  }
+  to {
+    clip-path: inset(-12px);
+  }
+}
+.dl-draw {
+  animation: dl-draw 1s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.dl-swap {
+  animation: room-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Rule 1: the price, whole and dark, then apart into lit parts. */
+/* Rule 2: the price, whole and dark, then apart into lit parts. */
 .price-whole {
   background:
     radial-gradient(120% 100% at 20% 0%, rgb(255 255 255 / 0.16), transparent 55%),
@@ -586,7 +667,7 @@ body {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
-/* Rule 2: paper on the table, and a stamp that comes down hard. */
+/* Rule 3: paper on the table, and a stamp that comes down hard. */
 .paper {
   background: linear-gradient(180deg, #ffffff, #fbfbfb);
   box-shadow:
@@ -618,7 +699,7 @@ body {
   opacity: 0;
 }
 
-/* Rule 4: the pen ring draws itself round the one letter still out of line. */
+/* Rule 5: the pen ring draws itself round the one letter still out of line. */
 .check-ring path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
@@ -637,7 +718,7 @@ body {
   opacity: 0;
 }
 
-/* Rule 5: a till receipt feeding out of a lit slot, then curling slightly towards you. */
+/* Rule 6: a till receipt feeding out of a lit slot, then curling slightly towards you. */
 .receipt-slot {
   background:
     radial-gradient(80% 120% at 30% 0%, rgb(255 255 255 / 0.22), transparent 60%),
@@ -693,7 +774,7 @@ body {
   transform: perspective(900px) translateY(-100%) rotateX(0deg);
 }
 
-/* Rule 3: the client room, on a stage lit by the season's colours. */
+/* Rule 4: the client room, on a stage lit by the season's colours. */
 .room-stage {
   background:
     radial-gradient(60% 70% at 6% 100%, rgb(60 107 79 / 0.3), transparent 70%),
@@ -878,6 +959,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .house-stop,
+  .dl-fade,
+  .dl-draw,
+  .dl-swap,
   .stamp-mark,
   .receipt-feed,
   .room-in,

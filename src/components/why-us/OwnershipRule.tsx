@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { Stamp } from './Stamp';
 import { LeadIn, RuleHeading, rulePad, t } from './type';
 
-/** Rule 2: ownership, agreed in writing first, with a stamp you can keep using. */
+/** Rule 3: ownership, agreed in writing first, with a stamp you can keep using. */
 export function OwnershipRule() {
   return (
     <section

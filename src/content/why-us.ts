@@ -11,46 +11,107 @@ export const WHY_US_OPENING = {
   body: 'They’re short. So are our emails.',
 } as const;
 
-/**
- * A photo or video slot. Until a file is supplied, the slot shows its shot brief so it is clear
- * what goes there. Add `src` (and `poster` for video) to fill it.
- */
-export interface MediaSlot {
-  readonly kind: 'photo' | 'video';
-  readonly src?: string;
-  readonly poster?: string;
-  /** Describes the finished photo or video for screen readers. */
-  readonly alt: string;
-  /** What to shoot. Only shown while the slot is empty. */
-  readonly brief: string;
+export interface IdeaCheck {
+  /** The founder's idea, as they'd say it. */
+  readonly idea: string;
+  /** The idea's colour, lit from above: [top, bottom]. */
+  readonly colour: readonly [string, string];
+  readonly verdict: string;
+  readonly detail: string;
+  /** The shape of interest over the season: where it peaks, how high, how wide. */
+  readonly demand: {
+    readonly base: number;
+    readonly height: number;
+    readonly peak: number;
+    readonly width: number;
+  };
+  readonly signals: readonly {
+    readonly label: string;
+    readonly value: number;
+    readonly word: string;
+  }[];
 }
 
-export const WHY_US_MEDIA = {
-  opening: [
-    {
-      kind: 'video',
-      alt: 'Pinning a sleeve at the sampling table',
-      brief:
-        'The studio at work. Hands pinning a sleeve at the sampling table, close up, daylight.',
-    },
-    {
-      kind: 'photo',
-      alt: 'Lab dips and fabric swatches laid out on the studio table',
-      brief: 'Lab dips and swatches laid out, shot from straight above.',
-    },
-    {
-      kind: 'photo',
-      alt: 'A finished sample on a hanger against a plain wall',
-      brief: 'A finished sample on a hanger, against a plain wall.',
-    },
-  ],
-  floor: {
-    kind: 'video',
-    alt: 'The approved sample and a production piece being measured side by side',
-    brief:
-      'On the factory floor. The approved sample and a production piece side by side, being measured.',
+export const RULE_DATA = {
+  id: 'data-led',
+  number: 1,
+  heading: 'No shots in the dark.',
+  body: 'Your vision leads. Data checks it before you spend money on it: what people are looking for, what they’ll pay, which sizes sell and how many to make. Less hoping, less guessing, and fewer boxes of stock nobody wanted.',
+  forecast: {
+    title: 'Will it sell?',
+    ideasLabel: 'Your ideas',
+    /** Weeks shown, the week we're in, and the week the collection drops. */
+    weeks: 20,
+    now: 10,
+    drop: 14,
+    nowLabel: 'Now',
+    dropLabel: 'Your drop',
+    ideas: [
+      {
+        idea: 'Boxy overshirt',
+        colour: ['#3f8a63', '#24573c'],
+        verdict: 'Make it.',
+        detail: 'Interest peaks right on your drop date, and similar styles sell at full price.',
+        demand: { base: 0.16, height: 0.7, peak: 14, width: 4.5 },
+        signals: [
+          { label: 'Search interest', value: 0.84, word: 'Climbing' },
+          { label: 'Price people pay', value: 0.74, word: 'Right' },
+          { label: 'Similar styles', value: 0.88, word: 'Selling' },
+        ],
+      },
+      {
+        idea: 'Cropped trench',
+        colour: ['#5b74c4', '#2f4386'],
+        verdict: 'Make it, in two colours, not five.',
+        detail: 'Steady interest, mostly in ink and chalk. The other three would wait in a box.',
+        demand: { base: 0.2, height: 0.42, peak: 12.5, width: 6 },
+        signals: [
+          { label: 'Search interest', value: 0.6, word: 'Steady' },
+          { label: 'Price people pay', value: 0.7, word: 'Right' },
+          { label: 'Similar styles', value: 0.52, word: 'Mixed' },
+        ],
+      },
+      {
+        idea: 'Wide-leg trouser',
+        colour: ['#f17a4f', '#c9431e'],
+        verdict: 'Hold it for next season.',
+        detail: 'Interest is climbing, but it peaks after your drop. Early, not wrong.',
+        demand: { base: 0.1, height: 0.82, peak: 22, width: 5 },
+        signals: [
+          { label: 'Search interest', value: 0.46, word: 'Rising' },
+          { label: 'Price people pay', value: 0.68, word: 'Right' },
+          { label: 'Similar styles', value: 0.3, word: 'Too early' },
+        ],
+      },
+    ] satisfies IdeaCheck[],
   },
-} as const satisfies { opening: readonly MediaSlot[]; floor: MediaSlot };
+  /** The two small tiles each switch between a guess, in the dark, and the data. */
+  modes: { guess: 'Guess', data: 'Data' },
+  sizes: {
+    title: 'Which sizes?',
+    labels: ['XS', 'S', 'M', 'L', 'XL'],
+    guess: { caption: 'An even split, and fingers crossed.', values: [20, 20, 20, 20, 20] },
+    data: { caption: 'Your size curve, from what actually sells.', values: [8, 22, 34, 24, 12] },
+  },
+  depth: {
+    title: 'How many?',
+    guess: {
+      caption: 'Make 1,200 up front and hope.',
+      start: 1200,
+      perWeek: 68,
+      reorder: null,
+      leftLabel: 'Left over',
+    },
+    data: {
+      caption: 'Make 800. Reorder what sells.',
+      start: 800,
+      perWeek: 82,
+      reorder: { week: 6, amount: 300, label: 'Reorder' },
+      leftLabel: 'Left over',
+    },
+    weeks: 12,
+  },
+} as const;
 
 export interface PricePart {
   readonly name: string;
@@ -62,7 +123,7 @@ export interface PricePart {
 export const RULE_PRICE = {
   // Keeps the address the footer, homepage and FAQ already link to.
   id: 'transparency',
-  number: 1,
+  number: 2,
   heading: 'No surprise invoices.',
   body: 'Every quote comes apart into fabric, trims, make and freight. If a number moves, you approve it first. The only surprise should be how good the sample looks.',
   currency: '$',
@@ -85,7 +146,7 @@ export const RULE_PRICE = {
 
 export const RULE_OWNERSHIP = {
   id: 'ownership',
-  number: 2,
+  number: 3,
   heading: 'Your designs stay yours.',
   body: 'Ownership and confidentiality are agreed in writing before we start. We’ll sign the NDA before you’ve finished saying “NDA”.',
   paper: {
@@ -109,14 +170,14 @@ export const RULE_OWNERSHIP = {
 
 export const RULE_ROOM = {
   id: 'workspace',
-  number: 3,
+  number: 4,
   heading: 'Your collection gets a room. Not a group chat.',
   body: 'Every project runs in one shared workspace: briefs, moodboards, samples, dates, decisions and the people making them. Check where things stand whenever you like. A report writes itself every Friday, so you’ll never need to type “just following up”.',
 } as const;
 
 export const RULE_CHECKS = {
   id: 'checks',
-  number: 4,
+  number: 5,
   heading: 'Approved means approved.',
   body: 'We check production against the sample you signed off, point by point, before anything ships. Memory makes a terrible spec sheet.',
   word: 'Approved',
@@ -134,7 +195,7 @@ export interface ReceiptLine {
 export const RULE_RECEIPT = {
   // Keeps the address the footer and the FAQ answer already link to.
   id: 'sustainability',
-  number: 5,
+  number: 6,
   heading: '“Eco” needs a receipt.',
   body: 'When a supplier says organic or recycled, we ask for the certificate and tell you what’s been checked and what hasn’t. We’d also rather you make less that sells than more that waits.',
   receipt: {

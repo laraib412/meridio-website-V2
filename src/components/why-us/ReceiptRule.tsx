@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { Receipt } from './Receipt';
 import { LeadIn, RuleHeading, rulePad, t } from './type';
 
-/** Rule 5: sustainability claims come with proof, or they don't go on the label. */
+/** Rule 6: sustainability claims come with proof, or they don't go on the label. */
 export function ReceiptRule() {
   return (
     <section

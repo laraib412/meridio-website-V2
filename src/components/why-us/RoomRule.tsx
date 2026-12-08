@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { ClientRoom } from './room/ClientRoom';
 import { grey, RuleHeading, rulePad, t, TwoTone } from './type';
 
-/** Rule 3: one shared workspace instead of a group chat, shown working rather than described. */
+/** Rule 4: one shared workspace instead of a group chat, shown working rather than described. */
 export function RoomRule() {
   return (
     <section id={RULE_ROOM.id} aria-labelledby={`${RULE_ROOM.id}-heading`} className="scroll-mt-20">

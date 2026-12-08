@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { Misregistration } from './Misregistration';
 import { LeadIn, RuleHeading, rulePad, t } from './type';
 
-/** Rule 4: production is held to the approved sample, like plates brought into register. */
+/** Rule 5: production is held to the approved sample, like plates brought into register. */
 export function ChecksRule() {
   return (
     <section
