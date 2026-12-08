@@ -40,3 +40,13 @@ export const ENQUIRY_BRAND_EVENT = 'meridio:prefill-enquiry-brand';
 export function requestEnquiryBrand(brand: string) {
   window.dispatchEvent(new CustomEvent<string>(ENQUIRY_BRAND_EVENT, { detail: brand }));
 }
+
+/**
+ * Lets the pricing page's measurements fill in "What would you like help with?", unless the
+ * visitor has already written something of their own there.
+ */
+export const ENQUIRY_HELP_EVENT = 'meridio:prefill-enquiry-help';
+
+export function requestEnquiryHelp(text: string) {
+  window.dispatchEvent(new CustomEvent<string>(ENQUIRY_HELP_EVENT, { detail: text }));
+}

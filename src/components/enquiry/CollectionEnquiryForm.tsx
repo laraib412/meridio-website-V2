@@ -13,6 +13,7 @@ import {
 import { createMockEnquiryAdapter } from '@/lib/enquiry/mock-adapter';
 import {
   ENQUIRY_BRAND_EVENT,
+  ENQUIRY_HELP_EVENT,
   ENQUIRY_SOURCE_EVENT,
   ENQUIRY_STAGE_EVENT,
   isEnquirySource,
@@ -111,6 +112,33 @@ export function CollectionEnquiryForm({
     };
     window.addEventListener(ENQUIRY_BRAND_EVENT, prefillBrand);
     return () => window.removeEventListener(ENQUIRY_BRAND_EVENT, prefillBrand);
+  }, []);
+
+  // The pricing page's measurements fill in what the visitor needs help with, unless they've
+  // already written something else there. Sending new measurements replaces the old ones.
+  const prefilledHelp = useRef('');
+  useEffect(() => {
+    const prefillHelp = (event: Event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (typeof detail !== 'string') return;
+      const help = detail.trim().slice(0, 1000);
+      if (!help) return;
+      const previous = prefilledHelp.current;
+      prefilledHelp.current = help;
+      setValues((prev) => {
+        const current = prev.helpNeeded.trim();
+        if (current && current !== previous) return prev;
+        return { ...prev, helpNeeded: help };
+      });
+      setFieldErrors((prev) => {
+        if (!prev.helpNeeded) return prev;
+        const next = { ...prev };
+        delete next.helpNeeded;
+        return next;
+      });
+    };
+    window.addEventListener(ENQUIRY_HELP_EVENT, prefillHelp);
+    return () => window.removeEventListener(ENQUIRY_HELP_EVENT, prefillHelp);
   }, []);
 
   const isSubmitting = submitStatus === 'submitting';

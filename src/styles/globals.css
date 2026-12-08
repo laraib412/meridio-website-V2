@@ -984,3 +984,231 @@ body {
     transition: none;
   }
 }
+
+/* ── Pricing: made to measure ─────────────────────────────────────────────────────────────── */
+
+/* The doors, and the house-rule cards: they lift a little when you reach for them. */
+.door {
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+.door:hover {
+  translate: 0 -3px;
+  box-shadow: 0 22px 40px -28px rgb(24 29 38 / 0.45);
+}
+.door-arrow {
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+.door:hover .door-arrow {
+  color: var(--text-on-light);
+}
+.door:hover .door-arrow-down {
+  translate: 0 3px;
+}
+.door:hover .door-arrow-out {
+  translate: 2px -2px;
+}
+/* A swatch of the stage's colour, lit from above. Straightens up when you hover. */
+.door-swatch {
+  display: block;
+  width: 3.25rem;
+  height: 4.25rem;
+  border-radius: 0.7rem;
+  rotate: -7deg;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 14px 22px -12px rgb(24 29 38 / 0.5);
+  transition: rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.door:hover .door-swatch {
+  rotate: 0deg;
+}
+
+/* Launch: factory words on dark cards, turning over into plain English. */
+.jc {
+  perspective: 1100px;
+}
+.jc-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.3, 1.25, 0.4, 1) var(--jc-delay, 0ms);
+}
+.jc[data-face='plain'] .jc-inner {
+  transform: rotateY(180deg);
+}
+[data-stage='armed'] .jc .jc-inner {
+  transform: none;
+  transition: none;
+}
+.jc-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+@media (min-width: 640px) {
+  .jc-face {
+    padding: 1.5rem;
+  }
+}
+.jc-front {
+  justify-content: flex-end;
+  background: radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.1), transparent 55%), #15181e;
+  box-shadow: 0 18px 30px -22px rgb(24 29 38 / 0.7);
+}
+.jc-back {
+  transform: rotateY(180deg);
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px var(--grey-200),
+    0 18px 30px -24px rgb(24 29 38 / 0.35);
+}
+
+/* Grow: the week's work, stacked. Blocks slide across when the follow-up moves to us. */
+.wk-block {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 8px 16px -12px rgb(24 29 38 / 0.5);
+  transition:
+    left 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+    bottom 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.wk-over {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(228 87 46 / 0.3) 0 6px,
+    rgb(228 87 46 / 0.08) 6px 12px
+  );
+  border: 2px solid #e4572e;
+  border-bottom: 0;
+  transition: opacity 0.5s ease;
+}
+.wk-over-label {
+  transition: opacity 0.5s ease;
+}
+.wk-over[data-on='false'],
+.wk-over-label[data-on='false'] {
+  opacity: 0;
+}
+.wk-room {
+  background: color-mix(in srgb, var(--room) 14%, white);
+  border: 2px dashed color-mix(in srgb, var(--room) 50%, white);
+  transition: opacity 0.6s ease 0.6s;
+}
+.wk-room[data-on='false'] {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* Scale: the week's updates, sorted. Handled ones go quiet; the few that need you go dark. */
+.sw-chip {
+  background: #fff;
+  color: var(--text-on-light);
+  box-shadow:
+    0 1px 2px rgb(24 29 38 / 0.08),
+    inset 0 0 0 1px var(--grey-200);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.sw-chip[data-state='handled'] {
+  background: var(--grey-100);
+  color: var(--grey-600);
+  box-shadow: none;
+}
+.sw-chip[data-state='needs'] {
+  background: var(--text-on-light);
+  color: #fff;
+  box-shadow: 0 8px 16px -10px rgb(24 29 38 / 0.6);
+}
+
+/* The measurements: a tailor's ticket with a tape across the top. */
+.ticket {
+  rotate: -1deg;
+  border: 1px solid var(--grey-200);
+  box-shadow:
+    0 2px 4px rgb(24 29 38 / 0.05),
+    0 30px 60px -30px rgb(24 29 38 / 0.4);
+}
+@media (max-width: 639px) {
+  .ticket {
+    rotate: -0.5deg;
+  }
+}
+.tape {
+  position: absolute;
+  top: -1rem;
+  left: -1rem;
+  right: -1.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  rotate: 1.5deg;
+  border-radius: 0.3rem;
+  background:
+    linear-gradient(90deg, rgb(24 29 38 / 0.75) 0 1.5px, transparent 1.5px) 0 0 / 3.125rem 55%
+      repeat-x,
+    linear-gradient(90deg, rgb(24 29 38 / 0.5) 0 1px, transparent 1px) 0 0 / 0.625rem 28% repeat-x,
+    linear-gradient(180deg, #f6cd5c, #e0a41c);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08),
+    0 10px 18px -12px rgb(24 29 38 / 0.55);
+}
+.tape-number {
+  position: absolute;
+  bottom: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgb(24 29 38 / 0.8);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes tape-unroll {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+[data-stage='armed'] .tape {
+  clip-path: inset(0 100% 0 0);
+}
+[data-stage='play'] .tape {
+  animation: tape-unroll 1.3s 0.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+/* Where the number goes, once we've seen the brief. */
+.ticket-blank {
+  max-width: 15rem;
+  border-bottom: 2px solid var(--text-on-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .door-arrow,
+  .door-swatch,
+  .jc-inner,
+  .wk-block,
+  .wk-over,
+  .wk-over-label,
+  .wk-room,
+  .sw-chip {
+    transition: none !important;
+  }
+  .tape {
+    animation: none !important;
+    clip-path: none !important;
+  }
+}
