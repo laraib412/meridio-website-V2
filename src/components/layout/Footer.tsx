@@ -3,7 +3,7 @@
 import * as RadixAccordion from '@radix-ui/react-accordion';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
-import { MeridioWordmark } from '@/components/brand/MeridioBrand';
+import { MeridioLockup } from '@/components/brand/MeridioBrand';
 import { Container } from '@/components/ui/Container';
 import { ACTIVE_SOCIAL_LINKS, FOOTER_COLUMNS, FOOTER_CONTENT } from '@/content/navigation';
 
@@ -84,7 +84,7 @@ export function Footer() {
         <Container className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/" aria-label="Meridio home" className="inline-flex items-center">
-              <MeridioWordmark tone="dark" size="sm" />
+              <MeridioLockup tone="dark" size="sm" />
             </Link>
             <p className="text-sm text-[var(--text-on-light-muted)]">
               © {currentYear} {FOOTER_CONTENT.legalEntity}

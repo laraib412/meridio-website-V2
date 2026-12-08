@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { MeridioSymbol, MeridioWordmark } from '@/components/brand/MeridioBrand';
+import { MeridioLockup, MeridioSymbol, MeridioWordmark } from '@/components/brand/MeridioBrand';
 import { AccordionList } from '@/components/ui/Accordion';
 
 vi.mock('next/navigation', () => ({
@@ -16,11 +16,12 @@ describe('Header, Footer & Accordion Primitives', () => {
     const home = screen.getByRole('link', { name: 'Meridio home' });
     expect(home).toHaveAttribute('href', '/');
     const logo = within(home).getByRole('img', { name: 'Meridio' });
-    expect(logo).toHaveAttribute('data-brand-asset', 'wordmark');
-    // One light: the vermilion spot in the o, which settles in once on first paint.
-    const light = logo.querySelector('[data-brand-light]');
-    expect(light).toHaveAttribute('fill', '#e4572e');
-    expect(light).toHaveClass('meridio-light-land');
+    expect(logo).toHaveAttribute('data-brand-asset', 'lockup');
+    // One light: the vermilion spot in the arch, which settles in once on first paint.
+    const lights = logo.querySelectorAll('[data-brand-light]');
+    expect(lights).toHaveLength(1);
+    expect(lights[0]).toHaveAttribute('fill', '#e4572e');
+    expect(lights[0]).toHaveClass('meridio-light-land');
     expect(screen.getAllByRole('link', { name: 'Let’s talk' }).length).toBeGreaterThanOrEqual(1);
 
     for (const [name, href] of [
@@ -82,6 +83,14 @@ describe('Meridio logo', () => {
     rerender(<MeridioWordmark tone="light" />);
     expect(container.querySelector('[data-brand-light]')).toHaveAttribute('fill', '#e4572e');
     expect(container.querySelector('circle[cx="146"]')).toHaveAttribute('fill', '#ffffff');
+
+    rerender(<MeridioLockup />);
+    expect(container.querySelectorAll('[data-brand-light]')).toHaveLength(1);
+    expect(container.querySelector('[data-brand-light]')).toHaveAttribute('cx', '50');
+    expect(container.querySelector('circle[cx="239.75"][r="5"]')).toHaveAttribute(
+      'fill',
+      '#181d26'
+    );
   });
 
   it('hides the symbol from screen readers unless it stands alone with a name', () => {

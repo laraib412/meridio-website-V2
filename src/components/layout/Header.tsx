@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
-import { MeridioWordmark } from '@/components/brand/MeridioBrand';
+import { MeridioLockup } from '@/components/brand/MeridioBrand';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { MobileNavDrawer } from '@/components/layout/MobileNavDrawer';
@@ -72,14 +72,14 @@ export function Header() {
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
-        {/* Brand Wordmark */}
+        {/* Meridio logo: the arch beside the name */}
         <Link
           href="/"
           aria-label="Meridio home"
           onClick={() => setOpenMenuId(null)}
           className="inline-flex min-h-[2.75rem] items-center rounded-sm"
         >
-          <MeridioWordmark tone="dark" size="md" animate />
+          <MeridioLockup tone="dark" size="md" animate />
         </Link>
 
         {/* Desktop primary navigation */}

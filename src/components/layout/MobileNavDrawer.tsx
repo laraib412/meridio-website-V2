@@ -4,7 +4,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import * as RadixAccordion from '@radix-ui/react-accordion';
 import Link from 'next/link';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import { MeridioWordmark } from '@/components/brand/MeridioBrand';
+import { MeridioLockup } from '@/components/brand/MeridioBrand';
 import { ButtonLink } from '@/components/ui/Button';
 import { HEADER_PRIMARY_CTA, PRIMARY_NAV_ITEMS } from '@/content/navigation';
 
@@ -45,7 +45,7 @@ export function MobileNavDrawer({ open, onOpenChange }: MobileNavDrawerProps) {
               aria-label="Meridio home"
               className="inline-flex min-h-[2.75rem] items-center"
             >
-              <MeridioWordmark tone="dark" size="sm" />
+              <MeridioLockup tone="dark" size="sm" />
             </Link>
             <Dialog.Close asChild>
               <button

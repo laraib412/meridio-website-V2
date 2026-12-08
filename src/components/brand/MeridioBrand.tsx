@@ -7,6 +7,7 @@ import { cn } from '@/lib/cn';
  * - The name: lowercase letters drawn with one even stroke and squared ends. A spot of light has
  *   landed low inside the final o.
  * - The symbol: an arch with the same spot of light resting low inside it.
+ * - The lockup: the arch beside the name. This is the logo in the header, footer and mobile menu.
  *
  * Colour rules: letters and arch in ink (white on dark), the light in vermilion. There is only
  * ever one light, so when the name sits next to the symbol the name's light takes the letter colour.
@@ -39,6 +40,39 @@ const wordmarkSizes = {
   lg: 'h-8',
 } as const;
 
+function NameMarks({
+  letters,
+  light,
+  animate = false,
+  marked = true,
+}: {
+  letters: string;
+  light: string;
+  animate?: boolean;
+  /** Whether the o's dot is the logo's light. Not in the lockup, where the arch holds the light. */
+  marked?: boolean;
+}) {
+  return (
+    <>
+      <g fill="none" stroke={letters} strokeWidth={8} strokeLinejoin="round">
+        <path d={NAME_STROKES} />
+        <circle cx="177.25" cy="40" r="16.25" />
+        <circle cx="239.75" cy="40" r="16.25" />
+      </g>
+      <circle cx="146" cy="8.5" r="5" fill={letters} />
+      <circle cx="208.5" cy="8.5" r="5" fill={letters} />
+      <circle
+        data-brand-light={marked ? '' : undefined}
+        className={animate ? 'meridio-light-land' : undefined}
+        cx="239.75"
+        cy="45"
+        r="5"
+        fill={light}
+      />
+    </>
+  );
+}
+
 export function MeridioWordmark({
   tone = 'dark',
   size = 'md',
@@ -55,21 +89,52 @@ export function MeridioWordmark({
       viewBox={NAME_VIEWBOX}
       className={cn('block w-auto shrink-0 select-none', wordmarkSizes[size], className)}
     >
-      <g fill="none" stroke={letters} strokeWidth={8} strokeLinejoin="round">
-        <path d={NAME_STROKES} />
-        <circle cx="177.25" cy="40" r="16.25" />
-        <circle cx="239.75" cy="40" r="16.25" />
+      <NameMarks letters={letters} light={lit ? BRAND_LIGHT : letters} animate={animate} />
+    </svg>
+  );
+}
+
+export interface MeridioLockupProps {
+  tone?: 'light' | 'dark';
+  size?: 'sm' | 'md' | 'lg';
+  /** Let the light settle into the arch once, on first paint. Skipped for reduced motion. */
+  animate?: boolean;
+  className?: string;
+}
+
+/**
+ * The arch and the name together, as in /public/brand/meridio-lockup.svg. The arch stands as tall
+ * as the l, and it carries the one light, so the o's light takes the letter colour.
+ */
+export function MeridioLockup({
+  tone = 'dark',
+  size = 'md',
+  animate = false,
+  className,
+}: MeridioLockupProps) {
+  const letters = tone === 'light' ? '#ffffff' : BRAND_INK;
+  return (
+    <svg
+      role="img"
+      aria-label="Meridio"
+      data-brand-asset="lockup"
+      viewBox="-2 0 344 63"
+      className={cn('block w-auto shrink-0 select-none', wordmarkSizes[size], className)}
+    >
+      <g transform="translate(-7.77 -10.95) scale(0.74)">
+        <path d={ARCH} fill="none" stroke={letters} strokeWidth={13} />
+        <circle
+          data-brand-light=""
+          className={animate ? 'meridio-light-land' : undefined}
+          cx="50"
+          cy="67"
+          r="12"
+          fill={BRAND_LIGHT}
+        />
       </g>
-      <circle cx="146" cy="8.5" r="5" fill={letters} />
-      <circle cx="208.5" cy="8.5" r="5" fill={letters} />
-      <circle
-        data-brand-light=""
-        className={animate ? 'meridio-light-land' : undefined}
-        cx="239.75"
-        cy="45"
-        r="5"
-        fill={lit ? BRAND_LIGHT : letters}
-      />
+      <g transform="translate(80.5 0)">
+        <NameMarks letters={letters} light={letters} marked={false} />
+      </g>
     </svg>
   );
 }
