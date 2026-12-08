@@ -47,13 +47,15 @@
   --status-error: #aa2d00;
   --status-error-surface: #fdf2ee;
 
-  /* Warm greys for the new direction (piloted on Why us): white pages, colour from the objects */
-  --stone-50: #f7f6f3;
-  --stone-100: #efede9;
-  --stone-200: #e5e2dc;
-  --stone-400: #b3aea6;
-  --stone-500: #8c867d; /* large text only: 3.6:1 on white */
-  --stone-600: #6b665e;
+  /* Neutral greys for the new direction (piloted on Why us): white pages, colour from the objects.
+     No warm tint: the colour on the page comes from what sits on it. */
+  --grey-50: #f5f5f6;
+  --grey-100: #ececee;
+  --grey-200: #e0e0e3;
+  --grey-300: #c8c8cd;
+  --grey-400: #a2a2a8;
+  --grey-500: #7d7d84; /* large text only: 4.1:1 on white */
+  --grey-600: #5c5c63; /* body grey: 6.6:1 on white */
   --light: #e4572e;
 
   /* Radii (Hierarchical scale from DESIGN.md) */

@@ -1,15 +1,17 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import AboutPage from '@/app/about/page';
 import { FaqSection } from '@/components/sections/FaqSection';
+import { ROOM, ROOM_TABS } from '@/content/client-room';
 import {
+  RULE_CHECKS,
+  RULE_OWNERSHIP,
+  RULE_PRICE,
+  RULE_RECEIPT,
+  RULE_ROOM,
   WHY_US_CLOSE,
-  WHY_US_HERO,
-  WHY_US_MADE_IN,
-  WHY_US_PAIN_POINTS,
-  WHY_US_SUSTAINABILITY,
-  WHY_US_TASTE,
-  WHY_US_TEAM,
+  WHY_US_MEDIA,
+  WHY_US_OPENING,
 } from '@/content/why-us';
 import { FOOTER_COLUMNS } from '@/content/navigation';
 
@@ -18,113 +20,158 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn() }),
 }));
 
-describe('Why us page', () => {
-  it('opens with one h1 and a route to the enquiry form', () => {
+const RULES = [RULE_PRICE, RULE_OWNERSHIP, RULE_ROOM, RULE_CHECKS, RULE_RECEIPT];
+
+/** With reduced motion every piece renders in its finished, usable state. */
+const realMatchMedia = window.matchMedia;
+beforeEach(() => {
+  window.matchMedia = ((query: string) => ({
+    ...realMatchMedia(query),
+    matches: query.includes('prefers-reduced-motion'),
+  })) as typeof window.matchMedia;
+});
+afterEach(() => {
+  window.matchMedia = realMatchMedia;
+});
+
+describe('Why us: house rules', () => {
+  it('opens with “Fair question.” and a route to the enquiry form', () => {
     render(<AboutPage />);
 
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent(WHY_US_HERO.heading);
-    expect(screen.getAllByRole('link', { name: WHY_US_HERO.cta.label })[0]).toHaveAttribute(
+    expect(h1s[0]).toHaveTextContent(`${WHY_US_OPENING.heading}.`);
+    expect(screen.getByRole('link', { name: WHY_US_CLOSE.cta.label })).toHaveAttribute(
       'href',
       '#enquiry'
     );
     expect(document.getElementById('enquiry')).not.toBeNull();
   });
 
-  it('runs the sections in order: worries, taste, team, factories, sustainability, close, form', () => {
+  it('runs the five rules in order, then the close and the form', () => {
     const { container } = render(<AboutPage />);
 
-    const order = [
-      WHY_US_PAIN_POINTS.id,
-      WHY_US_TASTE.id,
-      WHY_US_TEAM.id,
-      WHY_US_MADE_IN.id,
-      WHY_US_SUSTAINABILITY.id,
-      WHY_US_CLOSE.id,
-      'enquiry',
-    ];
     const ids = Array.from(container.querySelectorAll('section[id]')).map((s) => s.id);
-    expect(ids).toEqual(order);
+    expect(ids).toEqual([...RULES.map((rule) => rule.id), WHY_US_CLOSE.id, 'enquiry']);
+    // The footer, homepage and FAQ link to these two.
+    expect(RULE_PRICE.id).toBe('transparency');
+    expect(RULE_RECEIPT.id).toBe('sustainability');
   });
 
-  it('answers each worry under the transparency anchor the footer links to', () => {
+  it('names each rule plainly, without its number', () => {
     render(<AboutPage />);
 
-    expect(WHY_US_PAIN_POINTS.id).toBe('transparency');
-    const section = within(document.getElementById('transparency')!);
-    expect(
-      section.getByRole('heading', { level: 2, name: WHY_US_PAIN_POINTS.heading })
-    ).toBeInTheDocument();
-    const items = section.getAllByRole('listitem');
-    expect(items).toHaveLength(WHY_US_PAIN_POINTS.items.length);
-    WHY_US_PAIN_POINTS.items.forEach((item, i) => {
-      const row = within(items[i]!);
-      expect(row.getByRole('heading', { level: 3, name: item.question })).toBeInTheDocument();
-      expect(items[i]).toHaveTextContent(`${item.answer} ${item.detail}`);
-    });
-  });
-
-  it('keeps the sustainability anchor, with its three points', () => {
-    render(<AboutPage />);
-
-    const section = document.getElementById('sustainability')!;
-    expect(
-      within(section).getByRole('heading', { level: 2, name: WHY_US_SUSTAINABILITY.heading })
-    ).toBeInTheDocument();
-    for (const point of WHY_US_SUSTAINABILITY.points) {
-      expect(within(section).getByRole('heading', { level: 3, name: point.value })).toBeVisible();
+    for (const rule of RULES) {
+      const section = within(document.getElementById(rule.id)!);
+      expect(section.getByRole('heading', { level: 2, name: rule.heading })).toBeInTheDocument();
     }
   });
 
-  it('gives the blank in “Made in ___.” a name screen readers can hear', () => {
+  it('rule 1: a price only changes once you approve it', () => {
     render(<AboutPage />);
 
-    const madeIn = within(document.getElementById(WHY_US_MADE_IN.id)!);
-    expect(
-      madeIn.getByRole('heading', {
-        level: 2,
-        name: `${WHY_US_MADE_IN.headingStart} ${WHY_US_MADE_IN.headingBlankForScreenReaders}.`,
-      })
-    ).toBeInTheDocument();
-    for (const criterion of WHY_US_MADE_IN.criteria) {
-      expect(madeIn.getByRole('heading', { level: 3, name: criterion.name })).toBeInTheDocument();
-    }
+    const rule = within(document.getElementById(RULE_PRICE.id)!);
+    expect(rule.getByText('$24.60')).toBeInTheDocument();
+    for (const part of RULE_PRICE.parts) expect(rule.getByText(part.name)).toBeInTheDocument();
+    expect(rule.getByText(RULE_PRICE.change.reason)).toBeInTheDocument();
+
+    fireEvent.click(rule.getByRole('button', { name: RULE_PRICE.change.approve }));
+    expect(rule.getByText('$25.00')).toBeInTheDocument();
+    expect(rule.getByText(RULE_PRICE.change.approved)).toBeInTheDocument();
+    expect(rule.getByText('$3.50')).toBeInTheDocument();
   });
 
-  it('lists the team like credits: role, name, what they look after', () => {
-    render(<AboutPage />);
-
-    const team = within(document.getElementById(WHY_US_TEAM.id)!);
-    const rows = team.getAllByRole('listitem');
-    expect(rows).toHaveLength(6);
-    WHY_US_TEAM.credits.forEach((person, i) => {
-      const row = within(rows[i]!);
-      expect(row.getByRole('heading', { level: 3, name: person.name })).toBeInTheDocument();
-      expect(row.getByText(person.role)).toBeInTheDocument();
-      expect(row.getByText(person.line)).toBeInTheDocument();
-    });
-  });
-
-  it('keeps every scene and decorative light away from screen readers', () => {
+  it('rule 2: the stamp comes down again, and the button runs out of patience', () => {
     const { container } = render(<AboutPage />);
 
-    const scenes = container.querySelectorAll('section svg');
-    expect(scenes.length).toBeGreaterThanOrEqual(4);
-    for (const svg of scenes) expect(svg).toHaveAttribute('aria-hidden', 'true');
+    const rule = document.getElementById(RULE_OWNERSHIP.id)!;
+    for (const clause of RULE_OWNERSHIP.paper.clauses) {
+      expect(within(rule).getByText(clause)).toBeInTheDocument();
+    }
+    expect(rule.querySelectorAll('[data-stamp]')).toHaveLength(1);
+
+    const { again } = RULE_OWNERSHIP;
+    for (let i = 0; i < again.length; i++) {
+      fireEvent.click(within(rule).getByRole('button', { name: again[i]! }));
+    }
+    expect(within(rule).getByRole('button', { name: again.at(-1)! })).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-stamp]').length).toBeGreaterThan(again.length);
+  });
+
+  it('rule 3: the client room is a working set of tabs', () => {
+    render(<AboutPage />);
+
+    const rule = within(document.getElementById(RULE_ROOM.id)!);
+    const tabs = rule.getAllByRole('tab');
+    expect(tabs.map((tab) => tab.textContent)).toEqual(ROOM_TABS.map((tab) => tab.label));
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+    expect(rule.getByRole('tabpanel')).toHaveTextContent(ROOM.overview.waiting.value);
+
+    fireEvent.click(rule.getByRole('tab', { name: 'Timeline' }));
+    expect(rule.getByRole('tab', { name: 'Timeline' })).toHaveAttribute('aria-selected', 'true');
+    expect(rule.getByRole('tabpanel')).toHaveTextContent(ROOM.timeline.note);
+
+    fireEvent.keyDown(rule.getByRole('tablist'), { key: 'ArrowRight' });
+    expect(rule.getByRole('tab', { name: 'Moodboard' })).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.click(rule.getByRole('tab', { name: 'Messages' }));
+    expect(rule.getByRole('tabpanel')).toHaveTextContent(ROOM.messages.incoming.text);
+    expect(rule.getByRole('tabpanel')).toHaveTextContent(ROOM.messages.empty);
+
+    fireEvent.click(rule.getByRole('tab', { name: 'Report' }));
+    for (const automation of ROOM.report.automations) {
+      const [when] = automation.split(': ');
+      expect(rule.getByRole('tabpanel')).toHaveTextContent(`${when}.`);
+    }
+  });
+
+  it('rule 3: the demo never shows a real client or a real name', () => {
+    render(<AboutPage />);
+
+    const room = document.getElementById(RULE_ROOM.id)!;
+    expect(room).toHaveTextContent(ROOM.client);
+    expect(ROOM.client).toBe('Your brand');
+  });
+
+  it('rule 4: says what was flagged and that it was fixed', () => {
+    render(<AboutPage />);
+
+    const rule = document.getElementById(RULE_CHECKS.id)!;
+    expect(within(rule).getByText('Sleeve 4mm long.')).toBeInTheDocument();
+    expect(within(rule).getByText('Fixed before bulk.')).toBeInTheDocument();
+    expect(rule.querySelector('[data-plate="k"]')!.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it('rule 5: every claim on the receipt has a status', () => {
+    render(<AboutPage />);
+
+    const rule = within(document.getElementById(RULE_RECEIPT.id)!);
+    for (const line of RULE_RECEIPT.receipt.lines) {
+      const item = rule.getByText(line.claim).closest('li')!;
+      expect(item).toHaveTextContent(line.status);
+      expect(item).toHaveTextContent(line.note);
+    }
+    expect(rule.getByRole('button', { name: RULE_RECEIPT.again })).toBeInTheDocument();
+  });
+
+  it('shows a shot brief in every empty photo and video slot', () => {
+    const { container } = render(<AboutPage />);
+
+    const slots = [...WHY_US_MEDIA.opening, WHY_US_MEDIA.floor];
+    const empty = container.querySelectorAll('[data-media-placeholder]');
+    expect(empty).toHaveLength(slots.filter((slot) => !('src' in slot)).length);
+    for (const slot of slots) expect(screen.getByText(slot.brief)).toBeInTheDocument();
+  });
+
+  it('keeps drawings and decoration away from screen readers', () => {
+    const { container } = render(<AboutPage />);
+
+    for (const svg of container.querySelectorAll('section svg')) {
+      expect(svg.closest('[aria-hidden="true"]')).not.toBeNull();
+    }
     for (const dot of container.querySelectorAll('.why-dot')) {
       expect(dot.closest('[aria-hidden="true"]')).not.toBeNull();
     }
-  });
-
-  it('rolls the closing light into the arch by exactly the gap between them', () => {
-    render(<AboutPage />);
-
-    const close = document.getElementById(WHY_US_CLOSE.id)!;
-    expect(close.style.getPropertyValue('--why-roll')).toMatch(/^-\d+(\.\d)?px$/);
-    expect(within(close).getByRole('link', { name: WHY_US_CLOSE.cta.label })).toHaveClass(
-      'why-close-cta'
-    );
   });
 
   it('links the footer and the sustainability FAQ answer to the Why us sections', () => {

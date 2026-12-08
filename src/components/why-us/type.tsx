@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 /**
- * Type for the new direction. Big, plain and few sizes: nothing on this page is smaller than
- * 17px, and there are no eyebrows, footnotes or fine print.
+ * Type for the new direction. Big, plain and few sizes: running text on this page is never
+ * smaller than 17px, and there are no eyebrows, footnotes or fine print.
  */
 export const t = {
+  hero: 'font-display font-medium text-[clamp(2.75rem,12.5vw,12rem)] leading-[0.9] tracking-[-0.05em]',
   display1:
     'font-display font-medium text-[clamp(3.25rem,8.4vw,8.75rem)] leading-[0.92] tracking-[-0.045em]',
   display2:
@@ -16,7 +18,7 @@ export const t = {
 } as const;
 
 export const ink = 'text-[var(--text-on-light)]';
-export const grey = 'text-[var(--stone-600)]';
+export const grey = 'text-[var(--grey-600)]';
 
 /**
  * A heading in two tones: the first sentence in ink, the rest in grey. The grey is only used at
@@ -28,16 +30,25 @@ export function TwoTone({
   className,
 }: {
   text: string;
-  /** Put the second sentence on its own line on wider screens. */
-  stacked?: boolean;
+  /** Put the second sentence on its own line: on wider screens, or `always`. */
+  stacked?: boolean | 'always';
   className?: string;
 }) {
   const match = text.match(/^(.+?[.?!])\s+(.+)$/);
   if (!match) return <span className={className}>{text}</span>;
   return (
     <span className={className}>
-      <span className={cn(ink, stacked && 'sm:block')}>{match[1]}</span>{' '}
-      <span className={cn('text-[var(--stone-500)]', stacked && 'sm:block')}>{match[2]}</span>
+      <span className={cn(ink, stacked === 'always' ? 'block' : stacked && 'sm:block')}>
+        {match[1]}
+      </span>{' '}
+      <span
+        className={cn(
+          'text-[var(--grey-500)]',
+          stacked === 'always' ? 'block' : stacked && 'sm:block'
+        )}
+      >
+        {match[2]}
+      </span>
     </span>
   );
 }
@@ -57,3 +68,28 @@ export function LeadIn({ text, className }: { text: string; className?: string }
     </span>
   );
 }
+
+/** A house rule's heading: its number in grey, then the rule. The number is for the eye only. */
+export function RuleHeading({
+  id,
+  number,
+  className,
+  children,
+}: {
+  id: string;
+  number: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <h2 id={id} className={cn(t.display2, ink, 'text-balance', className)}>
+      <span aria-hidden="true" className="mr-[0.3em] text-[var(--grey-400)] tabular-nums">
+        {number}
+      </span>
+      {children}
+    </h2>
+  );
+}
+
+/** The space every rule gets: a screen of its own, more or less. */
+export const rulePad = 'py-24 sm:py-28 lg:py-40';

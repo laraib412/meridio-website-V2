@@ -60,22 +60,22 @@ export function EnquirySection({
       <section
         id="enquiry"
         aria-labelledby="enquiry-heading"
-        className="scroll-mt-20 border-t border-[var(--stone-200)]"
+        className="scroll-mt-20 border-t border-[var(--grey-200)]"
       >
         <Container className="grid gap-y-12 py-20 lg:grid-cols-12 lg:gap-x-12 lg:py-32">
           <div className="lg:col-span-5">
             <Heading id="enquiry-heading" className={cn(t.display2, 'text-balance')}>
               <span className={ink}>{HOME_ENQUIRY_CONTENT.headingStem}</span>{' '}
-              <span className="text-[var(--stone-500)]">
+              <span className="text-[var(--grey-500)]">
                 {HOME_ENQUIRY_CONTENT.headingEmphasis}
               </span>
             </Heading>
             <p className={cn(t.lead, grey, 'mt-8 max-w-[34ch]')}>{HOME_ENQUIRY_CONTENT.body}</p>
-            <ul className="mt-10 border-t border-[var(--stone-200)]">
+            <ul className="mt-10 border-t border-[var(--grey-200)]">
               {HOME_ENQUIRY_CONTENT.reassurancePoints.map((point) => (
                 <li
                   key={point}
-                  className={cn(t.body, grey, 'border-b border-[var(--stone-200)] py-4')}
+                  className={cn(t.body, grey, 'border-b border-[var(--grey-200)] py-4')}
                 >
                   {point}
                 </li>
@@ -89,9 +89,9 @@ export function EnquirySection({
               adapter={adapter}
             />
           </div>
-          <div className="border-t border-[var(--stone-200)] pt-12 lg:col-span-12 lg:mt-8">
+          <div className="border-t border-[var(--grey-200)] pt-12 lg:col-span-12 lg:mt-8">
             <h3 className={cn(t.title, ink, 'text-center')}>Or book a 15-minute call.</h3>
-            <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-[1.75rem] bg-[var(--stone-50)]">
+            <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-[1.75rem] bg-[var(--grey-50)]">
               <CalInlineScheduler />
             </div>
           </div>

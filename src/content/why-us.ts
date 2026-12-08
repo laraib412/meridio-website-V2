@@ -1,168 +1,171 @@
 /**
- * Why us page copy. The Meridio team talking to a founder: short, plain, a little offhand.
- * Lead with what people actually worry about when they make a collection, answer it, move on.
- * Every promise here is already made elsewhere on the site (FAQ, homepage, working standards).
+ * Why us page copy, written as house rules. The Meridio team talking to a founder: short, plain,
+ * a little offhand, and never at anyone's expense. Each rule answers one thing people worry about
+ * when they make a collection, then lets them see it happen rather than take our word for it.
  */
 
-export const WHY_US_HERO = {
-  heading: 'We’ll take it from here.',
-  /** The heading's two lines on wide screens. */
-  headingLines: ['We’ll take it', 'from here.'],
-  lead: 'Meridio is a design and development studio.',
-  body: 'We take collections from the first idea to the finished product, and keep you in the loop the whole way.',
-  cta: { label: 'Tell us what you’re building', href: '#enquiry' },
+export const WHY_US_OPENING = {
+  /** The full stop is drawn: it is the light from the logo, dropping into place. */
+  heading: 'Fair question',
+  lead: 'Here are our house rules.',
+  body: 'They’re short. So are our emails.',
 } as const;
 
-export interface PainPoint {
-  /** What a founder says when it goes wrong, in their words. */
-  readonly question: string;
-  /** Our answer, starting with the short version. */
-  readonly answer: string;
-  readonly detail: string;
+/**
+ * A photo or video slot. Until a file is supplied, the slot shows its shot brief so it is clear
+ * what goes there. Add `src` (and `poster` for video) to fill it.
+ */
+export interface MediaSlot {
+  readonly kind: 'photo' | 'video';
+  readonly src?: string;
+  readonly poster?: string;
+  /** Describes the finished photo or video for screen readers. */
+  readonly alt: string;
+  /** What to shoot. Only shown while the slot is empty. */
+  readonly brief: string;
 }
 
-export const WHY_US_PAIN_POINTS = {
+export const WHY_US_MEDIA = {
+  opening: [
+    {
+      kind: 'video',
+      alt: 'Pinning a sleeve at the sampling table',
+      brief:
+        'The studio at work. Hands pinning a sleeve at the sampling table, close up, daylight.',
+    },
+    {
+      kind: 'photo',
+      alt: 'Lab dips and fabric swatches laid out on the studio table',
+      brief: 'Lab dips and swatches laid out, shot from straight above.',
+    },
+    {
+      kind: 'photo',
+      alt: 'A finished sample on a hanger against a plain wall',
+      brief: 'A finished sample on a hanger, against a plain wall.',
+    },
+  ],
+  floor: {
+    kind: 'video',
+    alt: 'The approved sample and a production piece being measured side by side',
+    brief:
+      'On the factory floor. The approved sample and a production piece side by side, being measured.',
+  },
+} as const satisfies { opening: readonly MediaSlot[]; floor: MediaSlot };
+
+export interface PricePart {
+  readonly name: string;
+  readonly value: number;
+  /** The part's colour, lit from above: [top, bottom]. */
+  readonly colour: readonly [string, string];
+}
+
+export const RULE_PRICE = {
   // Keeps the address the footer, homepage and FAQ already link to.
   id: 'transparency',
-  heading: 'You’ve probably asked one of these.',
-  items: [
-    {
-      question: '“Who owns these designs?”',
-      answer: 'You do.',
-      detail:
-        'Ownership, file handover and confidentiality are agreed in writing before we start. NDAs included.',
-    },
-    {
-      question: '“Why did the price change?”',
-      answer: 'It doesn’t, without your OK.',
-      detail:
-        'Every quote is split into fabric, trims, make and freight. If anything moves, you see it and approve it first.',
-    },
-    {
-      question: '“That’s not what I approved.”',
-      answer: 'We check against what you approved.',
-      detail:
-        'Production is checked against the sample you signed off and the specs we agreed. Not against anyone’s memory.',
-    },
-    {
-      question: '“Any news on my order?”',
-      answer: 'You’ll hear before you ask.',
-      detail:
-        'Regular updates on samples and production. If something slips, you hear it from us, early.',
-    },
-    {
-      question: '“Who’s actually making this?”',
-      answer: 'You’ll know.',
-      detail: 'The factory’s name and country, before production starts.',
-    },
-  ] satisfies readonly PainPoint[],
+  number: 1,
+  heading: 'No surprise invoices.',
+  body: 'Every quote comes apart into fabric, trims, make and freight. If a number moves, you approve it first. The only surprise should be how good the sample looks.',
+  currency: '$',
+  unit: 'a piece',
+  parts: [
+    { name: 'Fabric', value: 11.2, colour: ['#3f8a63', '#24573c'] },
+    { name: 'Trims', value: 2.9, colour: ['#f17a4f', '#c9431e'] },
+    { name: 'Make', value: 7.4, colour: ['#4a5d9c', '#26346a'] },
+    { name: 'Freight', value: 3.1, colour: ['#f0bf45', '#c98f12'] },
+  ] satisfies PricePart[],
+  change: {
+    part: 'Freight',
+    by: 0.4,
+    reason: 'Freight is up 40 cents. Container rates went up this month.',
+    approve: 'Approve +$0.40',
+    approved: 'Approved. That’s the only way a price changes here.',
+    replay: 'See it again',
+  },
 } as const;
 
-export const WHY_US_TASTE = {
-  id: 'composition',
-  heading: 'Taste makes the call. It just doesn’t have to guess.',
-  body: 'We design, fit and merchandise collections. We also read the numbers behind them: trends, pricing, demand. So when we suggest a colour, a fabric or a price, we can show you why.',
-} as const;
-
-export interface TeamCredit {
-  readonly id: string;
-  readonly role: string;
-  readonly name: string;
-  readonly line: string;
-}
-
-export const WHY_US_TEAM = {
-  id: 'team',
-  heading: 'The people behind your collection.',
-  body: 'Design, data, operations, strategy, product and compliance. One team.',
-  credits: [
-    {
-      id: 'anshita',
-      role: 'Design',
-      name: 'Anshita',
-      line: 'Founder. Sets the creative direction and holds every collection to it.',
-    },
-    {
-      id: 'zain',
-      role: 'Intelligence',
-      name: 'Zain',
-      line: 'Reads the market and the numbers, so range decisions aren’t guesses.',
-    },
-    {
-      id: 'laraib',
-      role: 'Operations',
-      name: 'Laraib',
-      line: 'Keeps sampling, suppliers and production on schedule.',
-    },
-    {
-      id: 'chayanika',
-      role: 'Strategy',
-      name: 'Chayanika',
-      line: 'Works out who the collection is for and how it fits your brand.',
-    },
-    {
-      id: 'vinod',
-      role: 'Product',
-      name: 'Vinod',
-      line: 'Merchandising and fit. Turns sample feedback into the next revision.',
-    },
-    {
-      id: 'sebukta',
-      role: 'Compliance',
-      name: 'Sebukta',
-      line: 'Contracts, NDAs and the evidence behind supplier claims.',
-    },
-  ] satisfies readonly TeamCredit[],
-} as const;
-
-export const WHY_US_MADE_IN = {
-  id: 'made-in',
-  headingStart: 'Made in',
-  headingBlankForScreenReaders: 'the right place for your collection',
-  lead: 'We can’t fill that in yet. It depends on what you’re making. Here’s how we decide.',
-  criteria: [
-    { name: 'Capability', question: 'Can they make this fabric, construction and finish well?' },
-    { name: 'Quantities', question: 'Do their minimum orders fit yours?' },
-    { name: 'Timing', question: 'Can they deliver when you need it?' },
-    { name: 'Evidence', question: 'Can they show the proof behind what they claim?' },
-  ],
-  notes: [
-    'Price matters too. It just isn’t the only thing we compare.',
-    'Already have a factory? We can look at bringing it in.',
+export const RULE_OWNERSHIP = {
+  id: 'ownership',
+  number: 2,
+  heading: 'Your designs stay yours.',
+  body: 'Ownership and confidentiality are agreed in writing before we start. We’ll sign the NDA before you’ve finished saying “NDA”.',
+  paper: {
+    title: 'Before we start',
+    clauses: [
+      'Your designs, tech packs and samples belong to you.',
+      'We don’t reuse them, resell them or show them off.',
+      'Everything you share stays confidential.',
+    ],
+    signatures: ['Meridio', 'You'],
+  },
+  stamp: 'Yours',
+  /** The button's label after each extra stamp. The last one sticks. */
+  again: [
+    'Stamp it again',
+    'Once more, for luck',
+    'It’s very much yours',
+    'Okay. It’s yours. We get it.',
   ],
 } as const;
 
-export interface SustainabilityPoint {
-  readonly value: string;
-  readonly detail: string;
+export const RULE_ROOM = {
+  id: 'workspace',
+  number: 3,
+  heading: 'Your collection gets a room. Not a group chat.',
+  body: 'Every project runs in one shared workspace: briefs, moodboards, samples, dates, decisions and the people making them. Check where things stand whenever you like. A report writes itself every Friday, so you’ll never need to type “just following up”.',
+} as const;
+
+export const RULE_CHECKS = {
+  id: 'checks',
+  number: 4,
+  heading: 'Approved means approved.',
+  body: 'We check production against the sample you signed off, point by point, before anything ships. Memory makes a terrible spec sheet.',
+  word: 'Approved',
+  /** The one letter that stays out of line until it is flagged and fixed. */
+  flaggedLetter: 5,
+  flag: 'Sleeve 4mm long. Fixed before bulk.',
+} as const;
+
+export interface ReceiptLine {
+  readonly claim: string;
+  readonly status: 'Checked' | 'Requested' | 'No proof';
+  readonly note: string;
 }
 
-export const WHY_US_SUSTAINABILITY = {
+export const RULE_RECEIPT = {
+  // Keeps the address the footer and the FAQ answer already link to.
   id: 'sustainability',
-  heading: 'Make less that sells. Not more that waits.',
-  body: 'Sustainability starts before anyone picks a fabric. It starts with making the right things, in the right numbers.',
-  points: [
-    {
-      value: 'Only what sells.',
-      detail:
-        'Research and demand forecasting shape the range, so fewer styles miss and less stock is left over.',
-    },
-    {
-      value: 'As few samples as it takes.',
-      detail:
-        'Where it helps, virtual samples settle proportions and details before physical ones are made.',
-    },
-    {
-      value: 'Honest trade-offs.',
-      detail:
-        'Organic, recycled or certified options, with the evidence checked and the effect on cost and minimums explained.',
-    },
-  ] satisfies readonly SustainabilityPoint[],
+  number: 5,
+  heading: '“Eco” needs a receipt.',
+  body: 'When a supplier says organic or recycled, we ask for the certificate and tell you what’s been checked and what hasn’t. We’d also rather you make less that sells than more that waits.',
+  receipt: {
+    title: 'Claims check',
+    project: 'Autumn 27',
+    lines: [
+      {
+        claim: 'Organic cotton',
+        status: 'Checked',
+        note: 'Certificate on file. Scope matches the mill.',
+      },
+      {
+        claim: 'Recycled polyester',
+        status: 'Requested',
+        note: 'Asked the mill. Due Friday.',
+      },
+      {
+        claim: '“Low-impact dye”',
+        status: 'No proof',
+        note: 'So it stays off the label.',
+      },
+    ] satisfies ReceiptLine[],
+    total: { label: 'Claims you can make', value: '1' },
+    footer: ['Make less that sells.', 'Not more that waits.'],
+  },
+  again: 'Print it again',
 } as const;
 
 export const WHY_US_CLOSE = {
   id: 'your-turn',
-  heading: 'That’s us. Your turn.',
-  body: 'Tell us what you’re making. We’ll tell you honestly how we’d go about it.',
+  heading: 'That’s the whole pitch. No 40-page deck.',
+  body: 'Tell us what you’re making. We’ll tell you how we’d do it, what it costs and how long it takes.',
   cta: { label: 'Tell us what you’re building', href: '#enquiry' },
 } as const;

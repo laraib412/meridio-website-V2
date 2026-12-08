@@ -1,32 +1,35 @@
 import type { Metadata } from 'next';
 import { EnquirySection } from '@/components/sections/EnquirySection';
+import { ChecksRule } from '@/components/why-us/ChecksRule';
 import { CloseSection } from '@/components/why-us/CloseSection';
-import { MadeInSection } from '@/components/why-us/MadeInSection';
-import { PainPointsSection } from '@/components/why-us/PainPointsSection';
-import { SustainabilitySection } from '@/components/why-us/SustainabilitySection';
-import { TasteSection } from '@/components/why-us/TasteSection';
-import { TeamSection } from '@/components/why-us/TeamSection';
-import { WhyUsHero } from '@/components/why-us/WhyUsHero';
+import { FloorInterlude } from '@/components/why-us/FloorInterlude';
+import { Opening } from '@/components/why-us/Opening';
+import { OwnershipRule } from '@/components/why-us/OwnershipRule';
+import { PriceRule } from '@/components/why-us/PriceRule';
+import { ReceiptRule } from '@/components/why-us/ReceiptRule';
+import { RoomRule } from '@/components/why-us/RoomRule';
 
 export const metadata: Metadata = {
   title: 'Why us',
   description:
-    'Meridio is a design and development studio. Who owns the designs, what the price covers, how production is checked, how we choose factories, and the people behind your collection.',
+    'Our house rules: no surprise invoices, your designs stay yours, one shared workspace instead of a group chat, production checked against your approved sample, and sustainability claims with proof.',
 };
 
 /**
- * Why us, in the new direction: a white page where the colour comes from the objects, big plain
- * type, and the questions founders actually ask, answered in order.
+ * Why us, as five house rules. Each answers one thing people worry about when they make a
+ * collection, and lets them see it happen: a price that comes apart, a stamp, a working
+ * workspace, plates coming into register, a receipt.
  */
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      <WhyUsHero />
-      <PainPointsSection />
-      <TasteSection />
-      <TeamSection />
-      <MadeInSection />
-      <SustainabilitySection />
+      <Opening />
+      <PriceRule />
+      <OwnershipRule />
+      <RoomRule />
+      <FloorInterlude />
+      <ChecksRule />
+      <ReceiptRule />
       <CloseSection />
       <EnquirySection sourcePath="/about" appearance="studio" />
     </div>

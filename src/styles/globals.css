@@ -490,11 +490,11 @@ body {
   }
 }
 
-/* ── Why us: the logo's objects in motion ─────────────────────────────────────────────────────
-   The light drops into place once and settles; the rest stays still. Scenes below the fold wait
-   on screen (data-stage="armed") until they are seen, then play (data-stage="play"). */
+/* ── Why us: house rules ──────────────────────────────────────────────────────────────────────
+   Each rule has one moving idea. Pieces below the fold wait (data-stage="armed") until they are
+   seen, then play. With reduced motion every piece shows its finished state. */
 
-/* A small lit sphere for text-sized uses: the team list and the blank in "Made in ___." */
+/* The logo's light, used once: the full stop in "Fair question." */
 .why-dot {
   border-radius: 9999px;
   background: radial-gradient(
@@ -508,138 +508,395 @@ body {
   box-shadow: 0 0.06em 0.12em rgb(24 29 38 / 0.18);
 }
 
-@keyframes why-drop {
+@keyframes house-stop {
   0% {
-    transform: translateY(-480%);
+    transform: translateY(-2.6em);
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
   }
-  44% {
-    transform: translateY(0) scale(1.05, 0.95);
+  42% {
+    transform: translateY(0) scale(1.14, 0.84);
     animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
   }
-  60% {
-    transform: translateY(-30%);
+  58% {
+    transform: translateY(-0.55em);
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
   }
-  74% {
-    transform: translateY(0) scale(1.02, 0.98);
+  72% {
+    transform: translateY(0) scale(1.06, 0.94);
     animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
   }
   84% {
-    transform: translateY(-7%);
+    transform: translateY(-0.12em);
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
   }
-  92%,
+  93%,
   100% {
     transform: none;
   }
 }
-@keyframes why-drop-shadow {
-  0% {
-    opacity: 0;
-    transform: scale(0.35);
-  }
-  44% {
-    opacity: 1;
-    transform: none;
-  }
-  60% {
-    opacity: 0.7;
-    transform: scale(0.82);
-  }
-  74% {
-    opacity: 1;
-    transform: none;
-  }
-  84% {
-    opacity: 0.9;
-    transform: scale(0.95);
-  }
-  92%,
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-.why-drop {
-  transform-box: fill-box;
+.house-stop {
   transform-origin: 50% 100%;
-  animation: why-drop 1.6s 0.3s both;
-}
-.why-drop-shadow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: why-drop-shadow 1.6s 0.3s both;
+  animation: house-stop 1.5s 0.45s both;
 }
 
-@keyframes why-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8%);
-  }
+/* An empty photo or video slot: a softly lit studio wall, waiting for the shot. */
+.media-cyc {
+  background:
+    radial-gradient(90% 70% at 26% 6%, rgb(255 255 255 / 0.95), transparent 62%),
+    linear-gradient(180deg, #f4f4f6 0%, #ececef 56%, #dfdfe3 76%, #e8e8eb 100%);
 }
-.why-rise {
-  animation: why-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+.media-play {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.75);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 10px 24px -12px rgb(24 29 38 / 0.45);
 }
-.why-rise:nth-of-type(2) {
-  animation-delay: 0.12s;
-}
-@keyframes why-ghost {
-  from {
-    opacity: 0;
-  }
-}
-.why-ghost {
-  animation: why-ghost 1.2s ease-out both;
-}
-@keyframes why-mark {
-  from {
-    opacity: 0;
-  }
-}
-.why-mark {
-  animation: why-mark 0.6s 1.1s ease-out both;
+.media-play::after {
+  content: '';
+  position: absolute;
+  left: 55%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-left: 14px solid var(--text-on-light);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
 }
 
-[data-stage='armed'] :is(.why-drop, .why-drop-shadow, .why-rise, .why-ghost, .why-mark) {
+/* Rule 1: the price, whole and dark, then apart into lit parts. */
+.price-whole {
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgb(255 255 255 / 0.16), transparent 55%),
+    linear-gradient(180deg, #2c3240, #13171f);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 22px 36px -22px #13171f;
+}
+.price-pending {
+  margin-left: 3px;
+  background: repeating-linear-gradient(-45deg, var(--pending-a) 0 6px, transparent 6px 12px);
+  box-shadow: inset 0 0 0 2px var(--pending-a);
+}
+.price-pending-approved {
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.28), transparent 55%),
+    linear-gradient(180deg, var(--pending-a), var(--pending-b));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+/* Rule 2: paper on the table, and a stamp that comes down hard. */
+.paper {
+  background: linear-gradient(180deg, #ffffff, #fbfbfb);
+  box-shadow:
+    0 1px 1px rgb(24 29 38 / 0.06),
+    0 12px 24px -12px rgb(24 29 38 / 0.18),
+    0 40px 70px -30px rgb(24 29 38 / 0.28);
+}
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--stamp-r)) scale(1.9);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) rotate(var(--stamp-r)) scale(0.94);
+  }
+  to {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) rotate(var(--stamp-r));
+  }
+}
+.stamp-mark {
+  opacity: 0.92;
+  transform: translate(-50%, -50%) rotate(var(--stamp-r));
+  animation: stamp-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+[data-stage='armed'] .stamp-mark {
   animation: none;
   opacity: 0;
 }
 
-/* The light idles along the blank in "Made in ___.", still looking for the right place. */
-@keyframes why-idle-roll {
-  0%,
-  12% {
-    left: 0;
-  }
-  88%,
-  100% {
-    left: calc(100% - 0.3em);
-  }
+/* Rule 4: the pen ring draws itself round the one letter still out of line. */
+.check-ring path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.6, 0, 0.3, 1);
 }
-.why-idle-roll {
-  animation: why-idle-roll 7s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+[data-check='off'] .check-ring path {
+  stroke-dashoffset: 1;
+  transition: none;
+}
+.check-note,
+.check-fixed {
+  transition: opacity 0.5s ease;
+}
+[data-check='off'] .check-note,
+[data-check='flagged'] .check-fixed {
+  opacity: 0;
 }
 
-/* Close: reach for the button and the light rolls into the empty arch. */
-.why-roll-in {
-  transition: transform 0.9s cubic-bezier(0.3, 1.25, 0.5, 1);
+/* Rule 5: a till receipt feeding out of a lit slot, then curling slightly towards you. */
+.receipt-slot {
+  background:
+    radial-gradient(80% 120% at 30% 0%, rgb(255 255 255 / 0.22), transparent 60%),
+    linear-gradient(180deg, #3a3f4a, #12151b);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 10px 20px -10px rgb(18 21 27 / 0.6);
 }
-.why-close:has(.why-close-cta:hover, .why-close-cta:focus-visible) .why-roll-in {
-  transform: translateX(var(--why-roll));
+.receipt-slot::after {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  top: 50%;
+  height: 3px;
+  border-radius: 9999px;
+  background: #050608;
+  transform: translateY(-50%);
+}
+.receipt-shadow {
+  filter: drop-shadow(0 16px 18px rgb(24 29 38 / 0.16)) drop-shadow(0 2px 2px rgb(24 29 38 / 0.08));
+}
+.receipt-paper {
+  background: linear-gradient(180deg, #e4e4e7 0, #fbfbfb 1.25rem, #ffffff 55%, #f2f2f4 100%);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+}
+@keyframes receipt-print {
+  0% {
+    transform: perspective(900px) translateY(-100%) rotateX(0deg);
+  }
+  22%,
+  30% {
+    transform: perspective(900px) translateY(-70%) rotateX(0deg);
+  }
+  52%,
+  60% {
+    transform: perspective(900px) translateY(-38%) rotateX(0deg);
+  }
+  84% {
+    transform: perspective(900px) translateY(-3%) rotateX(0deg);
+  }
+  100% {
+    transform: perspective(900px) translateY(0) rotateX(3deg);
+  }
+}
+.receipt-feed {
+  transform-origin: 50% 0;
+  transform: perspective(900px) translateY(0) rotateX(3deg);
+  animation: receipt-print 2.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+[data-stage='armed'] .receipt-feed {
+  animation: none;
+  transform: perspective(900px) translateY(-100%) rotateX(0deg);
+}
+
+/* Rule 3: the client room, on a stage lit by the season's colours. */
+.room-stage {
+  background:
+    radial-gradient(60% 70% at 6% 100%, rgb(60 107 79 / 0.3), transparent 70%),
+    radial-gradient(50% 60% at 100% 0%, rgb(228 87 46 / 0.2), transparent 70%),
+    radial-gradient(55% 60% at 96% 96%, rgb(74 93 156 / 0.24), transparent 70%),
+    linear-gradient(180deg, #f1f1f3, #e8e8eb);
+}
+.room-window {
+  box-shadow:
+    0 2px 4px rgb(24 29 38 / 0.04),
+    0 24px 48px -20px rgb(24 29 38 / 0.28),
+    0 60px 120px -40px rgb(24 29 38 / 0.25);
+}
+.room-tabs {
+  scrollbar-width: none;
+}
+.room-tabs::-webkit-scrollbar {
+  display: none;
+}
+.room-dots {
+  background-image: radial-gradient(circle, #cfcfd4 1px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+@keyframes room-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.room-in {
+  animation: room-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes room-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+.room-pop {
+  animation: room-pop 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes room-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.room-fill {
+  transform-origin: left;
+  animation: room-fill 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes room-stripes {
+  to {
+    background-position: 17px 0;
+  }
+}
+.room-now {
+  background: repeating-linear-gradient(-45deg, #e4572e 0 6px, #f17a4f 6px 12px);
+  animation:
+    room-fill 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both,
+    room-stripes 1.2s linear infinite;
+}
+@keyframes room-pulse {
+  50% {
+    box-shadow: 0 0 0 4px rgb(34 163 90 / 0.2);
+  }
+}
+.room-pulse {
+  animation: room-pulse 2s ease-in-out infinite;
+}
+.room-bar {
+  transform-origin: left;
+  animation: room-fill 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(80ms + var(--i, 0) * 60ms);
+}
+.room-bar-done {
+  background: linear-gradient(180deg, #4a5160, #20252e);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.room-bar-now {
+  background: linear-gradient(180deg, #f17a4f, #c9431e);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 6px 12px -6px #c9431e;
+}
+.room-bar-next {
+  background: linear-gradient(180deg, #f6f6f8, #e4e4e8);
+  box-shadow: inset 0 0 0 1px #d4d4d9;
+}
+.room-slip {
+  background: repeating-linear-gradient(-45deg, #f0bf45 0 5px, #fff3d1 5px 10px);
+  box-shadow: inset 0 0 0 1px #e0a92a;
+  animation: room-in 0.5s 1s both;
+}
+@keyframes room-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.04);
+  }
+}
+.room-note {
+  rotate: var(--tilt);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 1px rgb(24 29 38 / 0.06),
+    0 10px 18px -10px rgb(24 29 38 / 0.35);
+  animation: room-note-in 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes room-drag {
+  0%,
+  30% {
+    translate: 0 0;
+  }
+  50%,
+  82% {
+    translate: 28px 44px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+.room-note-drag {
+  z-index: 10;
+  animation:
+    room-note-in 0.5s 0.09s cubic-bezier(0.3, 1.3, 0.5, 1) both,
+    room-drag 6s 1s ease-in-out infinite;
+}
+.room-cursor-a {
+  right: 8%;
+  bottom: -10px;
+}
+@keyframes room-cursor-b {
+  0%,
+  100% {
+    left: 64%;
+    top: 58%;
+  }
+  30%,
+  48% {
+    left: 82%;
+    top: 80%;
+  }
+  72% {
+    left: 26%;
+    top: 74%;
+  }
+}
+.room-cursor-b {
+  left: 64%;
+  top: 58%;
+  animation: room-cursor-b 9s ease-in-out infinite;
+}
+@keyframes room-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.room-caret {
+  animation: room-caret 1s steps(1) infinite;
+}
+@keyframes room-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.room-draw {
+  stroke-dasharray: 1;
+  animation: room-draw 1.2s 0.3s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+@keyframes room-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+.room-tab-progress {
+  transform-origin: left;
+  animation: room-tab-progress linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .why-drop,
-  .why-drop-shadow,
-  .why-rise,
-  .why-ghost,
-  .why-mark,
-  .why-idle-roll {
+  .house-stop,
+  .stamp-mark,
+  .receipt-feed,
+  .room-in,
+  .room-pop,
+  .room-fill,
+  .room-now,
+  .room-bar,
+  .room-slip,
+  .room-note,
+  .room-note-drag,
+  .room-draw,
+  .room-pulse,
+  .room-caret,
+  .room-cursor-b {
     animation: none !important;
-    opacity: 1 !important;
   }
-  .why-roll-in {
+  .check-ring path,
+  .check-note,
+  .check-fixed {
     transition: none;
   }
 }
