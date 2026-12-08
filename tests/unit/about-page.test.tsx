@@ -142,7 +142,6 @@ describe('Why us page', () => {
   it('links the footer and the sustainability FAQ answer to the Why us sections', () => {
     const explore = FOOTER_COLUMNS.find((col) => col.id === 'explore');
     expect(explore?.links.map((l) => l.href)).toEqual([
-      '/work',
       '/about',
       '/about#transparency',
       '/about#sustainability',
