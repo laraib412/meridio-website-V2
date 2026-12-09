@@ -46,20 +46,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return fail(400, 'VALIDATION_ERROR');
   const token = process.env.CLICKUP_API_TOKEN;
   const listId = process.env.CLICKUP_LIST_ID;
-  const assignees = (process.env.CLICKUP_ASSIGNEE_IDS ?? '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .map(Number);
-  if (
-    !token ||
-    !listId ||
-    !/^\d+$/.test(listId) ||
-    assignees.length !== 2 ||
-    new Set(assignees).size !== 2 ||
-    assignees.some((id) => !Number.isSafeInteger(id) || id <= 0)
-  )
-    return fail(503, 'SUBMISSION_FAILED');
+  if (!token || !listId || !/^\d+$/.test(listId)) return fail(503, 'SUBMISSION_FAILED');
   const lead = parsed.data;
   const stage =
     ENQUIRY_STAGE_OPTIONS.find((option) => option.value === lead.stage)?.label ?? lead.stage;
@@ -76,6 +63,15 @@ export async function POST(request: Request) {
     lead.helpNeeded,
   ].join('\n');
   try {
+    const identity = await fetch('https://api.clickup.com/api/v2/user', {
+      headers: { Authorization: token },
+      signal: AbortSignal.timeout(15000),
+      cache: 'no-store',
+    });
+    if (!identity.ok) return fail(502, 'SUBMISSION_FAILED');
+    const { user } = (await identity.json()) as { user?: { id?: number; email?: string } };
+    if (!user || user.email?.toLowerCase() !== 'anshita@meridioglobal.com' || !Number.isSafeInteger(user.id)) return fail(503, 'SUBMISSION_FAILED');
+    const assignees = [user.id];
     const response = await fetch(`https://api.clickup.com/api/v2/list/${listId}/task`, {
       method: 'POST',
       headers: { Authorization: token, 'Content-Type': 'application/json' },
