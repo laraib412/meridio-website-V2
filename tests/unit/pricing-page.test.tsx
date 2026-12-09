@@ -100,7 +100,7 @@ describe('Pricing: made to measure', () => {
       PRICING_CLOSE.id,
       'enquiry',
     ]);
-    // The homepage's "Explore Launch" and /launch, /grow and /scale land on these.
+    // Footer stage links and the /launch, /grow and /scale redirects land on these.
     expect(ids.slice(0, 3)).toEqual(['launch', 'grow', 'scale']);
   });
 

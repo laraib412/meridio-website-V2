@@ -6,15 +6,13 @@ import {
   HowItWorksSection,
 } from '@/components/sections/HowItWorksSection';
 import { TeamStudioSection } from '@/components/sections/TeamStudioSection';
-import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
 import {
   getWiderTeamCapabilities,
   HOME_CONNECTED_WORK_CONTENT,
   HOME_HOW_IT_WORKS_CONTENT,
-  HOME_WAYS_TO_WORK_CONTENT,
 } from '@/content/home';
 
-describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Governance', () => {
+describe('Phase 3 Batch 3.3 — Homepage Sections 09–11 Copy Fidelity & Governance', () => {
   it('renders Section 09 How It Works with exact heading, all 6 pinned design-to-delivery stages, and CTA', () => {
     render(<HowItWorksSection />);
 
@@ -81,39 +79,5 @@ describe('Phase 3 Batch 3.3 — Homepage Sections 09–12 Copy Fidelity & Govern
     // Strict brief rule: NO inactive play button and NO <video> until STUDIO_VIDEO_READY === true
     expect(screen.queryByRole('button', { name: /play/i })).not.toBeInTheDocument();
     expect(container.querySelector('video')).toBeNull();
-  });
-
-  it('renders equal-weight Launch, Grow, Scale situations', () => {
-    const { container } = render(<WaysToWorkSection />);
-
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Start where you are',
-      })
-    ).toBeInTheDocument();
-    expect(screen.queryByText(/First collection, a growing brand/i)).not.toBeInTheDocument();
-
-    for (const stage of HOME_WAYS_TO_WORK_CONTENT.stages) {
-      expect(screen.getByRole('heading', { level: 3, name: stage.name })).toBeInTheDocument();
-      expect(screen.getByText(stage.headline)).toBeInTheDocument();
-      expect(screen.getByText(stage.body)).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: stage.ctaLabel })).toHaveAttribute(
-        'href',
-        stage.href
-      );
-    }
-
-    expect(
-      screen.queryByText('The stage changes. The services available to you don’t.')
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Not sure where you fit? Tell us what’s on your plate.' })
-    ).toHaveAttribute('href', '/contact');
-
-    const text = container.textContent?.toLowerCase() ?? '';
-    expect(text).not.toContain('best value');
-    expect(text).not.toContain('most popular');
-    expect(text).not.toContain('retainer');
   });
 });

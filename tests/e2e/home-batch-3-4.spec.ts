@@ -23,15 +23,15 @@ test.describe('Phase 3 Batch 3.4 — Sections 13–15 (Resources, FAQ & Enquiry)
     // Section 13 must be cleanly omitted while RESOURCES_READY === false
     await expect(page.locator('#resources-preview')).toHaveCount(0);
 
-    // Verify exact DOM ordering: #ways-to-work (12) -> #faq (14) -> #enquiry (15) -> footer (16)
+    // The comparison comes before the FAQ, the enquiry, and the footer.
     const orderValid = await page.evaluate(() => {
-      const s12 = document.querySelector('#ways-to-work');
+      const compare = document.querySelector('#compare');
       const s14 = document.querySelector('#faq');
       const s15 = document.querySelector('#enquiry');
       const footer = document.querySelector('footer');
-      if (!s12 || !s14 || !s15 || !footer) return false;
+      if (!compare || !s14 || !s15 || !footer) return false;
       return (
-        Boolean(s12.compareDocumentPosition(s14) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+        Boolean(compare.compareDocumentPosition(s14) & Node.DOCUMENT_POSITION_FOLLOWING) &&
         Boolean(s14.compareDocumentPosition(s15) & Node.DOCUMENT_POSITION_FOLLOWING) &&
         Boolean(s15.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING)
       );

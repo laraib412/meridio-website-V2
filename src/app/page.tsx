@@ -7,7 +7,6 @@ import { HeroShowcase } from '@/components/sections/HeroShowcase';
 import { HowWeDoItSection } from '@/components/sections/HowWeDoItSection';
 import { MeridioStudioGameSection } from '@/components/sections/MeridioStudioGameSection';
 import { ResourcesPreviewSection } from '@/components/sections/ResourcesPreviewSection';
-import { WaysToWorkSection } from '@/components/sections/WaysToWorkSection';
 
 /** Homepage section order; the shared footer renders in the root layout. */
 export default function HomePage() {
@@ -19,7 +18,6 @@ export default function HomePage() {
       <HowWeDoItSection />
       <DesignInPracticeSection />
       <LockedComparisonTable />
-      <WaysToWorkSection />
       <ResourcesPreviewSection />
       <FaqSection />
       <EnquirySection sourcePath="/" />

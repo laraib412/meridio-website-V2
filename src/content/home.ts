@@ -152,7 +152,7 @@ export const HOME_DEDICATED_TEAM_CONTENT = {
   ],
   cta: {
     label: 'Find your way to work with us',
-    href: '/#ways-to-work',
+    href: '/pricing',
   },
 } as const;
 
@@ -524,39 +524,5 @@ export const HOME_TEAM_STUDIO_CONTENT = {
     stillAlt:
       'Studio concept photograph of an unbleached muslin toile jacket pinned onto a linen tailor dress form in studio daylight',
     pendingVideoNote: 'Studio introduction film in preparation — real studio craft view shown.',
-  },
-} as const;
-
-export const HOME_WAYS_TO_WORK_CONTENT = {
-  heading: 'Start where you are',
-  stages: [
-    {
-      id: 'launch',
-      name: 'Launch',
-      headline: 'You have the idea. What comes next?',
-      body: 'You’re turning a first range into something real and could use a team to help work out the path.',
-      ctaLabel: 'Explore Launch',
-      href: '/pricing#launch',
-    },
-    {
-      id: 'grow',
-      name: 'Grow',
-      headline: 'The brand is moving. Is your team stretched?',
-      body: 'You have a direction and people in place, but the work is growing faster than the hours available.',
-      ctaLabel: 'Explore Grow',
-      href: '/pricing#grow',
-    },
-    {
-      id: 'scale',
-      name: 'Scale',
-      headline: 'More ranges. More moving parts.',
-      body: 'Collections, suppliers and timelines overlap. You need a clearer way to keep decisions and details moving.',
-      ctaLabel: 'Explore Scale',
-      href: '/pricing#scale',
-    },
-  ],
-  helpPrompt: {
-    label: 'Not sure where you fit? Tell us what’s on your plate.',
-    href: '/contact',
   },
 } as const;
