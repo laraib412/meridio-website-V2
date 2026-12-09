@@ -10,6 +10,7 @@ import {
   HOME_ENQUIRY_CONTENT,
   type EnquiryStageValue,
 } from '@/content/enquiry';
+import { liveEnquiryAdapter } from '@/lib/enquiry/live-adapter';
 import { createMockEnquiryAdapter } from '@/lib/enquiry/mock-adapter';
 import {
   ENQUIRY_BRAND_EVENT,
@@ -47,7 +48,9 @@ export function CollectionEnquiryForm({
   sourcePath = '/',
   adapter,
 }: CollectionEnquiryFormProps) {
-  const activeAdapter = adapter ?? defaultMockAdapter;
+  const activeAdapter =
+    adapter ??
+    (process.env.NEXT_PUBLIC_ENQUIRY_MODE === 'live' ? liveEnquiryAdapter : defaultMockAdapter);
 
   const [values, setValues] = useState<FormValues>({
     name: '',
@@ -426,3 +429,4 @@ export function CollectionEnquiryForm({
     </form>
   );
 }
+
