@@ -538,7 +538,7 @@ export function ArcGallery({
       // The round button eases after the pointer and grows in over a picture.
       if (dot) {
         const cursorLabel = dot.querySelector<HTMLElement>('[data-cursor-label]');
-        if (cursorLabel) cursorLabel.textContent = items[hovered]?.video ? 'Expand' : 'Step';
+        if (cursorLabel) cursorLabel.textContent = items[hovered]?.video ? 'Play' : 'Step';
         const k = 1 - Math.exp(-dt * 10);
         ptr.x += (ptr.tx - ptr.x) * k;
         ptr.y += (ptr.ty - ptr.y) * k;
@@ -842,7 +842,7 @@ export function ArcGallery({
               onClick={() => setActiveVideo(item)}
               className="absolute top-4 -left-[9999px] z-30 rounded-full bg-[#181d26] px-4 py-2 text-white focus:left-4"
             >
-              Expand {item.title} video
+              Play {item.title} video
             </button>
           ))}
         <ul className="sr-only">

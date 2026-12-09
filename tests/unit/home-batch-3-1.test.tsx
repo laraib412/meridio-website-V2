@@ -147,11 +147,11 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
     try {
       render(<HowWeDoItSection />);
-      fireEvent.click(screen.getByRole('button', { name: 'Expand Read the room. video' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Play Read the room. video' }));
       const dialog = screen.getByRole('dialog', { name: 'Read the room. video' });
       const video = dialog.querySelector('video');
       expect(video).toHaveAttribute('src', '/videos/step-01-will-it-sell.mp4');
-      expect(video).toHaveAttribute('poster', '/videos/step-01-poster.jpg');
+      expect(video).toHaveAttribute('poster', '/videos/step-01-cover.jpg');
       expect(video).not.toHaveAttribute('controls');
       expect(play).toHaveBeenCalled();
       fireEvent.play(video!);
@@ -160,20 +160,20 @@ describe('Phase 3 Batch 3.1 — Homepage Sections 01–04 Copy Fidelity & Govern
       fireEvent.click(screen.getByRole('button', { name: 'Close video' }));
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-      fireEvent.click(screen.getByRole('button', { name: 'Expand Give the idea shape. video' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Play Give the idea shape. video' }));
       const stepTwoDialog = screen.getByRole('dialog', { name: 'Give the idea shape. video' });
       const stepTwoVideo = stepTwoDialog.querySelector('video');
       expect(stepTwoVideo).toHaveAttribute('src', '/videos/step-02-give-it-shape.mp4');
-      expect(stepTwoVideo).toHaveAttribute('poster', '/videos/step-02-poster.jpg');
+      expect(stepTwoVideo).toHaveAttribute('poster', '/videos/step-02-cover.jpg');
       expect(stepTwoVideo).not.toHaveAttribute('controls');
       expect(play).toHaveBeenCalled();
       fireEvent.click(screen.getByRole('button', { name: 'Close video' }));
 
-      fireEvent.click(screen.getByRole('button', { name: 'Expand Work out the details. video' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Play Work out the details. video' }));
       const stepThreeDialog = screen.getByRole('dialog', { name: 'Work out the details. video' });
       const stepThreeVideo = stepThreeDialog.querySelector('video');
       expect(stepThreeVideo).toHaveAttribute('src', '/videos/step-03-work-out-the-details.mp4');
-      expect(stepThreeVideo).toHaveAttribute('poster', '/videos/step-03-poster.jpg');
+      expect(stepThreeVideo).toHaveAttribute('poster', '/videos/step-03-cover.jpg');
       expect(stepThreeVideo).not.toHaveAttribute('controls');
       expect(play).toHaveBeenCalled();
       fireEvent.click(screen.getByRole('button', { name: 'Close video' }));
